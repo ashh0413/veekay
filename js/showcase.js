@@ -123,27 +123,27 @@
   const heroGallery = document.querySelector("[data-hero-gallery]");
   if (heroGallery) {
     const slides = Array.from(heroGallery.querySelectorAll(".hero-slide"));
-    const toggle = heroGallery.querySelector(".hero-pause");
+    const nextButton = heroGallery.querySelector(".hero-next");
     const product = heroGallery.querySelector(".hero-product");
     const title = product.querySelector("[data-hero-product-name]");
     const interval = 10_000;
     let current = 0;
     let timer = 0;
     let visible = !("IntersectionObserver" in window);
-    let paused = false;
     let fading = false;
 
-    function canPlay() {
-      return visible && !paused && !document.hidden && document.activeElement !== product;
+    function canAutoplay() {
+      return visible && !document.hidden && document.activeElement !== product && !nextButton.matches(":focus-visible");
     }
 
     function schedule(delay = interval) {
       window.clearTimeout(timer);
-      if (canPlay() && !fading) timer = window.setTimeout(nextSlide, delay);
+      if (canAutoplay() && !fading) timer = window.setTimeout(() => nextSlide(true), delay);
     }
 
-    async function nextSlide() {
-      if (!canPlay()) return;
+    async function nextSlide(automatic) {
+      if (fading || (automatic && !canAutoplay())) return;
+      window.clearTimeout(timer);
       fading = true;
       const next = (current + 1) % slides.length;
       const incoming = slides[next];
@@ -155,7 +155,7 @@
         schedule();
         return;
       }
-      if (!canPlay()) {
+      if (automatic && !canAutoplay()) {
         fading = false;
         schedule();
         return;
@@ -181,13 +181,10 @@
     }
 
     if (slides.length > 1 && typeof slides[0].animate === "function") {
-      toggle.hidden = false;
-      toggle.addEventListener("click", () => {
-        paused = !paused;
-        toggle.textContent = paused ? "Play" : "Pause";
-        toggle.setAttribute("aria-label", paused ? "Play hero slideshow" : "Pause hero slideshow");
-        schedule();
-      });
+      nextButton.hidden = false;
+      nextButton.addEventListener("click", () => nextSlide(false));
+      nextButton.addEventListener("focus", () => schedule());
+      nextButton.addEventListener("blur", () => requestAnimationFrame(() => schedule()));
       product.addEventListener("focus", () => schedule());
       product.addEventListener("blur", () => requestAnimationFrame(() => schedule()));
       document.addEventListener("visibilitychange", () => schedule());
