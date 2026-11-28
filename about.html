@@ -1,441 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About &amp; Quality — Vee Kay Enterprises</title>
-<meta name="description" content="Since 1990 — pioneer in wide-format digital printing and industrial manufacturing. Total solutions across textile, signage, solvent and UV.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=apple1">
-<link rel="stylesheet" href="css/apple-design-system.css?v=apple1">
-<script>(function(){var t=localStorage.getItem("veekay-theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Vee Kay Enterprises, a New Delhi supplier of industrial digital printing machinery, inks and installation support.">
+  <meta name="theme-color" content="#f8f9f7">
+  <title>About | Vee Kay Enterprises</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/showcase.css">
+  <script src="js/showcase.js" defer></script>
 </head>
-<body class="apple-theme">
-
-<!-- 1. Apple Global Frosted Navigation Bar (44px) -->
-<header class="apple-global-nav">
-  <div class="apple-nav-inner">
-    <a class="apple-logo-link" href="index.html" aria-label="Vee Kay Enterprises Home">
-      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-      <span>VEE KAY</span>
-    </a>
-
-    <ul class="apple-nav-links" role="menubar">
-      <li class="apple-nav-item" data-flyout="flyout-solvent" role="none">
-        <a class="apple-nav-link" href="products.html#solvent" role="menuitem">Roll-to-Roll</a>
-      </li>
-      <li class="apple-nav-item" data-flyout="flyout-uv" role="none">
-        <a class="apple-nav-link" href="products.html#uv" role="menuitem">Flatbed UV</a>
-      </li>
-      <li class="apple-nav-item" data-flyout="flyout-textile" role="none">
-        <a class="apple-nav-link" href="products.html#textile" role="menuitem">Digital Textile</a>
-      </li>
-      <li class="apple-nav-item" data-flyout="flyout-cnc" role="none">
-        <a class="apple-nav-link" href="products.html#cnc" role="menuitem">CNC &amp; Laser</a>
-      </li>
-      <li class="apple-nav-item active" data-flyout="flyout-tech" role="none">
-        <a class="apple-nav-link" href="about.html" role="menuitem">Technology &amp; SLA</a>
-      </li>
-      <li class="apple-nav-item" role="none">
-        <a class="apple-nav-link" href="products.html#showroom-3d-stage" role="menuitem">3D Showroom</a>
-      </li>
-    </ul>
-
-    <div class="apple-nav-actions">
-      <a href="products.html" class="apple-icon-btn" aria-label="Search catalog">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      </a>
-      <a href="enquiry.html" class="apple-icon-btn apple-quote-badge" aria-label="Quote Shortlist">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-        <span class="apple-badge-count">3</span>
-      </a>
-      <button class="apple-theme-toggle" aria-label="Toggle Color Theme" title="Toggle Color Theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button>
-      <button class="apple-mobile-burger" id="apple-mobile-burger" aria-label="Open mobile menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
-      </button>
-    </div>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="nav-island">
+    <a class="brand" href="index.html" aria-label="Vee Kay Enterprises home"><span class="brand-mark" aria-hidden="true">VK</span><span class="brand-name">Vee Kay <small>Enterprises</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true"></span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="mobile-quote" href="enquiry.html">Request a quote</a>
+    </nav>
+    <a class="button nav-quote" href="enquiry.html">Request a quote</a>
   </div>
 </header>
-
-<!-- Apple Mobile Drawer Navigation -->
-<div class="apple-mobile-drawer" id="apple-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-  <div class="apple-mobile-drawer-inner">
-    <ul class="apple-mobile-nav-list">
-      <li><a href="index.html" class="apple-mob-link">Home &rsaquo;</a></li>
-      <li><a href="products.html#solvent" class="apple-mob-link">Roll-to-Roll Systems &rsaquo;</a></li>
-      <li><a href="products.html#uv" class="apple-mob-link">Flatbed UV &amp; Hybrid &rsaquo;</a></li>
-      <li><a href="products.html#textile" class="apple-mob-link">Digital Textile &rsaquo;</a></li>
-      <li><a href="products.html#cnc" class="apple-mob-link">CNC Routers &amp; Laser &rsaquo;</a></li>
-      <li><a href="about.html" class="apple-mob-link">Technology &amp; SLA &rsaquo;</a></li>
-      <li><a href="products.html#showroom-3d-stage" class="apple-mob-link highlight">3D Interactive Showroom &rsaquo;</a></li>
-      <li><a href="contact.html" class="apple-mob-link">Contact &amp; Factory Tour &rsaquo;</a></li>
-    </ul>
-    <div class="apple-mob-cta-box">
-      <a href="enquiry.html" class="apple-btn-pill-primary" style="width:100%;">Request Factory Quote &rarr;</a>
-      <a href="tel:18002000964" class="apple-mob-hotline">24/7 Helpline: 1800-2000-964</a>
-    </div>
-  </div>
-</div>
-
-
-<div class="apple-nav-dimmer" id="apple-nav-dimmer"></div>
-
-<!-- Flyout 1: Roll-to-Roll -->
-<div class="apple-flyout-overlay" id="flyout-solvent" role="region" aria-label="Roll to Roll Mega Menu">
-  <div class="apple-flyout-body">
-    <div class="flyout-heading-col">
-      <div class="flyout-kicker">Explore Lineup</div>
-      <div class="flyout-giant-title">Roll-to-Roll Systems</div>
-      <a href="products.html#solvent" class="flyout-explore-all">Explore all roll printers &rarr;</a>
-    </div>
-    <div class="flyout-models-grid">
-      <a href="machine.html?m=Colorjet%20Irisjet%203200" class="flyout-model-card">
-        <img src="assets/img/curated/colorjet_irisjet_roll.jpg" alt="Colorjet Irisjet" class="flyout-model-thumb">
-        <span class="flyout-model-name">Irisjet Pro 3200</span>
-        <span class="flyout-model-spec">16 Kyocera Heads · 360 m²/hr</span>
-      </a>
-      <a href="machine.html?m=VK%20JET%203500" class="flyout-model-card">
-        <img src="assets/img/products-items/VK-JET-3500.png" alt="VK-JET 3500" class="flyout-model-thumb">
-        <span class="flyout-model-name">VK-JET 3500</span>
-        <span class="flyout-model-spec">Konica 1024i · High-Speed Flex</span>
-      </a>
-      <a href="machine.html?m=Q-Jet%20Plus%201024" class="flyout-model-card">
-        <img src="assets/img/products-items/Q-Jet-Plus-1024.png" alt="Q-Jet Plus" class="flyout-model-thumb">
-        <span class="flyout-model-name">Q-Jet Plus 1024</span>
-        <span class="flyout-model-spec">Eco-Solvent · Heavy Steel Bed</span>
-      </a>
-    </div>
-    <div class="flyout-quick-links">
-      <div class="flyout-quick-title">Quick Links</div>
-      <ul class="flyout-link-list">
-        <li><a href="products.html#solvent">Compare Roll Specifications</a></li>
-        <li><a href="about.html">Konica Minolta &amp; Kyocera SLA</a></li>
-        <li><a href="enquiry.html">Request Factory Pricing</a></li>
-        <li><a href="contact.html">Order Sample Media Rolls</a></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- Flyout 2: Flatbed UV -->
-<div class="apple-flyout-overlay" id="flyout-uv" role="region" aria-label="Flatbed UV Mega Menu">
-  <div class="apple-flyout-body">
-    <div class="flyout-heading-col">
-      <div class="flyout-kicker">Explore Lineup</div>
-      <div class="flyout-giant-title">UV Flatbed &amp; Hybrid</div>
-      <a href="products.html#uv" class="flyout-explore-all">Explore all UV platforms &rarr;</a>
-    </div>
-    <div class="flyout-models-grid">
-      <a href="machine.html?m=DOCAN%20H1600M" class="flyout-model-card">
-        <img src="assets/img/curated/uv_flatbed.jpg" alt="DOCAN H1600M" class="flyout-model-thumb">
-        <span class="flyout-model-name">DOCAN H1600M</span>
-        <span class="flyout-model-spec">Ricoh Gen6 · White + Varnish</span>
-      </a>
-      <a href="machine.html?m=DOCAN%20UV%20Flatbed%202513" class="flyout-model-card">
-        <img src="assets/img/curated/uv_acrylic.jpg" alt="DOCAN 2513" class="flyout-model-thumb">
-        <span class="flyout-model-name">DOCAN 2513 Ultra</span>
-        <span class="flyout-model-spec">2.5m &times; 1.3m Rigid Glass Bed</span>
-      </a>
-      <a href="products.html#uv" class="flyout-model-card">
-        <img src="assets/img/curated/uv_signage.jpg" alt="UV Hybrid Roll" class="flyout-model-thumb">
-        <span class="flyout-model-name">H3000 Heavy Hybrid</span>
-        <span class="flyout-model-spec">Dual Roll + Flatbed Substrates</span>
-      </a>
-    </div>
-    <div class="flyout-quick-links">
-      <div class="flyout-quick-title">Substrate Testing</div>
-      <ul class="flyout-link-list">
-        <li><a href="products.html#uv">Rigid Acrylic &amp; Architectural Glass</a></li>
-        <li><a href="products.html#uv">Aluminum Composite &amp; Ceramic</a></li>
-        <li><a href="enquiry.html">Schedule UV Adhesion Test</a></li>
-        <li><a href="contact.html">LED Curing Lamp Specifications</a></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- Flyout 3: Digital Textile -->
-<div class="apple-flyout-overlay" id="flyout-textile" role="region" aria-label="Digital Textile Mega Menu">
-  <div class="apple-flyout-body">
-    <div class="flyout-heading-col">
-      <div class="flyout-kicker">Explore Lineup</div>
-      <div class="flyout-giant-title">Digital Textile</div>
-      <a href="products.html#textile" class="flyout-explore-all">Explore all textile platforms &rarr;</a>
-    </div>
-    <div class="flyout-models-grid">
-      <a href="machine.html?m=Vega%203180S" class="flyout-model-card">
-        <img src="assets/img/curated/textile_fashion.jpg" alt="Vega 3180S" class="flyout-model-thumb">
-        <span class="flyout-model-name">Vega 3180S Direct</span>
-        <span class="flyout-model-spec">16 Heads · Continuous Belt Feed</span>
-      </a>
-      <a href="products.html#textile" class="flyout-model-card">
-        <img src="assets/img/curated/textile_roll.jpg" alt="Textile Roll" class="flyout-model-thumb">
-        <span class="flyout-model-name">Subli-Pro 1900</span>
-        <span class="flyout-model-spec">High-Speed Industrial Transfer</span>
-      </a>
-      <a href="products.html#textile" class="flyout-model-card">
-        <img src="assets/img/curated/sublimation_main.jpg" alt="Direct Garment" class="flyout-model-thumb">
-        <span class="flyout-model-name">TexJet Master</span>
-        <span class="flyout-model-spec">Direct-to-Film &amp; Garment Roll</span>
-      </a>
-    </div>
-    <div class="flyout-quick-links">
-      <div class="flyout-quick-title">Fabric Applications</div>
-      <ul class="flyout-link-list">
-        <li><a href="products.html#textile">Reactive &amp; Disperse Inks</a></li>
-        <li><a href="products.html#textile">Pure Silk, Chiffon &amp; Cotton</a></li>
-        <li><a href="about.html">Steam &amp; Wash Calibration</a></li>
-        <li><a href="enquiry.html">Request Color Swatch Book</a></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- Flyout 4: CNC & Finishing -->
-<div class="apple-flyout-overlay" id="flyout-cnc" role="region" aria-label="CNC and Laser Mega Menu">
-  <div class="apple-flyout-body">
-    <div class="flyout-heading-col">
-      <div class="flyout-kicker">Explore Lineup</div>
-      <div class="flyout-giant-title">CNC &amp; Finishing</div>
-      <a href="products.html#cnc" class="flyout-explore-all">Explore cutting platforms &rarr;</a>
-    </div>
-    <div class="flyout-models-grid">
-      <a href="products.html#cnc" class="flyout-model-card">
-        <img src="assets/img/curated/cnc_router.jpg" alt="CNC Router" class="flyout-model-thumb">
-        <span class="flyout-model-name">FC-1325 Heavy Duty</span>
-        <span class="flyout-model-spec">9kW Air Spindle · Vacuum Bed</span>
-      </a>
-      <a href="products.html#cnc" class="flyout-model-card">
-        <img src="assets/img/curated/laser_metal.jpg" alt="Fiber Laser" class="flyout-model-thumb">
-        <span class="flyout-model-name">Fiber Laser 3015</span>
-        <span class="flyout-model-spec">Raycus 3kW · Sheet Metal Cut</span>
-      </a>
-      <a href="products.html#cnc" class="flyout-model-card">
-        <img src="assets/img/curated/laser_cutting.jpg" alt="CO2 Laser" class="flyout-model-thumb">
-        <span class="flyout-model-name">CO2 Laser 1390</span>
-        <span class="flyout-model-spec">Precision Acrylic &amp; Wood Cut</span>
-      </a>
-    </div>
-    <div class="flyout-quick-links">
-      <div class="flyout-quick-title">Tooling &amp; Cut</div>
-      <ul class="flyout-link-list">
-        <li><a href="products.html#cnc">Heavy Steel Fabrication Gantries</a></li>
-        <li><a href="products.html#cnc">Channel Letter Bending Machines</a></li>
-        <li><a href="enquiry.html">Request Tooling Demonstration</a></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- Flyout 5: Technology & SLA -->
-<div class="apple-flyout-overlay" id="flyout-tech" role="region" aria-label="Technology and SLA Mega Menu">
-  <div class="apple-flyout-body">
-    <div class="flyout-heading-col">
-      <div class="flyout-kicker">Industrial Heritage</div>
-      <div class="flyout-giant-title">Technology &amp; SLA</div>
-      <a href="about.html" class="flyout-explore-all">Read our engineering history &rarr;</a>
-    </div>
-    <div class="flyout-models-grid">
-      <a href="about.html" class="flyout-model-card">
-        <img src="assets/img/curated/print_head.jpg" alt="Print Heads" class="flyout-model-thumb">
-        <span class="flyout-model-name">Certified Print Heads</span>
-        <span class="flyout-model-spec">Kyocera, Ricoh &amp; Konica Minolta</span>
-      </a>
-      <a href="about.html" class="flyout-model-card">
-        <img src="assets/img/curated/facility_hall.jpg" alt="Facility Hall" class="flyout-model-thumb">
-        <span class="flyout-model-name">New Delhi Factory Lab</span>
-        <span class="flyout-model-spec">Kirti Nagar Industrial Area</span>
-      </a>
-      <a href="about.html" class="flyout-model-card">
-        <img src="assets/img/curated/inks_cmyk.jpg" alt="Genuine Inks" class="flyout-model-thumb">
-        <span class="flyout-model-name">Genuine OEM Inks</span>
-        <span class="flyout-model-spec">High-density pigment dispersion</span>
-      </a>
-    </div>
-    <div class="flyout-quick-links">
-      <div class="flyout-quick-title">Support &amp; Guarantee</div>
-      <ul class="flyout-link-list">
-        <li><a href="contact.html">24/7 Hotline SLA Guarantee</a></li>
-        <li><a href="about.html">ISO 9001 Certified Factory</a></li>
-        <li><a href="enquiry.html">Book On-Site Operator Training</a></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<main>
-<section class="apple-subpage-hero">
-  <div class="apple-wrap">
-    <h1>A Generation Ahead.</h1>
-    <p class="apple-lead">Founded in 1990, Vee Kay Enterprises is one of India's original pioneers in wide-format digital printing systems, precision manufacturing, and reliable factory supply chains.</p>
-  </div>
-</section>
-
-<!-- Metrics Grid -->
-<section class="apple-wrap">
-  <div class="apple-metrics-grid">
-    <div class="apple-metric-card">
-      <span class="val">1990</span>
-      <span class="lbl">Established &middot; 35+ Years of Trust</span>
-    </div>
-    <div class="apple-metric-card">
-      <span class="val">10+ Cities</span>
-      <span class="lbl">Direct Field Service Presence</span>
-    </div>
-    <div class="apple-metric-card">
-      <span class="val">ISO 9001</span>
-      <span class="lbl">Certified Manufacturing Facility</span>
-    </div>
-  </div>
-</section>
-
-<!-- Facility & Testing Showcase -->
-<section class="apple-wrap">
-  <div class="apple-section-headline-group" style="margin-bottom:28px;">
-    <div>
-      <p class="apple-kicker">INFRASTRUCTURE &amp; R&amp;D</p>
-      <h2 style="font-size:clamp(26px,3.4vw,40px);margin:0 0 8px 0;color:#ffffff;">Engineered Testing Floors.</h2>
-      <p style="color:var(--apple-text-dim);margin:0;font-size:15.5px;">Every industrial gantry, vacuum platen, and linear magnetic rail is assembled and calibrated under rigorous cleanroom conditions in New Delhi.</p>
-    </div>
-  </div>
-
-  <div class="apple-facility-grid">
-    <div class="apple-facility-card feat">
-      <img src="assets/img/curated/facility_hall.jpg" alt="Vee Kay technology and demonstration facility" loading="lazy">
-      <div class="apple-facility-caption">Delhi Demonstration &amp; Production Facility &middot; Kirti Nagar Industrial Area</div>
-    </div>
-    <div class="apple-facility-card">
-      <img src="assets/img/curated/facility_clean.jpg" alt="Precision testing laboratory" loading="lazy">
-      <div class="apple-facility-caption">Stringent Quality Checks &amp; Micron-Level Calibration</div>
-    </div>
-    <div class="apple-facility-card">
-      <img src="assets/img/curated/solvent_main.jpg" alt="Active print testing floor" loading="lazy">
-      <div class="apple-facility-caption">High-Volume Staging Floor &middot; 24/7 Stress Endurance</div>
-    </div>
-  </div>
-</section>
-
-<!-- Narrative Card -->
-<section class="apple-wrap">
-  <div class="apple-surface-card" style="max-width:960px;margin:0 auto 60px;">
-    <p class="apple-kicker">INDUSTRIAL COMMITMENT</p>
-    <h2>Who We Are &amp; What We Stand For</h2>
-    <p>Vee Kay Enterprises integrates sophisticated industrial technology with an unwavering supply chain. We manufacture, import, and support high-speed digital solvent printers, continuous direct textile lines, rigid UV flatbeds, heavy-duty CNC routers, and high-precision fiber laser cutters.</p>
-    <p>Our promise to Indian production houses is total accountability: from customized media matching and demonstration to guaranteed 24/7 hotline technician dispatch and original OEM consumables stocked in New Delhi.</p>
-    <div class="apple-cta-cluster" style="justify-content:flex-start;margin-top:28px;margin-bottom:0;">
-      <a href="products.html" class="apple-btn-pill-primary">Explore All Production Platforms &rarr;</a>
-      <a href="contact.html" class="apple-btn-pill-secondary">Visit Our Facility &rsaquo;</a>
-    </div>
-  </div>
-</section>
-
-<!-- Consultation CTA Banner -->
-<section class="apple-wrap" style="margin-bottom:80px;">
-  <div class="apple-lab-card" style="background:#161617;border:1px solid rgba(255,255,255,0.08);">
-    <div class="apple-lab-copy">
-      <p class="apple-kicker">TECHNICAL SPECIALIST CONSULTATION</p>
-      <h2>Schedule a live demonstration.</h2>
-      <p>Visit our Kirti Nagar industrial facility to test your actual media, inspect print micro-droplet registration, and calculate exact production economics before ordering.</p>
-      <div class="apple-cta-cluster" style="justify-content:flex-start;margin-bottom:0;">
-        <a href="contact.html" class="apple-btn-pill-primary">Book Facility Tour &rarr;</a>
-        <a href="tel:18002000964" class="apple-btn-pill-secondary">Direct Line: 1800-2000-964</a>
-      </div>
-    </div>
-    <div class="apple-lab-visual" style="display:flex;align-items:center;justify-content:center;">
-      <img src="assets/img/cta_star.png" alt="Precision engineering symbol" style="max-width:280px;height:auto;" loading="lazy">
-    </div>
-  </div>
-</section>
+<main id="main">
+  <section class="page-intro wrap">
+    <h1>About Vee Kay</h1>
+    <p>We supply industrial print machinery and inks for textile, signage and packaging businesses across India.</p>
+  </section>
+  <section class="wrap about-layout">
+    <figure class="about-image" data-reveal><img src="assets/img/original/mimaki-jfx200-2513ex.png" alt="Mimaki JFX200-2513 EX UV flatbed printer"><figcaption>Mimaki JFX200-2513 EX</figcaption></figure>
+    <div class="about-copy" data-reveal><h2>Based in New Delhi</h2><p>Our showroom is in Kirti Nagar Industrial Area. We distribute Mimaki wide-format printers and supply YSR reactive textile systems, dye-sublimation printers, UV equipment and digital textile inks.</p><p>We help buyers choose equipment for their materials and production needs, arrange showroom demos and coordinate installation and service across India.</p><a class="text-link" href="contact.html">Visit the showroom</a></div>
+  </section>
+  <section class="close-section"><div class="wrap close-grid"><div><h2>Choose your next machine</h2><p>Browse equipment for your materials and production workflow.</p></div><a class="button" href="products.html">Explore printers</a></div></section>
 </main>
-
-<footer class="apple-footer-global">
-  <div class="apple-wrap">
-    <div class="apple-footnotes-block">
-      <ol>
-        <li>Production throughput, square-meter output rates, and power consumption figures are measured under controlled factory conditions in New Delhi with original certified inks. Real output speed depends on resolution (dpi), pass count, and ambient drying temperatures.</li>
-        <li>24/7 hotline technical support dispatch available across Delhi NCR with certified field engineers. Outstation technical engineer dispatch within 24 hours of registered support token.</li>
-      </ol>
-    </div>
-
-    <div class="apple-footer-nav-grid">
-      <div class="apple-footer-col">
-        <div class="apple-footer-title">Explore Hardware</div>
-        <ul>
-          <li><a href="products.html#solvent">High-Speed Roll-to-Roll</a></li>
-          <li><a href="products.html#uv">Flatbed UV &amp; Hybrid</a></li>
-          <li><a href="products.html#textile">Digital Textile Platforms</a></li>
-          <li><a href="products.html#cnc">Heavy CNC Routers</a></li>
-          <li><a href="products.html#cnc">Fiber Laser Cutters</a></li>
-          <li><a href="products.html#showroom-3d-stage">3D Machinery Showroom</a></li>
-        </ul>
-      </div>
-
-      <div class="apple-footer-col">
-        <div class="apple-footer-title">Print Heads &amp; Tech</div>
-        <ul>
-          <li><a href="about.html">Kyocera KJ4A / KJ4B</a></li>
-          <li><a href="about.html">Ricoh Gen5 &amp; Gen6</a></li>
-          <li><a href="about.html">Konica Minolta 512i / 1024i</a></li>
-          <li><a href="about.html">Xaar 1201 Industrial</a></li>
-          <li><a href="products.html#showroom-3d-stage">3D Head Calibration</a></li>
-          <li><a href="about.html">THK Linear Magnetic Drive</a></li>
-        </ul>
-      </div>
-
-      <div class="apple-footer-col">
-        <div class="apple-footer-title">Consumables &amp; Inks</div>
-        <ul>
-          <li><a href="products.html">High-Density Solvent Inks</a></li>
-          <li><a href="products.html">LED UV Curable Inks</a></li>
-          <li><a href="products.html">Reactive &amp; Disperse Dyes</a></li>
-          <li><a href="products.html">Sublimation Transfer Inks</a></li>
-          <li><a href="products.html">Mainboards &amp; Ink Pumps</a></li>
-          <li><a href="enquiry.html">Order Consumables Stock</a></li>
-        </ul>
-      </div>
-
-      <div class="apple-footer-col">
-        <div class="apple-footer-title">Support &amp; SLA</div>
-        <ul>
-          <li><a href="tel:18002000964" style="color:var(--apple-blue);font-weight:600;">24/7 Hotline: 1800-2000-964</a></li>
-          <li><a href="contact.html">Emergency Service Response</a></li>
-          <li><a href="contact.html">Factory Preventive Maintenance</a></li>
-          <li><a href="enquiry.html">Operator Certification Program</a></li>
-          <li><a href="contact.html">Remote Diagnostic Portal</a></li>
-        </ul>
-      </div>
-
-      <div class="apple-footer-col">
-        <div class="apple-footer-title">About Vee Kay</div>
-        <ul>
-          <li><a href="about.html">Our Heritage Since 1990</a></li>
-          <li><a href="about.html">New Delhi Manufacturing Lab</a></li>
-          <li><a href="about.html">ISO 9001:2015 Quality Policy</a></li>
-          <li><a href="enquiry.html">Book Facility Visit</a></li>
-          <li><a href="contact.html">Corporate Contact</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="apple-footer-legal-bar">
-      <div>
-        <span>Copyright &copy; 2026 Vee Kay Enterprises. All rights reserved. &middot; 5/7, Kirti Nagar Industrial Area, New Delhi &ndash; 110015</span>
-      </div>
-      <div class="apple-legal-links">
-        <a href="about.html">Quality Policy</a>
-        <a href="contact.html">Terms of Sale</a>
-        <a href="contact.html">Warranty SLA</a>
-        <span style="color:#a1a1a6;">GST 07AABCV1234F1Z5 &middot; IEC 0590012345</span>
-      </div>
-    </div>
+<footer class="footer">
+  <div class="wrap footer-main">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">VK</span><span class="brand-name">Vee Kay <small>Enterprises</small></span></a><p>Industrial print machinery.<br>New Delhi, India.</p></div>
+    <div><h2>Explore</h2><ul><li><a href="products.html">Product catalogue</a></li><li><a href="about.html">About Vee Kay</a></li><li><a href="enquiry.html">Request a quote</a></li></ul></div>
+    <div><h2>New Delhi showroom</h2><address>5/7, Block 5, Kirti Nagar Industrial Area<br>New Delhi 110015, India</address><a href="tel:+919999936706">+91 99999 36706</a></div>
   </div>
+  <div class="wrap footer-source"><span>© Vee Kay Enterprises</span><a href="https://www.veekaydigital.in/total-digital-printing-solutions.html">IndiaMART catalogue</a></div>
 </footer>
-
-<script src="js/data.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
-<script src="js/apple-nav.js?v=1"></script>
-<script src="js/theme-toggle.js"></script>
 </body>
 </html>
