@@ -7,7 +7,69 @@
   const menu = document.querySelector(".nav-toggle");
   const responsiveNav = matchMedia("(max-width: 740px)");
   const navArrivalKey = "veekay-nav-arrival";
+  const interactive = "a[href], button, select, input, textarea, summary";
+  const presses = new WeakMap();
   let switching = false;
+  let scrollFrame = 0;
+
+  function stopScroll() {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  }
+
+  function scrollSlowlyTo(top) {
+    stopScroll();
+    const from = window.scrollY;
+    const to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+    const distance = to - from;
+    if (motion.matches || Math.abs(distance) < 2) {
+      window.scrollTo({ top: to, behavior: "instant" });
+      return;
+    }
+    const duration = Math.max(760, Math.min(1500, 540 + Math.abs(distance) * .65));
+    const started = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      window.scrollTo({ top: from + distance * eased, behavior: "instant" });
+      scrollFrame = progress < 1 ? requestAnimationFrame(advance) : 0;
+    }
+    scrollFrame = requestAnimationFrame(advance);
+  }
+
+  for (const event of ["wheel", "touchstart", "pointerdown"]) {
+    window.addEventListener(event, stopScroll, { passive: true });
+  }
+  window.addEventListener("keydown", event => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stopScroll();
+  });
+  motion.addEventListener("change", stopScroll);
+
+  function animatePress(control) {
+    if (typeof control.animate !== "function") return;
+    presses.get(control)?.cancel();
+    const frames = motion.matches
+      ? [{ opacity: .74 }, { opacity: 1 }]
+      : [{ scale: ".975", opacity: .76 }, { scale: "1", opacity: 1 }];
+    presses.set(control, control.animate(frames, { duration: 155, easing: "ease-out" }));
+  }
+
+  function plainLink(event, link) {
+    return link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey
+      && !event.altKey && !link.target && !link.hasAttribute("download");
+  }
+
+  function navigateTo(destination, delay) {
+    window.setTimeout(() => {
+      try { sessionStorage.setItem(navArrivalKey, destination.pathname + destination.search); } catch { /* Storage is optional. */ }
+      location.assign(destination.href);
+    }, delay);
+  }
+
+  document.addEventListener("click", event => {
+    const control = event.target.closest(interactive);
+    if (control && !control.matches(':disabled, [aria-disabled="true"]')) animatePress(control);
+  }, { capture: true });
 
   function setMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
@@ -17,7 +79,7 @@
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", event => {
     const link = event.target.closest("a");
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
+    if (event.defaultPrevented || !plainLink(event, link)) return;
     const destination = new URL(link.href);
     if (destination.origin !== location.origin || destination.hash || destination.href === location.href || typeof link.animate !== "function") return;
     event.preventDefault();
@@ -46,13 +108,19 @@
       { duration, easing: "cubic-bezier(.22,.72,.27,1)", fill: "both" }
     );
 
-    window.setTimeout(() => {
-      try { sessionStorage.setItem(navArrivalKey, destination.pathname + destination.search); } catch { /* Navigation still works without storage. */ }
-      location.assign(destination.href);
-    }, duration);
+    navigateTo(destination, duration);
   });
   document.addEventListener("click", event => {
     if (!event.target.closest(".nav-island")) setMenu(false);
+    const link = event.target.closest("a[href]");
+    if (event.defaultPrevented || !plainLink(event, link) || link.matches(".skip-link") || typeof link.animate !== "function") return;
+    const destination = new URL(link.href);
+    if (destination.origin !== location.origin || destination.href === location.href) return;
+    if (destination.pathname === location.pathname && destination.search === location.search && destination.hash) return;
+    event.preventDefault();
+    if (switching) return;
+    switching = true;
+    navigateTo(destination, motion.matches ? 80 : 115);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
@@ -274,23 +342,28 @@
       }
     }
 
-    function showApplication(index, behavior) {
+    function showApplication(index, animate) {
       const target = Math.max(0, Math.min(last, index));
       const start = window.scrollY + applications.getBoundingClientRect().top;
-      window.scrollTo({ top: start + stride * target, behavior });
+      const top = start + stride * target;
+      if (animate) scrollSlowlyTo(top);
+      else {
+        stopScroll();
+        window.scrollTo({ top, behavior: "instant" });
+      }
     }
 
     controls.addEventListener("click", event => {
       const button = event.target.closest("[data-application-step]");
       if (stride && button && button.getAttribute("aria-disabled") !== "true") {
-        showApplication(active + Number(button.dataset.applicationStep), "smooth");
+        showApplication(active + Number(button.dataset.applicationStep), true);
       }
     });
 
     track.addEventListener("focusin", event => {
       const index = cards.indexOf(event.target.closest(".application-card"));
       if (stride && index !== -1 && Math.abs(index - position) > .01) {
-        showApplication(index, "instant");
+        showApplication(index, false);
         drawApplications();
       }
     });
@@ -324,8 +397,14 @@
     || products.find(product => product.id === PRODUCT_ALIASES[key]);
 
   function media(product, className, lazy) {
+    const srcset = typeof CATALOGUE_IMAGE_SRCSETS === "undefined" ? "" : CATALOGUE_IMAGE_SRCSETS[product.img];
+    const sizes = lazy
+      ? "(max-width: 740px) calc(45vw - 16px), (max-width: 1700px) calc(29vw - 24px), 465px"
+      : "(max-width: 740px) calc(90vw - 26px), (max-width: 1700px) calc(45vw - 52px), 740px";
     const image = product.img
-      ? '<img src="' + html(product.img) + '" alt="' + html(product.name) + '"' + (lazy ? ' loading="lazy"' : '') + '>'
+      ? '<img src="' + html(product.img) + '" alt="' + html(product.name) + '" decoding="async"'
+        + (srcset ? ' srcset="' + html(srcset) + '" sizes="' + sizes + '"' : '')
+        + (lazy ? ' loading="lazy"' : '') + '>'
       : '';
     return '<div class="catalog-media ' + className + '">' + image
       + '<span class="image-note"' + (image ? ' hidden' : '') + '>Product photo unavailable</span></div>';
@@ -414,8 +493,17 @@
 
       if (appendFrom) {
         grid.insertAdjacentHTML("beforeend", results.slice(appendFrom, visible).map(productCard).join(""));
-        grid.children[appendFrom]?.focus({ preventScroll: true });
-        grid.children[appendFrom]?.scrollIntoView({ block: "nearest" });
+        const firstAdded = grid.children[appendFrom];
+        if (firstAdded) {
+          firstAdded.focus({ preventScroll: true });
+          const { top, bottom, height } = firstAdded.getBoundingClientRect();
+          const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          if (top < inset || (bottom > window.innerHeight && height > window.innerHeight - inset)) {
+            scrollSlowlyTo(window.scrollY + top - inset);
+          } else if (bottom > window.innerHeight) {
+            scrollSlowlyTo(window.scrollY + bottom - window.innerHeight + 16);
+          }
+        }
       } else {
         grid.innerHTML = results.slice(0, visible).map(productCard).join("");
       }

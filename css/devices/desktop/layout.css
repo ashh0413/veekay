@@ -1,0 +1,5 @@
+@media (min-width: 961px) {
+  .featured-grid { grid-template-columns: 1.26fr 1fr .94fr; }
+  .featured-card:nth-child(2) { margin-top: 45px; }
+  .featured-card:nth-child(3) { margin-top: 88px; }
+}
