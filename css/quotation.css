@@ -1,0 +1,99 @@
+.quote-intro { padding-block: clamp(18px, 2.6vw, 40px) clamp(28px, 4.3vw, 64px); }
+.quote-intro p { max-width: 54ch; }
+.quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 66px);
+  margin-bottom: clamp(55px, 8vw, 112px);
+}
+.quote-layout h2 { font-size: clamp(1.9rem, 3.35vw, 3.4rem); margin-bottom: 1.3rem; }
+.quote-layout label { display: block; font-weight: 550; line-height: 1.3; margin-bottom: .45rem; }
+.quote-layout input, .quote-layout select, .quote-layout textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid #748599;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+.quote-layout textarea { display: block; resize: vertical; }
+.quote-layout input::placeholder, .quote-layout textarea::placeholder { color: var(--muted); }
+.quote-layout :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; scroll-margin-block: .75rem; }
+.quote-layout .button:disabled { opacity: .66; cursor: not-allowed; }
+.quote-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: .6rem .85rem;
+  margin-bottom: 1.45rem;
+}
+.quote-picker #quote-matches { margin: 0; align-self: center; }
+.quote-picker .button { justify-self: end; }
+.quote-hint { color: var(--muted); max-width: 64ch; font-size: .93rem; margin-block: .65rem 1rem; }
+.quote-hint:empty { margin: 0; }
+.quote-optional { margin-inline-start: .4rem; color: var(--muted); font-size: .86rem; font-weight: 450; }
+.quote-empty { background: var(--wash); border-radius: 12px; padding: 1.1rem 1.2rem; color: var(--muted); }
+.quote-lines { list-style: none; margin: 0; padding: 0; }
+.quote-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(4.25rem, .35fr) minmax(8rem, .73fr) auto;
+  align-items: end;
+  gap: .65rem .85rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.quote-line:last-child { border-bottom: 1px solid var(--line); }
+.quote-line-product { align-self: center; min-width: 0; overflow-wrap: anywhere; }
+.quote-line-product a { text-underline-offset: .19em; }
+.quote-line-product h3 { font-size: 1.15rem; line-height: 1.24; letter-spacing: -.018em; }
+.quote-line-product p { color: var(--muted); font-size: .81rem; margin-top: .34rem; }
+.quote-line label { margin: 0; }
+.quote-line label :is(input, select) { display: block; margin-top: .4rem; }
+.quote-line input:invalid { border-color: #a3312f; }
+.quote-line .quote-remove { min-height: 44px; padding-inline: .8rem; font-size: .87rem; }
+.quote-brief { background: var(--ice); border-radius: 14px; padding: clamp(16px, 2.8vw, 36px); }
+.quote-brief [readonly] { line-height: 1.55; background: #f9fbfd; }
+.quote-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
+.quote-review-link { display: none; }
+#quote-send-help { margin-bottom: .25rem; }
+.quote-contact-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .55rem; }
+.quote-demo { grid-column: 1 / -1; border-block: 1px solid var(--line); }
+.quote-demo summary { cursor: pointer; padding: .9rem 0; min-height: 46px; font-weight: 550; }
+.quote-demo-content { padding: .25rem 0 1.25rem; }
+.quote-demo-content > p { max-width: 63ch; }
+.quote-demo form { display: flex; gap: .7rem 1rem; flex-wrap: wrap; align-items: end; margin-top: .95rem; }
+.quote-demo form > div { min-width: min(100%, 15rem); }
+.quote-hint:is(#quote-brief-status, #quote-test-status):not(:empty) { color: var(--ink); font-weight: 550; }
+.quote-fallback { margin-bottom: 3rem; padding-block: .9rem; }
+.quote-print-document { display: none; }
+
+@media (max-width: 1200px) {
+  .quote-line { grid-template-columns: minmax(4.25rem, .44fr) minmax(8rem, 1fr) auto; }
+  .quote-line-product { grid-column: 1 / -1; }
+}
+
+@media (max-width: 850px) {
+  .quote-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 5.2vw, 42px); }
+  .quote-review-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .65rem; margin-bottom: .55rem; }
+  #quote-brief-heading { scroll-margin-top: .75rem; }
+}
+
+@media (max-width: 430px) {
+  .quote-picker { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .quote-picker .button { justify-self: start; }
+  .quote-line { grid-template-columns: minmax(4.25rem, .55fr) minmax(7.15rem, 1fr); }
+  .quote-line .quote-remove { grid-column: 1 / -1; }
+  .quote-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote-actions .button { width: 100%; padding-inline: .65rem; }
+  .quote-actions > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+}
+
+@media print {
+  .quote-page .quote-intro, .quote-page .quote-layout, .quote-page .quote-fallback { display: none; }
+  .quote-print-document { display: block; }
+  .quote-print-document h2 { margin-bottom: 1rem; }
+  .quote-print-document pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+}

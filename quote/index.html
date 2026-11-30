@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Prepare a multi-product equipment quotation brief with model references, quantities and alternatives.">
+  <meta name="theme-color" content="#f8f9f7">
+  <title>Prepare a quotation | Vee Kay Enterprises</title>
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="stylesheet" href="../css/showcase.css">
+  <link rel="stylesheet" href="../css/devices/desktop/layout.css" media="(min-width: 961px)">
+  <link rel="stylesheet" href="../css/devices/laptop/layout.css" media="(min-width: 961px)">
+  <link rel="stylesheet" href="../css/devices/tablet/layout.css" media="(max-width: 980px)">
+  <link rel="stylesheet" href="../css/devices/mobile/layout.css" media="(max-width: 740px), (max-height: 519px)">
+  <link rel="stylesheet" href="../css/platform.css">
+  <link rel="stylesheet" href="../css/quotation.css">
+  <script src="../js/platform-catalogue.js" defer></script>
+  <script src="../js/platform-policy.js" defer></script>
+  <script src="../js/showcase.js" defer></script>
+  <script src="../js/quotation.js" defer></script>
+</head>
+<body class="platform-page quote-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="nav-island">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">VK</span><span class="brand-name">Vee Kay <small>Enterprises</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true"></span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../products.html">Products</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a class="mobile-quote" href="../enquiry.html">Request a quote</a>
+    </nav>
+    <a class="button nav-quote" href="../enquiry.html">Request a quote</a>
+  </div>
+</header>
+<main id="main">
+  <nav class="wrap platform-breadcrumb" aria-label="Breadcrumb">
+    <ol><li><a href="../products.html">Products</a></li><li aria-current="page">Quotation brief</li></ol>
+  </nav>
+  <header class="wrap platform-intro quote-intro">
+    <h1>Prepare a quotation</h1>
+    <p>List the equipment you want priced together and the alternatives you want priced separately. Review the brief before you share it with Vee Kay.</p>
+  </header>
+  <div class="wrap quote-layout" id="quote-tool" hidden>
+    <section class="quote-equipment" aria-labelledby="quote-equipment-heading">
+      <h2 id="quote-equipment-heading">Your equipment shortlist</h2>
+      <form id="quote-add" class="quote-picker">
+        <div>
+          <label for="quote-search">Find a product</label>
+          <input id="quote-search" type="search" maxlength="100" autocomplete="off" placeholder="Search by model name or ID">
+        </div>
+        <div>
+          <label for="quote-product">Choose a model</label>
+          <select id="quote-product" required aria-describedby="quote-matches"></select>
+        </div>
+        <p class="quote-hint" id="quote-matches" role="status"></p>
+        <button class="button button-outline" id="quote-add-button" type="submit">Add product</button>
+      </form>
+      <p class="quote-hint" id="quote-line-help">Price alternatives separately. Items marked Required together belong in the same quotation.</p>
+      <a class="text-link quote-review-link" id="quote-review-link" href="#quote-brief-heading" hidden>Review your brief</a>
+      <p class="quote-empty" id="quote-empty">Your shortlist is empty. Add a product to start the brief.</p>
+      <ul class="quote-lines" id="quote-lines" aria-label="Selected products"></ul>
+      <p class="quote-hint" id="quote-line-status" role="status"></p>
+    </section>
+    <section class="quote-brief" aria-labelledby="quote-brief-heading">
+      <h2 id="quote-brief-heading" tabindex="-1">Your quotation brief</h2>
+      <label for="quote-notes">Job notes <span class="quote-optional">Optional</span></label>
+      <textarea id="quote-notes" rows="4" maxlength="2000" autocomplete="off" aria-describedby="quote-notes-help" placeholder="Material, intended output, installation or training questions"></textarea>
+      <p class="quote-hint" id="quote-notes-help">Notes stay in this page until you choose to copy, download or print your brief.</p>
+      <label for="quote-draft">Review the draft</label>
+      <textarea id="quote-draft" rows="9" readonly aria-describedby="quote-draft-help" placeholder="Add a product to build your brief"></textarea>
+      <p class="quote-hint" id="quote-draft-help">Review the quantities, alternatives and notes before sharing the brief.</p>
+      <div class="quote-actions">
+        <button class="button" id="quote-copy" type="button" disabled>Copy brief</button>
+        <button class="button button-outline" id="quote-download" type="button" disabled>Download text</button>
+        <button class="button button-outline" id="quote-print" type="button" disabled>Print brief</button>
+      </div>
+      <p class="quote-hint" id="quote-brief-status" role="status"></p>
+      <p class="quote-hint" id="quote-send-help">Paste the copied brief into your message to Vee Kay or attach the downloaded text file. Contact details open in a new tab so your brief stays here.</p>
+      <a class="text-link quote-contact-link" href="../contact.html" target="_blank" rel="noopener" aria-describedby="quote-send-help">Find where to send my brief</a>
+    </section>
+    <details class="quote-demo" id="quote-demo" hidden>
+      <summary>Test the local enquiry intake</summary>
+      <div class="quote-demo-content">
+        <p>Save a sample request on this device to check the preview workflow. The test uses the selected product IDs, quantities and roles. It excludes notes and sends no email.</p>
+        <form id="quote-demo-form">
+          <div>
+            <label for="quote-scenario">Sample scenario</label>
+            <select id="quote-scenario" required>
+              <option value="">Choose a scenario</option>
+              <option value="sheet-signage">Rigid signage</option>
+              <option value="roll-graphics">Roll graphics</option>
+              <option value="textile">Textile printing</option>
+              <option value="equipment">Equipment selection</option>
+            </select>
+          </div>
+          <button class="button button-outline" id="quote-submit-test" type="submit" disabled>Save local test request</button>
+        </form>
+        <p class="quote-hint" id="quote-test-status" role="status"></p>
+      </div>
+    </details>
+  </div>
+  <p class="wrap quote-fallback" id="quote-fallback">Browse the <a class="text-link" href="../products.html">catalogue</a> or <a class="text-link" href="../contact.html">contact Vee Kay</a> with the names and quantities you need.</p>
+  <section class="quote-print-document" aria-label="Printable quotation brief">
+    <h2>Equipment quotation brief</h2>
+    <pre id="quote-print-content"></pre>
+  </section>
+</main>
+<template id="quote-line-template">
+  <li class="quote-line">
+    <div class="quote-line-product">
+      <h3><a class="text-link" data-model-link></a></h3>
+      <p data-model-id></p>
+    </div>
+    <label>Quantity <input data-quantity type="number" inputmode="numeric" min="1" max="99" step="1" value="1" required></label>
+    <label>Quote as
+      <select data-role>
+        <option value="alternative">Alternative</option>
+        <option value="required">Required together</option>
+      </select>
+    </label>
+    <button class="button button-outline quote-remove" type="button" data-remove>Remove</button>
+  </li>
+</template>
+<footer class="footer">
+  <div class="wrap footer-main">
+    <div><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">VK</span><span class="brand-name">Vee Kay <small>Enterprises</small></span></a><p>Industrial print machinery.<br>New Delhi, India.</p></div>
+    <div><h2>Explore</h2><ul><li><a href="../products.html">Product catalogue</a></li><li><a href="../about.html">About Vee Kay</a></li><li><a href="../enquiry.html">Request a quote</a></li></ul></div>
+    <div><h2>New Delhi showroom</h2><address>5/7, Block 5, Kirti Nagar Industrial Area<br>New Delhi 110015, India</address><a href="tel:+919999936706">+91 99999 36706</a></div>
+  </div>
+  <div class="wrap footer-source"><span>© Vee Kay Enterprises</span><a href="https://www.veekaydigital.in/total-digital-printing-solutions.html">IndiaMART catalogue</a></div>
+</footer>
+</body>
+</html>

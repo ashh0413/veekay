@@ -269,77 +269,60 @@
   const applications = document.querySelector(".applications");
   if (applications) {
     const stage = applications.querySelector(".application-stage");
+    const viewport = applications.querySelector(".application-window");
     const track = applications.querySelector(".application-track");
     const cards = Array.from(track.children);
     const images = Array.from(track.querySelectorAll("img"));
     const controls = applications.querySelector(".application-controls");
     const count = controls.querySelector(".application-count");
-    const [previous, next] = controls.querySelectorAll("button");
+    const [previous, next] = controls.querySelectorAll("[data-application-step]");
+    const titles = cards.map(card => card.querySelector("h3").textContent);
+    const dots = titles.map((title, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "application-dot";
+      button.dataset.applicationIndex = index;
+      button.setAttribute("aria-label", "Show " + title);
+      button.setAttribute("aria-controls", track.id);
+      return button;
+    });
+    controls.querySelector(".application-dots").append(...dots);
     const last = cards.length - 1;
-    const supported = last > 0 && typeof track.animate === "function";
-    const beat = 1000;
     let stride = 0;
     let frame = 0;
     let position = -1;
     let active = -1;
-    let animations = [];
+    let swipe;
 
     applications.style.setProperty("--application-steps", String(last));
-
-    function pausedTranslation(element, from, to, duration) {
-      const animation = element.animate([
-        { transform: "translate3d(" + from + "%, 0, 0)" },
-        { transform: "translate3d(" + to + "%, 0, 0)" }
-      ], { duration, fill: "both" });
-      animation.pause();
-      return animation;
-    }
 
     function drawApplications() {
       frame = 0;
       if (!stride) return;
 
-      const progress = Math.max(0, Math.min(last, -applications.getBoundingClientRect().top / stride));
-      const panel = Math.floor(progress);
-      // Brief holds at each end let a whole card settle before the next one slides in.
-      const t = Math.max(0, Math.min(1, (progress - panel - .16) / .68));
-      const eased = panel + t * t * (3 - 2 * t);
-      if (position === eased) return;
-      position = eased;
-      animations[0].currentTime = position * beat;
-      for (let index = 0; index < images.length; index++) {
-        const offset = Math.max(-1, Math.min(1, position - index));
-        animations[index + 1].currentTime = (1 + offset) * beat;
-      }
+      const rawProgress = Math.max(0, Math.min(last, -applications.getBoundingClientRect().top / stride));
+      const selected = Math.round(rawProgress);
+      const progress = Math.abs(rawProgress - selected) * stride <= 1 ? selected : rawProgress;
+      if (position === progress) return;
+      position = progress;
+      track.style.transform = "translate3d(" + (-100 * position) + "%, 0, 0)";
 
-      const selected = Math.round(position);
       if (selected !== active) {
+        dots[active]?.removeAttribute("aria-current");
         active = selected;
-        count.textContent = (active + 1) + " of " + cards.length;
+        dots[active].setAttribute("aria-current", "true");
+        count.textContent = titles[active] + ", " + (active + 1) + " of " + cards.length;
         previous.setAttribute("aria-disabled", String(active === 0));
         next.setAttribute("aria-disabled", String(active === last));
       }
     }
 
     function measureApplications() {
-      const enabled = supported;
+      const enabled = last > 0;
       applications.classList.toggle("is-live", enabled);
-      applications.classList.toggle("is-rest", !enabled);
       controls.hidden = !enabled;
       stride = enabled ? (applications.offsetHeight - stage.offsetHeight) / last : 0;
-      if (stride) {
-        if (!animations.length) {
-          animations = [
-            pausedTranslation(track, 0, -100 * last, last * beat),
-            ...images.map(image => pausedTranslation(image, -5, 5, 2 * beat))
-          ];
-        }
-        drawApplications();
-      } else {
-        position = -1;
-        animations.forEach(animation => animation.cancel());
-        animations = [];
-      }
+      drawApplications();
     }
 
     function showApplication(index, animate) {
@@ -354,9 +337,32 @@
     }
 
     controls.addEventListener("click", event => {
-      const button = event.target.closest("[data-application-step]");
-      if (stride && button && button.getAttribute("aria-disabled") !== "true") {
-        showApplication(active + Number(button.dataset.applicationStep), true);
+      const button = event.target.closest("button");
+      if (!stride || !button || button.getAttribute("aria-disabled") === "true") return;
+      const target = button.dataset.applicationIndex ?? (active + Number(button.dataset.applicationStep));
+      showApplication(Number(target), true);
+    });
+    controls.addEventListener("keydown", event => {
+      if (!stride || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const target = Math.max(0, Math.min(last, active + (event.key === "ArrowRight" ? 1 : -1)));
+      dots[target].focus({ preventScroll: true });
+      showApplication(target, true);
+    });
+
+    viewport.addEventListener("pointerdown", event => {
+      if (stride && event.isPrimary && event.pointerType === "touch" && !event.target.closest("a, button")) {
+        swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      }
+    });
+    viewport.addEventListener("pointercancel", () => { swipe = undefined; });
+    viewport.addEventListener("pointerup", event => {
+      if (!swipe || event.pointerId !== swipe.id) return;
+      const travel = event.clientX - swipe.x;
+      const drift = event.clientY - swipe.y;
+      swipe = undefined;
+      if (Math.abs(travel) >= 48 && Math.abs(travel) > 1.25 * Math.abs(drift)) {
+        showApplication(active + (travel < 0 ? 1 : -1), true);
       }
     });
 
@@ -385,16 +391,52 @@
     }
   }
 
+  const approvedMedia = window.VEEKAY_APPROVED_MEDIA?.products ?? {};
+  const reviewMedia = window.VEEKAY_MEDIA_REVIEW?.products ?? {};
+  const imagesFor = id => Object.hasOwn(approvedMedia, id) ? approvedMedia[id] : reviewMedia[id];
+  function mountProductMedia(container) {
+    const component = window.VeekayProductMedia;
+    if (!component) return;
+    for (const host of container.querySelectorAll("[data-product-media]:not([data-media-state])")) {
+      const id = host.dataset.productMedia;
+      const imageList = imagesFor(id);
+      if (!Array.isArray(imageList) || imageList.length === 0) continue;
+      const mode = host.dataset.mediaMode || "card";
+      const mounted = component.mount(host, imageList, {
+        mode, title: host.dataset.mediaTitle || imageList[0].alt, priority: mode === "detail",
+        sizes: host.dataset.mediaSizes
+      });
+      if (mounted) {
+        host.hidden = false;
+        const section = host.closest("[data-media-section]");
+        if (section) section.hidden = false;
+      }
+    }
+  }
+  mountProductMedia(document);
+
+  const reviewNote = document.querySelector("[data-image-review-note]");
+  if (window.VEEKAY_MEDIA_REVIEW && reviewNote) reviewNote.hidden = false;
+
   if (typeof VEEKAY_PRODUCTS === "undefined") return;
 
-  const products = [...VEEKAY_PRODUCTS, ...MARKET_PRODUCTS];
+  const products = [...VEEKAY_PRODUCTS, ...MARKET_PRODUCTS]
+    .filter(product => !veekayCatalogueProductIsHeld(product.id));
   const html = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
-  const productUrl = product => "machine.html?m=" + encodeURIComponent(product.id);
+  const reviewedUrl = product => VEEKAY_REVIEWED_ROUTES[product.id];
+  const productUrl = product => reviewedUrl(product) || ("machine.html?m=" + encodeURIComponent(product.id));
   const quoteUrl = product => "enquiry.html?machine=" + encodeURIComponent(product.id);
-  const lookup = key => products.find(product => product.id === key || product.name === key)
-    || products.find(product => product.id === PRODUCT_ALIASES[key]);
+  const modelKey = value => String(value).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
+  function lookup(key) {
+    if (!key) return undefined;
+    const exact = products.find(product => product.id === key || product.name === key || product.id === PRODUCT_ALIASES[key]);
+    if (exact) return exact;
+    const normalized = modelKey(key);
+    if (!normalized) return undefined;
+    return products.find(product => [product.id, product.name].some(value => modelKey(value) === normalized));
+  }
 
   function media(product, className, lazy) {
     const srcset = typeof CATALOGUE_IMAGE_SRCSETS === "undefined" ? "" : CATALOGUE_IMAGE_SRCSETS[product.img];
@@ -406,12 +448,13 @@
         + (srcset ? ' srcset="' + html(srcset) + '" sizes="' + sizes + '"' : '')
         + (lazy ? ' loading="lazy"' : '') + '>'
       : '';
-    return '<div class="catalog-media ' + className + '">' + image
+    return '<div class="catalog-media ' + className + '" data-product-media="' + html(product.id)
+      + '" data-media-mode="' + (lazy ? 'card' : 'detail') + '" data-media-title="' + html(product.name) + '">' + image
       + '<span class="image-note"' + (image ? ' hidden' : '') + '>Product photo unavailable</span></div>';
   }
 
   function watchImages(container) {
-    for (const image of container.querySelectorAll(".catalog-media img")) {
+    for (const image of container.querySelectorAll(".catalog-media img:not([data-asset-id])")) {
       const fallback = () => {
         image.hidden = true;
         image.nextElementSibling.hidden = false;
@@ -423,8 +466,40 @@
 
   const grid = document.querySelector("#catalog-grid");
   if (grid) {
+    const textCatalogue = new URLSearchParams(location.search).get("view") === "catalogue";
+    const currentView = textCatalogue ? "catalogue" : "products";
+    const hasPhoto = product => Boolean(product.img || imagesFor(product.id)?.length);
+    const photographedProducts = products.filter(hasPhoto);
+    // Strict separation: the products view lists photographed records only
+    // and the catalogue view the text-only remainder, even while a visitor
+    // searches or filters. A search that only matches the other view offers
+    // a link that carries the current search and filters across.
+    const inView = product => textCatalogue ? !hasPhoto(product) : hasPhoto(product);
+    const viewLinks = [...document.querySelectorAll("[data-catalog-view]")];
+    const otherView = document.querySelector("#catalog-other-view");
+    if (textCatalogue) {
+      document.title = "Catalogue | Vee Kay Enterprises";
+      document.querySelector("#catalog-heading").textContent = "Catalogue";
+      document.querySelector("#catalog-intro").textContent = "Search equipment references with specifications or descriptions.";
+      otherView.textContent = photographedProducts.length ? "Search products with photos" : "Browse the products view";
+    }
+    for (const link of viewLinks) {
+      if (link.dataset.catalogView === currentView) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    function setView(url, view) {
+      if (view === "catalogue") url.searchParams.set("view", view);
+      else url.searchParams.delete("view");
+      return url.pathname + url.search + url.hash;
+    }
+    function updateViewLinks() {
+      for (const link of viewLinks) link.href = setView(new URL(location.href), link.dataset.catalogView);
+      otherView.href = setView(new URL(location.href), textCatalogue ? "products" : "catalogue");
+    }
     const search = document.querySelector("#catalog-search");
     const sort = document.querySelector("#catalog-sort");
+    const brand = document.querySelector("#catalog-brand");
+    const verified = document.querySelector("#catalog-reviewed");
     const status = document.querySelector("#catalog-status");
     const categories = document.querySelector("#catalog-categories");
     const reset = document.querySelector("#catalog-reset");
@@ -433,21 +508,33 @@
     let visible = pageSize;
     let category = "all";
 
+    for (const name of [...new Set(products.map(product => product.brand).filter(Boolean))].sort()) {
+      brand.add(new Option(name, name.toLowerCase()));
+    }
     categories.innerHTML = Object.entries(CATALOGUE_CATEGORIES)
       .map(([key, label]) => '<button type="button" data-category="' + key + '">' + html(label) + '</button>')
       .join("");
 
-    const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
-    const searchable = products.map(product => ({
-      product,
-      words: normalize([product.name, product.blurb, CATALOGUE_CATEGORIES[product.category], ...Object.entries(product.specs).flat()].join(" "))
-    }));
+    const normalize = value => value.toLowerCase().normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, " ").trim()
+      .replace(/\becho solvent\b/g, "eco solvent").replace(/\bvnyl\b/g, "vinyl");
+    const searchable = products.map(product => {
+      const aliases = Object.keys(PRODUCT_ALIASES).filter(alias => PRODUCT_ALIASES[alias] === product.id);
+      const label = [product.name, product.id, ...aliases];
+      return {
+        product,
+        words: normalize([...label, product.brand, product.blurb, CATALOGUE_CATEGORIES[product.category]].join(" ")),
+        models: label.map(modelKey)
+      };
+    });
 
     function readFilters() {
       const hash = location.hash.slice(1).toLowerCase();
       category = Object.hasOwn(CATALOGUE_CATEGORIES, hash) ? hash : "all";
       const params = new URLSearchParams(location.search);
       search.value = params.get("q") || "";
+      brand.value = [...brand.options].some(option => option.value === params.get("brand")) ? params.get("brand") : "";
+      verified.checked = params.get("reviewed") === "1";
       const order = params.get("sort");
       sort.value = Array.from(sort.options).some(option => option.value === order) ? order : "featured";
     }
@@ -458,41 +545,83 @@
       else url.searchParams.delete("q");
       if (sort.value === "featured") url.searchParams.delete("sort");
       else url.searchParams.set("sort", sort.value);
+      if (brand.value) url.searchParams.set("brand", brand.value);
+      else url.searchParams.delete("brand");
+      if (verified.checked) url.searchParams.set("reviewed", "1");
+      else url.searchParams.delete("reviewed");
       url.hash = category === "all" ? "" : category;
       history.replaceState(null, "", url);
+      updateViewLinks();
     }
 
     function productCard(product) {
-      return '<a class="catalog-card" href="' + productUrl(product) + '">'
-        + media(product, "", true)
-        + '<div class="catalog-body"><span class="type-note">' + html(CATALOGUE_CATEGORIES[product.category]) + '</span>'
+      const categoryLabel = CATALOGUE_CATEGORIES[product.category] + (product.id === "mimaki-ts100-160" ? " · Legacy reference" : "");
+      return '<a class="catalog-card" data-product-id="' + html(product.id) + '" href="' + productUrl(product) + '">'
+        + (textCatalogue ? "" : media(product, "", true))
+        + '<div class="catalog-body"><span class="type-note">' + html(categoryLabel) + '</span>'
         + '<h2>' + html(product.name) + '</h2><p>' + html(product.blurb) + '</p>'
-        + '<span class="card-detail">View product</span></div></a>';
+        + '<span class="card-detail">' + (reviewedUrl(product) ? 'View manufacturer specifications' : 'View catalogue reference')
+        + '</span></div></a>';
     }
 
     function render(appendFrom = 0) {
       const query = normalize(search.value);
       const terms = query ? query.split(" ") : [];
-      const results = searchable.filter(({ product, words }) =>
-        (category === "all" || product.category === category) && terms.every(word => words.includes(word)))
+      const modelQuery = modelKey(search.value);
+      const queryActive = search.value.trim().length > 0;
+      const queryHit = ({ words, models }) =>
+        terms.every(word => words.includes(word)) || models.includes(modelQuery);
+      const results = searchable.filter(({ product, words, models }) =>
+        (category === "all" || product.category === category)
+        && (!brand.value || product.brand?.toLowerCase() === brand.value)
+        && (!verified.checked || reviewedUrl(product))
+        && inView(product)
+        && (!queryActive || queryHit({ words, models })))
+        .sort((a, b) => sort.value === "featured"
+          ? (Number(b.models.includes(modelQuery)) - Number(a.models.includes(modelQuery)))
+            || (query ? Number(Boolean(reviewedUrl(b.product))) - Number(Boolean(reviewedUrl(a.product))) : 0)
+            || (Number(b.product.featured) - Number(a.product.featured))
+          : (sort.value === "name-asc" ? 1 : -1) * a.product.name.localeCompare(b.product.name, undefined, { numeric: true }))
         .map(({ product }) => product);
-      if (sort.value === "featured") results.sort((a, b) => Number(b.featured) - Number(a.featured));
-      else results.sort((a, b) => (sort.value === "name-asc" ? 1 : -1) * a.name.localeCompare(b.name, undefined, { numeric: true }));
 
       for (const button of categories.children) button.setAttribute("aria-pressed", String(button.dataset.category === category));
       status.textContent = results.length
-        ? "Showing " + Math.min(visible, results.length) + " of " + results.length + (results.length === 1 ? " product" : " products")
-        : "0 products";
-      reset.hidden = category === "all" && !search.value && sort.value === "featured";
+        ? "Showing " + Math.min(visible, results.length) + " of " + results.length + (results.length === 1 ? " reference" : " references")
+        : "0 references";
+      reset.hidden = category === "all" && !search.value && sort.value === "featured" && !brand.value && !verified.checked;
       more.hidden = results.length <= visible;
 
       if (!results.length) {
-        grid.innerHTML = '<div class="catalog-empty"><h2>No products found</h2><p>Try a different model name, material or category.</p></div>';
+        const oppositeView = textCatalogue ? "products" : "catalogue";
+        const oppositeCount = searchable.filter(({ product, words, models }) =>
+          (category === "all" || product.category === category)
+          && (!brand.value || product.brand?.toLowerCase() === brand.value)
+          && (!verified.checked || reviewedUrl(product))
+          && !inView(product)
+          && (!queryActive || queryHit({ words, models }))
+        ).length;
+        // A query, brand, verified or category filter changes which records a
+        // search would find, while sort order does not; the heading and the
+        // cross-link label read like a search result only when a narrowing
+        // filter actually ran.
+        const searched = search.value.trim() || brand.value || verified.checked || category !== "all";
+        const heading = textCatalogue
+          ? (searched ? "No catalogue matches" : "No catalogue references yet")
+          : (searched ? "No products found" : "No product photos yet");
+        const lead = searched
+          ? (textCatalogue ? "Nothing in the catalogue matches this search. " : "No products match this search. ")
+          : "";
+        const crossLink = oppositeCount
+          ? '<a class="text-link" href="' + html(setView(new URL(location.href), oppositeView)) + '">'
+            + (searched ? "Try this search in the " : "Browse the ") + oppositeView + " view</a>."
+          : '<a class="text-link" href="enquiry.html">Send us an enquiry</a> about this model.';
+        grid.innerHTML = '<div class="catalog-empty"><h2>' + heading + '</h2><p>' + lead + crossLink + '</p></div>';
         return;
       }
 
       if (appendFrom) {
         grid.insertAdjacentHTML("beforeend", results.slice(appendFrom, visible).map(productCard).join(""));
+        mountProductMedia(grid);
         const firstAdded = grid.children[appendFrom];
         if (firstAdded) {
           firstAdded.focus({ preventScroll: true });
@@ -506,6 +635,7 @@
         }
       } else {
         grid.innerHTML = results.slice(0, visible).map(productCard).join("");
+        mountProductMedia(grid);
       }
       watchImages(grid);
     }
@@ -524,10 +654,14 @@
     });
     search.addEventListener("input", changeFilters);
     sort.addEventListener("change", changeFilters);
+    brand.addEventListener("change", changeFilters);
+    verified.addEventListener("change", changeFilters);
     reset.addEventListener("click", () => {
       category = "all";
       search.value = "";
       sort.value = "featured";
+      brand.value = "";
+      verified.checked = false;
       changeFilters();
       search.focus();
     });
@@ -542,6 +676,7 @@
       render();
     });
     readFilters();
+    updateViewLinks();
     render();
     document.querySelector(".catalog-tools").hidden = false;
   }
@@ -550,51 +685,31 @@
   if (detail) {
     const selection = new URLSearchParams(location.search).get("m");
     const product = lookup(selection);
+    if (product && reviewedUrl(product)) {
+      location.replace(reviewedUrl(product));
+      return;
+    }
     if (product) {
       document.title = product.name + " | Vee Kay Enterprises";
-      const specs = Object.entries(product.specs);
+      const hasPhoto = product.img || imagesFor(product.id)?.length;
+      const listUrl = (hasPhoto ? "products.html" : "products.html?view=catalogue") + "#" + product.category;
       detail.innerHTML =
-        '<a class="text-link" href="products.html#' + product.category + '">Back to catalogue</a>'
+        '<a class="text-link" href="' + listUrl + '">' + (hasPhoto ? "Back to products" : "Back to catalogue") + '</a>'
         + '<div class="detail-layout">' + media(product, "detail-image", false)
         + '<div class="detail-copy"><p class="type-note">' + html(CATALOGUE_CATEGORIES[product.category]) + '</p>'
         + '<h1>' + html(product.name) + '</h1><p>' + html(product.blurb) + '</p>'
-        + '<a class="button" href="' + quoteUrl(product) + '">Request a quote</a></div></div>'
-        + '<section class="specs"><h2>Specifications</h2>'
-        + (specs.length ? '<dl>' + specs.map(([key, value]) =>
-          '<div><dt>' + html(key) + '</dt><dd>' + html(value) + '</dd></div>').join("") + '</dl>'
-          : '<p>Ask us for the specification sheet and available configurations.</p>')
+        + '<a class="button" href="' + quoteUrl(product) + '">Request a quote</a>'
+        + '<p class="source-note"><a class="text-link" href="quote/?item=' + encodeURIComponent(product.id) + '">Add to an itemised brief</a></p></div></div>'
+        + '<section class="specs"><h2>Check the exact configuration</h2>'
+        + '<p>Ask for the exact model, current technical sheet and configuration before comparing or ordering.</p>'
         + '<p class="source-note"><a class="text-link" href="' + html(product.source) + '">View source listing</a></p></section>';
+      mountProductMedia(detail);
       watchImages(detail);
     } else {
-      detail.innerHTML = '<h1>' + (selection ? 'Product not found' : 'Choose a product')
-        + '</h1><p class="source-note"><a class="text-link" href="products.html">Browse the catalogue</a></p>';
+      detail.innerHTML = '<h1>' + (selection ? 'Product reference unavailable' : 'Choose a product')
+        + '</h1><p>Browse reviewed models or ask about the exact nameplate and configuration.</p>'
+        + '<p class="source-note"><a class="text-link" href="products.html?view=catalogue">Browse the catalogue</a></p>';
     }
   }
 
-  const form = document.querySelector("#enquiry-form");
-  if (form) {
-    const select = form.elements.machine;
-    const selection = new URLSearchParams(location.search).get("machine");
-    const product = lookup(selection);
-    const names = [...new Set(products.map(entry => entry.name))];
-    names.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    names.forEach(name => select.add(new Option(name, name)));
-    if (product) select.value = product.name;
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const fields = new FormData(form);
-      const subject = fields.get("machine") ? "Quote request for " + fields.get("machine") : "Industrial printing equipment enquiry";
-      const body = [
-        ["Name", fields.get("name")], ["Company", fields.get("company")],
-        ["Email", fields.get("email")], ["Phone", fields.get("phone")],
-        ["City", fields.get("city")], ["Product", fields.get("machine")]
-      ].filter(([, value]) => value).map(([key, value]) => key + ": " + value)
-        .concat("", fields.get("message")).join("\n");
-      document.querySelector("#form-status").textContent = "Your email app will open with the draft. Send it there when you’re ready.";
-      window.location.href = "mailto:veekayenterprises1@gmail.com?subject="
-        + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    });
-    form.querySelector('button[type="submit"]').hidden = false;
-  }
 })();
