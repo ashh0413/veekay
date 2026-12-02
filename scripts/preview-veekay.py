@@ -195,13 +195,16 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if "\\" in path or any(part.startswith(".") or ":" in part or part.endswith((" ", ".")) for part in parts):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
-        legacy_destination = LEGACY_PATHS.get(request.path.removesuffix("/"))
+        products_alias = path in {"/products.html", "/products/"}
+        legacy_destination = "/products" if products_alias else LEGACY_PATHS.get(request.path.removesuffix("/"))
         if legacy_destination:
-            self.send_response(HTTPStatus.FOUND)
-            self.send_header("Location", legacy_destination)
+            self.send_response(HTTPStatus.PERMANENT_REDIRECT if products_alias else HTTPStatus.FOUND)
+            self.send_header("Location", legacy_destination + ("?" + request.query if request.query else ""))
             self.send_header("Content-Length", "0")
             self.end_headers()
             return None
+        if path == "/products":
+            parts = ("products.html",)
         target = (ROOT.joinpath(*parts)).resolve()
         if not target.is_relative_to(ROOT):
             self.send_error(HTTPStatus.NOT_FOUND)
@@ -224,13 +227,14 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
         review = self.server.media_review
-        if review and (target.suffix == ".html" or target.is_dir() and request.path.endswith("/")):
-            if not review.may_serve(self.headers, self.server.server_port):
+        if path == "/products" or (review and (target.suffix == ".html" or target.is_dir() and request.path.endswith("/"))):
+            if review and not review.may_serve(self.headers, self.server.server_port):
                 self.send_error(HTTPStatus.FORBIDDEN)
                 return None
             page = target / "index.html" if target.is_dir() else target
-            self._review_context = True
-            return self.send_preview_bytes(review.with_manifest(page.read_bytes()), "text/html; charset=utf-8")
+            self._review_context = bool(review)
+            markup = page.read_bytes()
+            return self.send_preview_bytes(review.with_manifest(markup) if review else markup, "text/html; charset=utf-8")
         return super().send_head()
 
     def send_preview_bytes(self, data, content_type):

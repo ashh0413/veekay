@@ -109,6 +109,8 @@ def find_broken_local_fragments(routes, fragments, ids) -> list[str]:
 
 def local_target(path):
     target = unquote(path).lstrip("/")
+    if target == "products":
+        return "products.html"
     return target + "index.html" if not target or target.endswith("/") else target
 
 

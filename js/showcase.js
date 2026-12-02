@@ -476,22 +476,23 @@
 
   const grid = document.querySelector("#catalog-grid");
   if (grid) {
-    const textCatalogue = new URLSearchParams(location.search).get("view") === "catalogue";
-    const currentView = textCatalogue ? "catalogue" : "products";
     const hasPhoto = product => Boolean(product.img || imagesFor(product.id)?.length);
-    const photographedProducts = products.filter(hasPhoto);
-    // Strict separation: the products view lists photographed records only
-    // and the catalogue view the text-only remainder, even while a visitor
-    // searches or filters. A search that only matches the other view offers
-    // a link that carries the current search and filters across.
+    const hasPhotoListings = products.some(hasPhoto);
+    const textCatalogue = !hasPhotoListings || new URLSearchParams(location.search).get("view") === "catalogue";
+    const currentView = textCatalogue ? "catalogue" : "products";
     const inView = product => textCatalogue ? !hasPhoto(product) : hasPhoto(product);
-    const viewLinks = [...document.querySelectorAll("[data-catalog-view]")];
+    const viewNav = document.querySelector(".catalog-views");
+    const viewLinks = [...viewNav.querySelectorAll("[data-catalog-view]")];
     const otherView = document.querySelector("#catalog-other-view");
+    viewNav.hidden = !hasPhotoListings;
+    otherView.parentElement.hidden = !hasPhotoListings;
     if (textCatalogue) {
-      document.title = "Catalogue | Vee Kay Enterprises";
-      document.querySelector("#catalog-heading").textContent = "Catalogue";
+      if (hasPhotoListings) {
+        document.title = "Catalogue | Vee Kay Enterprises";
+        document.querySelector("#catalog-heading").textContent = "Catalogue";
+      }
       document.querySelector("#catalog-intro").textContent = "Search equipment references with specifications or descriptions.";
-      otherView.textContent = photographedProducts.length ? "Search products with photos" : "Browse the products view";
+      otherView.textContent = "Search products with photos";
     }
     for (const link of viewLinks) {
       if (link.dataset.catalogView === currentView) link.setAttribute("aria-current", "page");
@@ -617,7 +618,7 @@
         const searched = search.value.trim() || brand.value || verified.checked || category !== "all";
         const heading = textCatalogue
           ? (searched ? "No catalogue matches" : "No catalogue references yet")
-          : (searched ? "No products found" : "No product photos yet");
+          : "No products found";
         const lead = searched
           ? (textCatalogue ? "Nothing in the catalogue matches this search. " : "No products match this search. ")
           : "";
@@ -702,7 +703,7 @@
     if (product) {
       document.title = product.name + " | Vee Kay Enterprises";
       const hasPhoto = product.img || imagesFor(product.id)?.length;
-      const listUrl = (hasPhoto ? "products.html" : "products.html?view=catalogue") + "#" + product.category;
+      const listUrl = (hasPhoto ? "products" : "products?view=catalogue") + "#" + product.category;
       detail.innerHTML =
         '<a class="text-link" href="' + listUrl + '">' + (hasPhoto ? "Back to products" : "Back to catalogue") + '</a>'
         + '<div class="detail-layout">' + media(product, "detail-image", false)
@@ -718,7 +719,7 @@
     } else {
       detail.innerHTML = '<h1>' + (selection ? 'Product reference unavailable' : 'Choose a product')
         + '</h1><p>Browse reviewed models or ask about the exact nameplate and configuration.</p>'
-        + '<p class="source-note"><a class="text-link" href="products.html?view=catalogue">Browse the catalogue</a></p>';
+        + '<p class="source-note"><a class="text-link" href="products?view=catalogue">Browse the catalogue</a></p>';
     }
   }
 

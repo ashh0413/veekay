@@ -105,7 +105,9 @@ class IntakePreviewTest(unittest.TestCase):
                        "/backend/intake/001-storage.sql"]:
             with self.subTest(target=target):
                 self.assertEqual(self.request("GET", path=target)[0], 404)
-        self.assertEqual(self.request("GET", path="/products.html")[0], 200)
+        self.assertEqual(self.request("GET", path="/products")[0], 200)
+        status, _, headers = self.request("GET", path="/products.html?view=catalogue&q=vinyl")
+        self.assertEqual((status, headers["Location"]), (308, "/products?view=catalogue&q=vinyl"))
 
     def test_legacy_routes_use_local_reviewed_destinations(self):
         routes = json.loads(LEGACY_MAP.read_text(encoding="utf-8"))

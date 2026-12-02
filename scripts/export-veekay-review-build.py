@@ -44,7 +44,7 @@ def release_files():
         relative = Path(name)
         target = ROOT / relative
         asset_type_allowed = relative.suffix in PUBLIC_ASSET_TYPES.get(relative.parts[0], ())
-        if (not target.is_file() or not target.resolve().is_relative_to(ROOT)
+        if (not target.is_file() or target.resolve() != target
                 or not is_public_file(relative, approved)
                 or name in PRIVATE_SCRIPTS
                 or not (name in pages or name == FONT_LICENSE or asset_type_allowed)):

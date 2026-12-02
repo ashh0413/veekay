@@ -27,6 +27,8 @@ def _validate_and_canonicalize(path: str) -> str:
             raise ValueError(f'Invalid segment: {seg}')
     if path == 'index.html':
         return '/'
+    if path == 'products.html':
+        return '/products'
     if segments[-1] == 'index.html':
         return '/' + '/'.join(segments[:-1]) + '/'
     return '/' + path
