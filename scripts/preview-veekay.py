@@ -40,6 +40,10 @@ def reject_json_constant(_):
 
 
 class PreviewServer(ThreadingHTTPServer):
+    # Cold image loads, including simultaneous desktop and mobile reviews,
+    # can fill the default five-connection backlog before accept() runs.
+    request_queue_size = 64
+
     def __init__(self, port, demo_store=None, media_review=None):
         self.demo_store = demo_store
         self.media_review = media_review
@@ -70,7 +74,8 @@ class PreviewServer(ThreadingHTTPServer):
 class PreviewHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
                       ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml",
-                      ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+                      ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+                      ".woff2": "font/woff2"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)

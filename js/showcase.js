@@ -71,14 +71,21 @@
     if (control && !control.matches(':disabled, [aria-disabled="true"]')) animatePress(control);
   }, { capture: true });
 
+  menu.querySelector("span").innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path class="menu-wrap-stroke" d="M26 10H12a4 4 0 1 1 4-4v20a4 4 0 1 0 4-4H6"/>
+    <path d="M6 16h20"/>
+  </svg>`;
+
   function setMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
+    nav.inert = responsiveNav.matches && !open;
   }
 
+  setMenu(false);
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", event => {
-    const link = event.target.closest("a");
+    const link = event.target.closest("a:not(.mobile-quote)");
     if (event.defaultPrevented || !plainLink(event, link)) return;
     const destination = new URL(link.href);
     if (destination.origin !== location.origin || destination.hash || destination.href === location.href || typeof link.animate !== "function") return;
@@ -88,24 +95,23 @@
 
     const navBox = nav.getBoundingClientRect();
     const target = link.getBoundingClientRect();
-    const source = nav.querySelector("a[aria-current]")?.getBoundingClientRect();
-    const canSlide = !responsiveNav.matches && !motion.matches && source?.width > 0;
+    const source = nav.querySelector("a[aria-current]:not(.mobile-quote)")?.getBoundingClientRect();
     const indicator = document.createElement("span");
     indicator.className = "nav-indicator";
     indicator.setAttribute("aria-hidden", "true");
-    indicator.style.width = target.width + "px";
-    indicator.style.height = target.height + "px";
-    const end = "translate(" + (target.left - navBox.left) + "px, " + (target.top - navBox.top) + "px)";
-    const start = canSlide
-      ? "translate(" + (source.left - navBox.left + (source.width - target.width) / 2) + "px, " + (source.top - navBox.top) + "px) scaleX(" + source.width / target.width + ")"
-      : end;
+    const frame = box => ({
+      transform: `translate(${box.left - navBox.left - nav.clientLeft}px, ${box.top - navBox.top - nav.clientTop}px)`,
+      width: box.width + "px",
+      height: box.height + "px"
+    });
+    const end = frame(target);
+    const start = !motion.matches && source?.width ? frame(source) : { ...end, opacity: .55 };
     nav.append(indicator);
     nav.classList.add("is-switching");
     link.classList.add("nav-target");
-    const duration = motion.matches ? 130 : 190;
+    const duration = motion.matches ? 95 : 325;
     indicator.animate(
-      [{ transform: start, opacity: canSlide ? 1 : .35 }, { transform: end, opacity: 1 }],
-      { duration, easing: "cubic-bezier(.22,.72,.27,1)", fill: "both" }
+      [start, { ...end, opacity: 1 }], { duration, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" }
     );
 
     navigateTo(destination, duration);
@@ -120,7 +126,9 @@
     event.preventDefault();
     if (switching) return;
     switching = true;
-    navigateTo(destination, motion.matches ? 80 : 115);
+    const dotButton = link.matches(".button, .mobile-quote");
+    if (dotButton) link.classList.add("is-activating");
+    navigateTo(destination, motion.matches ? 80 : dotButton ? 230 : 115);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
@@ -136,6 +144,7 @@
     nav.classList.remove("is-switching");
     nav.querySelector(".nav-indicator")?.remove();
     nav.querySelector(".nav-target")?.classList.remove("nav-target");
+    document.querySelector(".is-activating")?.classList.remove("is-activating");
     setMenu(false);
   });
 
@@ -157,13 +166,14 @@
         if (!isIntersecting) continue;
         observer.unobserve(target);
         if (target.dataset.reveal === "sequence") {
+          if (motion.matches) continue;
           target.querySelectorAll("[data-enter]").forEach((part, index) => {
-            const picture = part.matches(".story-picture img") && !motion.matches;
+            const picture = part.matches(".story-picture img");
             const start = picture
               ? { clipPath: "inset(0 22% 0 0)", transform: "translateX(22px)" }
-              : { opacity: motion.matches ? .75 : .48, transform: motion.matches ? "none" : "translateY(12px)" };
-            const end = picture ? { clipPath: "inset(0)", transform: "none" } : { opacity: 1, transform: "none" };
-            part.animate([start, end], { duration: picture ? 760 : motion.matches ? 280 : 510, delay: index * (motion.matches ? 30 : 68), easing: "cubic-bezier(.22,.72,.27,1)", fill: "backwards" });
+              : { transform: "translateY(12px)" };
+            const end = picture ? { clipPath: "inset(0)", transform: "none" } : { transform: "none" };
+            part.animate([start, end], { duration: picture ? 760 : 510, delay: index * 68, easing: "cubic-bezier(.22,.72,.27,1)", fill: "backwards" });
           });
         } else if (!motion.matches) {
           target.animate(

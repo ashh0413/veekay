@@ -315,7 +315,8 @@ try {
       passes.push({ path, cache, checked, images, shift, transfers });
 
       if (capture) {
-        await page.locator("#catalog-grid").screenshot({ path: join(output, "catalogue-contact-sheet-desktop.jpg"), type: "jpeg", quality: 84 });
+        const sheet = textView ? "text-catalogue" : "catalogue";
+        await page.locator("#catalog-grid").screenshot({ path: join(output, `${sheet}-contact-sheet-desktop.jpg`), type: "jpeg", quality: 84 });
         if (browserName === "chrome") {
           const cdp = await context.newCDPSession(page);
           const positions = await cards.evaluateAll(items => items.map(item => {
@@ -331,7 +332,7 @@ try {
             const height = Math.ceil(Math.max(...section.map(box => box.bottom))) - y;
             const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 86,
               captureBeyondViewport: true, clip: { x, y, width, height, scale: 1 } });
-            writeFileSync(join(output, `catalogue-sheet-${String(first / 12 + 1).padStart(2, "0")}.jpg`), Buffer.from(data, "base64"));
+            writeFileSync(join(output, `${sheet}-sheet-${String(first / 12 + 1).padStart(2, "0")}.jpg`), Buffer.from(data, "base64"));
           }
           await cdp.detach();
         }
@@ -341,7 +342,7 @@ try {
 
     async function catalogueCheck(cache, capture) {
       const photoRecords = await listingCheck("/products.html", cache, capture && Object.keys(products).length > 0);
-      const textRecords = await listingCheck("/products.html?view=catalogue", cache, false);
+      const textRecords = await listingCheck("/products.html?view=catalogue", cache, capture);
       return [...photoRecords, ...textRecords];
     }
 

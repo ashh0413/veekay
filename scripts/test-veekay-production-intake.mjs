@@ -112,7 +112,7 @@ test("storage rejects unsafe shapes and accepts no more than eight independently
   const invalid = [
     { key: "a0000000-0000-0000-8000-000000000000" },
     { fingerprint: "ab" }, { retention: 0 }, { context: "ab" }, { intent: "inbox" }, { intent: null },
-    { lines: {} }, { lines: [null] }, { lines: [equipment[0], equipment[0]] },
+    { lines: {} }, { lines: [] }, { lines: [null] }, { lines: [equipment[0], equipment[0]] },
     { lines: [...lines, { ...equipment[0], model_id: "overflow" }] },
     { lines: [{ ...equipment[0], quantity: "1" }] },
     { lines: [{ ...equipment[0], quantity: 1.5 }] },

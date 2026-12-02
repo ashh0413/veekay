@@ -1,5 +1,8 @@
 .quote-intro { padding-block: clamp(18px, 2.6vw, 40px) clamp(28px, 4.3vw, 64px); }
 .quote-intro p { max-width: 54ch; }
+@media (scripting: enabled) {
+  .quote-page main:has(#quote-tool[hidden]) { min-block-size: 100svh; }
+}
 .quote-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);

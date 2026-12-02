@@ -76,7 +76,9 @@ BEGIN
     THEN
         RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Invalid enquiry';
     END IF;
-    IF jsonb_array_length(p_lines) > 8 OR EXISTS (
+    IF jsonb_array_length(p_lines) > 8
+        OR (p_intent = 'quote' AND jsonb_array_length(p_lines) = 0)
+        OR EXISTS (
         SELECT 1 FROM jsonb_array_elements(p_lines) AS line(value)
         WHERE CASE WHEN jsonb_typeof(value) <> 'object' THEN true ELSE
             NOT (value ?& ARRAY['model_id', 'quantity', 'role'])
