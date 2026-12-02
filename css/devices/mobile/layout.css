@@ -70,8 +70,9 @@
   .page-intro { margin-top: 45px; }
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-media { height: clamp(115px, 29vw, 195px); padding: 11px; }
-  .catalog-body { gap: .5rem; }
+  .catalog-body { gap: .5rem; grid-template-rows: auto 1fr auto; }
   .catalog-body h2 { font-size: clamp(1.12rem, 3.9vw, 1.65rem); }
+  .catalog-body p { display: none; }
   .detail-image img { max-height: 310px; }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .footer-main > :first-child { grid-column: 1 / -1; }
@@ -84,6 +85,5 @@
   .catalog-grid { gap: 10px; }
   .catalog-body { padding: 11px; }
   .catalog-body .type-note { font-size: .8125rem; }
-  .catalog-body p { display: none; }
   .footer-main { gap: 22px 16px; }
 }
