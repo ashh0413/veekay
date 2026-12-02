@@ -25,7 +25,7 @@
     let hasBriefAction = false;
     for (const link of document.querySelectorAll("main a[href]")) {
       const target = new URL(link.href);
-      if (target.origin !== location.origin || !target.pathname.endsWith("/enquiry.html")) continue;
+      if (target.origin !== location.origin || !["/enquiry", "/enquiry.html"].includes(target.pathname)) continue;
       const intent = target.searchParams.get("intent") ?? "quote";
       if (!["quote", "sample", "technical"].includes(intent)) continue;
       for (const [key, value] of jobContext) target.searchParams.set(key, value);
@@ -35,7 +35,7 @@
     if (actions && !hasBriefAction) {
       const link = document.createElement("a");
       link.className = "button button-outline";
-      link.href = "/enquiry.html?" + jobContext;
+      link.href = "/enquiry?" + jobContext;
       link.textContent = "Continue to enquiry with this job";
       actions.append(link);
     }
@@ -68,7 +68,7 @@
     }
     if (current.href !== location.href) history.replaceState(history.state, "", current);
     const query = context.size ? "?" + context : "";
-    enquiry.href = "../enquiry.html" + query;
+    enquiry.href = "/enquiry" + query;
     if (!choice) {
       answer.textContent = "Choose the work you make to find a starting point.";
       return;

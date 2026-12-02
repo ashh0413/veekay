@@ -19,6 +19,10 @@ from veekay_media_preview import PREFIX as MEDIA_PATH, ReviewMedia, is_public_fi
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY_PATHS = json.loads((ROOT / "content/veekay-legacy-paths.json").read_text(encoding="utf-8"))
 PAGES = {"index.html", "about.html", "products.html", "machine.html", "contact.html", "enquiry.html"}
+PAGE_ROUTES = {"/" + Path(page).stem: page for page in PAGES if page != "index.html"}
+PAGE_ROUTES["/home"] = "index.html"
+PAGE_ALIASES = {"/" + page: route for route, page in PAGE_ROUTES.items()}
+PAGE_ALIASES.update({"/product": "/products", "/products/": "/products"})
 ROUTES = {"printers", "applications", "resources", "support", "compare", "quote", "consumables"}
 ASSETS = {"assets", "css", "js"}
 AUTHORING_FILES = {"js/catalogue.js", "js/catalogue-market.js"}
@@ -195,16 +199,18 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if "\\" in path or any(part.startswith(".") or ":" in part or part.endswith((" ", ".")) for part in parts):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
-        products_alias = path in {"/products.html", "/products/"}
-        legacy_destination = "/products" if products_alias else LEGACY_PATHS.get(request.path.removesuffix("/"))
+        clean_path = PAGE_ALIASES.get(path)
+        if len(parts) > 1 and parts[0] in ROUTES and parts[-1] == "index.html":
+            clean_path = path.removesuffix("index.html")
+        legacy_destination = clean_path or LEGACY_PATHS.get(request.path.removesuffix("/"))
         if legacy_destination:
-            self.send_response(HTTPStatus.PERMANENT_REDIRECT if products_alias else HTTPStatus.FOUND)
+            self.send_response(HTTPStatus.PERMANENT_REDIRECT if clean_path else HTTPStatus.FOUND)
             self.send_header("Location", legacy_destination + ("?" + request.query if request.query else ""))
             self.send_header("Content-Length", "0")
             self.end_headers()
             return None
-        if path == "/products":
-            parts = ("products.html",)
+        if path in PAGE_ROUTES:
+            parts = (PAGE_ROUTES[path],)
         target = (ROOT.joinpath(*parts)).resolve()
         if not target.is_relative_to(ROOT):
             self.send_error(HTTPStatus.NOT_FOUND)
@@ -227,7 +233,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
         review = self.server.media_review
-        if path == "/products" or (review and (target.suffix == ".html" or target.is_dir() and request.path.endswith("/"))):
+        if path in PAGE_ROUTES or (review and (target.suffix == ".html" or target.is_dir() and request.path.endswith("/"))):
             if review and not review.may_serve(self.headers, self.server.server_port):
                 self.send_error(HTTPStatus.FORBIDDEN)
                 return None

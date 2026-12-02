@@ -436,8 +436,8 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
   const reviewedUrl = product => VEEKAY_REVIEWED_ROUTES[product.id];
-  const productUrl = product => reviewedUrl(product) || ("machine.html?m=" + encodeURIComponent(product.id));
-  const quoteUrl = product => "enquiry.html?machine=" + encodeURIComponent(product.id);
+  const productUrl = product => reviewedUrl(product) || ("/machine?m=" + encodeURIComponent(product.id));
+  const quoteUrl = product => "/enquiry?machine=" + encodeURIComponent(product.id);
   const modelKey = value => String(value).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
   function lookup(key) {
     if (!key) return undefined;
@@ -625,7 +625,7 @@
         const crossLink = oppositeCount
           ? '<a class="text-link" href="' + html(setView(new URL(location.href), oppositeView)) + '">'
             + (searched ? "Try this search in the " : "Browse the ") + oppositeView + " view</a>."
-          : '<a class="text-link" href="enquiry.html">Send us an enquiry</a> about this model.';
+          : '<a class="text-link" href="/enquiry">Send us an enquiry</a> about this model.';
         grid.innerHTML = '<div class="catalog-empty"><h2>' + heading + '</h2><p>' + lead + crossLink + '</p></div>';
         return;
       }

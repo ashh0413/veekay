@@ -4,11 +4,12 @@
   "installCommand": "",
   "buildCommand": "python3 -B scripts/export-veekay-review-build.py --vercel",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "redirects": [
-    { "source": "/products.html", "destination": "/products", "permanent": true }
+    { "source": "/product", "destination": "/products", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/products", "destination": "/products.html" }
+    { "source": "/home", "destination": "/" }
   ],
   "headers": [
     {

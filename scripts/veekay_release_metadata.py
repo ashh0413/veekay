@@ -2,7 +2,7 @@
 
 import re
 
-_NONINDEXABLE = {'/machine.html', '/enquiry.html', '/compare/', '/quote/', '/404.html', '/404/'}
+_NONINDEXABLE = {'/machine', '/enquiry', '/compare/', '/quote/', '/404.html', '/404/'}
 _SEG_RE = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 _DOMAIN_RE = re.compile(r"https://((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63})/?", re.ASCII | re.IGNORECASE)
 
@@ -31,7 +31,7 @@ def _validate_and_canonicalize(path: str) -> str:
         return '/products'
     if segments[-1] == 'index.html':
         return '/' + '/'.join(segments[:-1]) + '/'
-    return '/' + path
+    return '/' + path.removesuffix('.html')
 
 def build_release_index(origin: str, paths: list[str]) -> tuple[dict[str, str], str]:
     clean_origin = _validate_origin(origin)

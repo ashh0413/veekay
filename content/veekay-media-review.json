@@ -1,6 +1,227 @@
 {
   "approved_product_images": [],
-  "approved_assets": {},
+  "approved_assets": {
+    "sha256:1b6461844687b0a45c31d7cd775ffa482446dd59a77164c119776a36145f1a48": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:25dba55b6615c6f05e35d91e902ccd4046465fcda04a2fa3e72da34594150e6d": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f9fb8a1e9beaf2132e618d2c7b3ef2bdf458e4fb381f53a1b684b5d19d3a5bc5": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:b26cfac9729df840489605de2b9942c5fb902e4fdf3a227dc293afa2829d82fe": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:6892113461852a86f9795d60b85ac36329d40b0924a8029bdbd10072a4868646": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:c296f40b16dfdc9dbd9845aef4a870c41ea05f7d4ff72a8d1d583ed22ba4f5bd": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:445078c41d618616494fc7828415a62cc086d543aaa18817d50488b9147ef2c6": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:69a4114b9205b53e5d6bde716fa06c24555eaffa85cd13efd079659b95330300": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:d2cefdb400db5ac23203be675f9b5c6cbd60e25c40b79eb245baa60b9b1c0304": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:c77ac123241505c8ee56a70fc08e66bf44573d9857817840492debb3cfaac71a": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:cc812e7dace67bbebc8ec8b72a648868401ecbabaa6c5fe4aa2d8d22216ad4b7": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:29f3e7143f6d31e028e32b7eeb62a7acc91c510438e33138735428ff523d0b9a": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f2323fa254ab14ec15599c26e6b96cbf6b3446249e28b5650b72765c4057c6e4": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:0a0863e207a4920523a91b15c004b8a315cd74c2612d9ffd43bdb805e05c426a": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:6820acaec21189594d4e372bc9b1834f4bc9ae085ad0d193d1230a7cda9b9c25": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:e7bda76ce9d629ac3643f97763368843c337bebf4f3a92bb56eb6b15a1ebecdc": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f383c2404df61f13ce26f4a93b2a7114b0e51aaa0a98a1eb3bb458467367b556": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f34c4a2890a1492b20526ed5cf588f0faf23b692ac4891839e4846266e258b80": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:473fd8dedc4364a32771bea004b5637f998b6b1144e8eba24d58d7fec39670bf": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:15c8a5032eeda297d710bf1a68adf45faa72629b6639d135e127250fba162808": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:123b172cb203284a586d4c7580fe5089646ad96e7980c4f5fd305f926b9ac60d": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:00cde66c5ab3810f69c58ac157798c6495c16264ad164bf07749550eee4076bc": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:929d833e299375ca201d2344e52921d3926bfe1620d6f2e80fe022aad7259531": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:6e2ed6c34b007b0df6ad5db689a254a8321ba0d8b9a33fb545ae5e3c54afd414": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:d279953e1112ccc09db4a7a86f3a3df125b57f38f6efa08fa54e1dbeb42d0b52": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:b74790575072b4922de5d6f9e501b5b1af3abe10993d5c5dec0c5c5d61882b68": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:6b61584e071ec9d1029d9dd838f923b20be30d324847804bd4a1bd27f4d8efe6": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:99f4c7c42fb71bfe5a6cea713f3cfc1e1348bb773811e4ecfac4a85e6b452064": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:4d3774f066a20a87d163edc03c876347cf96a70bb9e66c785ade74cf63383b99": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:b660b0f8295de1f0c483ce9da47943abd5370868fad6d549441902feb6b55bf5": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:4b46c76752ec0f52a5ca7f56765b8dc8b46a1a5e1b6fe2b0ef7c454543b51c48": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:1bd4920f895d7fda38ad388daacdb556383c5e35efdea3d478579fcbf24be17c": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:6ea350bd8861dfd8c04839724af1ea096a4c13403ed96414ab0b0a50e40bffd5": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:3f3025b93062bedfcd3dd8de1078a4f39e4abdce7a8b3bb4e987f12bd048b220": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f71c600053f859951c0a661ee4f03945db284ea56019e5cb5e681c9accae88ad": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:487ab43fc5b3a621fe0cc24cb58e2f8a93cfbee24b57037f271b1aceebab9aa4": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:a3385fd68d063927a2c395c3dbb3dd1c84d4fced6db72c7e106918066d0e59ac": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:4f4ff87417cd70fc4dcabfa58077a2b0d2cbe6755741440651941489c9981c0e": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:e9ccf522bb7cc0c036945e6122502c3b300744e4831f0f33749edd7f8402fc3b": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:bf995ff2794c7588929807b150c8f0fe1c9f571509d9bd130e756ebce105c1c2": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:844388fb05c2777d5655541161776be2b57a9e06087d0f897d77b9993220b4af": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:28a17113ebf98a0c238a5e28ae157a510e4fc51dac02bed3f74d2118041b8012": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:66b41f1d1ab6c442fb7d27e3b3761309e6373d2b291e6a1d58135da3479e20fc": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:fea66fc541f95a2f32f1999c96126c4bd91d8333cf5aef068c1e089d124da191": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:72d02c635d2302e7bd852e8bc5f8deca1520a1056cf2e35b247a6ba67a9ba656": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:e555a41e975a2c8408205c51d78cf690097642ad831f02c89565bc1e9c9691a7": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:afaed08a13416978ff64960c1137b1262941ccefb03b37527f6cf2fb796e3060": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:d8d000328992db07e335adffcc1a4608955c96d421d06866be27c0b6735b1cf7": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:214354458dc342cbda52714eb82e09ef0908531a92bc561e6c371fdd5490e537": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:0e71ef47df1fdf832915a1ed431e9aae4e5a31cdce34ea81c01606a73189b22f": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f125d8b00241ecdc9d3a4878952def728ba8f8c6ea0143e958bea6287abd4011": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:4f6751a59c04ddda60a9edb69adf677a72dfbb01742f4f4b90a5ae5116238ee4": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:e21ae4b648b0d26fc9c046e6d34d02c3beffbaa9df75a7a75a19bc92fb99dc5a": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:d6878483238b08197523f598d008b26612c93137af1c5790ff771abd913d82d1": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:f79d0a49aa80ddd3bc223fa967aa644e946f3f122cfa91739449065f5c9f8c55": {
+      "status": "approved",
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    }
+  },
   "illustration_scope": "The existing project studio illustrations are retained in the local editorial preview with illustration captions or alternative text.",
-  "pending_scope": "Manufacturer and marketplace product photos await documented rights. Private review derivatives are available only through the opt-in loopback preview. A publication approval requires a SHA-256 asset ID and written permission evidence."
+  "pending_scope": "The selected preview derivatives are authorized for this public release. Other recovered photos remain in private review. New public approvals must identify the asset by SHA-256 and record the publication authorization."
 }

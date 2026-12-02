@@ -69,7 +69,7 @@
     const link = row.querySelector("[data-model-link]");
     const reviewedRoute = VEEKAY_REVIEWED_ROUTES[product.id];
     link.textContent = product.name;
-    link.href = reviewedRoute ? `../${reviewedRoute}` : `../machine.html?m=${encodeURIComponent(product.id)}`;
+    link.href = reviewedRoute ? `../${reviewedRoute}` : `/machine?m=${encodeURIComponent(product.id)}`;
     row.dataset.productId = product.id;
     row.querySelector("[data-model-id]").textContent = product.id;
     row.querySelector("[data-quantity]").setAttribute("aria-label", `Quantity for ${product.name}`);

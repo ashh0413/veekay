@@ -1,11 +1,9 @@
 {
-  "/about": "/about.html",
   "/catalogue": "/resources/",
   "/category/inks": "/consumables/",
   "/category/label-packaging": "/printers/labels-packaging/",
   "/category/mimaki": "/resources/brands/",
   "/category/sublimation": "/printers/dye-sublimation/",
-  "/contact": "/contact.html",
   "/industries": "/applications/",
   "/printers": "/products",
   "/printers/digital-sign/uv-flatbed/sign-mimaki-jfx200-1213ex": "/printers/mimaki-jfx200-1213-ex/",
