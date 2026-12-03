@@ -292,11 +292,9 @@
 
   const applications = document.querySelector(".applications");
   if (applications) {
-    const stage = applications.querySelector(".application-stage");
     const viewport = applications.querySelector(".application-window");
     const track = applications.querySelector(".application-track");
     const cards = Array.from(track.children);
-    const images = Array.from(track.querySelectorAll("img"));
     const controls = applications.querySelector(".application-controls");
     const count = controls.querySelector(".application-count");
     const [previous, next] = controls.querySelectorAll("[data-application-step]");
@@ -310,103 +308,67 @@
       button.setAttribute("aria-controls", track.id);
       return button;
     });
-    controls.querySelector(".application-dots").append(...dots);
     const last = cards.length - 1;
-    let stride = 0;
-    let frame = 0;
-    let position = -1;
     let active = -1;
     let swipe;
 
-    applications.style.setProperty("--application-steps", String(last));
-
-    function drawApplications() {
-      frame = 0;
-      if (!stride) return;
-
-      const rawProgress = Math.max(0, Math.min(last, -applications.getBoundingClientRect().top / stride));
-      const selected = Math.round(rawProgress);
-      const progress = Math.abs(rawProgress - selected) * stride <= 1 ? selected : rawProgress;
-      if (position === progress) return;
-      position = progress;
-      track.style.transform = "translate3d(" + (-100 * position) + "%, 0, 0)";
-
-      if (selected !== active) {
-        dots[active]?.removeAttribute("aria-current");
-        active = selected;
-        dots[active].setAttribute("aria-current", "true");
-        count.textContent = titles[active] + ", " + (active + 1) + " of " + cards.length;
-        previous.setAttribute("aria-disabled", String(active === 0));
-        next.setAttribute("aria-disabled", String(active === last));
-      }
-    }
-
-    function measureApplications() {
-      const enabled = last > 0;
-      applications.classList.toggle("is-live", enabled);
-      controls.hidden = !enabled;
-      stride = enabled ? (applications.offsetHeight - stage.offsetHeight) / last : 0;
-      drawApplications();
-    }
-
     function showApplication(index) {
-      const target = Math.max(0, Math.min(last, index));
-      const start = window.scrollY + applications.getBoundingClientRect().top;
-      window.scrollTo({ top: start + stride * target, behavior: "instant" });
+      const selected = Math.max(0, Math.min(last, index));
+      if (selected === active) return;
+
+      active = selected;
+      track.style.transform = "translate3d(" + (-100 * active) + "%, 0, 0)";
+      cards.forEach((card, cardIndex) => {
+        const current = cardIndex === active;
+        card.inert = !current;
+        if (current) {
+          card.removeAttribute("aria-hidden");
+          dots[cardIndex].setAttribute("aria-current", "true");
+        } else {
+          card.setAttribute("aria-hidden", "true");
+          dots[cardIndex].removeAttribute("aria-current");
+        }
+      });
+      count.textContent = titles[active] + ", " + (active + 1) + " of " + cards.length;
+      previous.setAttribute("aria-disabled", String(active === 0));
+      next.setAttribute("aria-disabled", String(active === last));
+      if (active > 0) cards[active].querySelector("img").loading = "eager";
     }
 
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button");
-      if (!stride || !button || button.getAttribute("aria-disabled") === "true") return;
-      const target = button.dataset.applicationIndex ?? (active + Number(button.dataset.applicationStep));
-      showApplication(Number(target));
-    });
-    controls.addEventListener("keydown", event => {
-      if (!stride || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      event.preventDefault();
-      const target = Math.max(0, Math.min(last, active + (event.key === "ArrowRight" ? 1 : -1)));
-      dots[target].focus({ preventScroll: true });
-      showApplication(target);
-    });
+    if (last > 0) {
+      controls.querySelector(".application-dots").append(...dots);
+      applications.classList.add("is-live");
+      controls.hidden = false;
+      showApplication(0);
 
-    viewport.addEventListener("pointerdown", event => {
-      if (stride && event.isPrimary && event.pointerType === "touch" && !event.target.closest("a, button")) {
-        swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      }
-    });
-    viewport.addEventListener("pointercancel", () => { swipe = undefined; });
-    viewport.addEventListener("pointerup", event => {
-      if (!swipe || event.pointerId !== swipe.id) return;
-      const travel = event.clientX - swipe.x;
-      const drift = event.clientY - swipe.y;
-      swipe = undefined;
-      if (Math.abs(travel) >= 48 && Math.abs(travel) > 1.25 * Math.abs(drift)) {
-        showApplication(active + (travel < 0 ? 1 : -1));
-      }
-    });
+      controls.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button || button.getAttribute("aria-disabled") === "true") return;
+        const target = button.dataset.applicationIndex ?? (active + Number(button.dataset.applicationStep));
+        showApplication(Number(target));
+      });
+      controls.addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        showApplication(active + (event.key === "ArrowRight" ? 1 : -1));
+        dots[active].focus({ preventScroll: true });
+      });
 
-    track.addEventListener("focusin", event => {
-      const index = cards.indexOf(event.target.closest(".application-card"));
-      if (stride && index !== -1 && Math.abs(index - position) > .01) {
-        showApplication(index);
-        drawApplications();
-      }
-    });
-
-    window.addEventListener("scroll", () => {
-      if (stride && !frame) frame = requestAnimationFrame(drawApplications);
-    }, { passive: true });
-    window.addEventListener("resize", measureApplications, { passive: true });
-    window.addEventListener("pageshow", measureApplications);
-    measureApplications();
-
-    if ("IntersectionObserver" in window) {
-      const warmApplicationImages = new IntersectionObserver(([entry], observer) => {
-        if (!entry.isIntersecting) return;
-        images.forEach(image => image.loading = "eager");
-        observer.disconnect();
-      }, { rootMargin: "100% 0px" });
-      warmApplicationImages.observe(applications);
+      viewport.addEventListener("pointerdown", event => {
+        if (event.isPrimary && event.pointerType === "touch") {
+          swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        }
+      });
+      viewport.addEventListener("pointercancel", () => { swipe = undefined; });
+      viewport.addEventListener("pointerup", event => {
+        if (!swipe || event.pointerId !== swipe.id) return;
+        const travel = event.clientX - swipe.x;
+        const drift = event.clientY - swipe.y;
+        swipe = undefined;
+        if (Math.abs(travel) >= 48 && Math.abs(travel) > 1.25 * Math.abs(drift)) {
+          showApplication(active + (travel < 0 ? 1 : -1));
+        }
+      });
     }
   }
 
@@ -457,7 +419,7 @@
     return products.find(product => [product.id, product.name].some(value => modelKey(value) === normalized));
   }
 
-  function media(product, className, lazy) {
+  function media(product, className, lazy, photoPage) {
     const srcset = typeof CATALOGUE_IMAGE_SRCSETS === "undefined" ? "" : CATALOGUE_IMAGE_SRCSETS[product.img];
     const sizes = lazy
       ? "(max-width: 740px) calc(45vw - 16px), (max-width: 1700px) calc(29vw - 24px), 465px"
@@ -467,9 +429,12 @@
         + (srcset ? ' srcset="' + html(srcset) + '" sizes="' + sizes + '"' : '')
         + (lazy ? ' loading="lazy"' : '') + '>'
       : '';
+    const fallback = photoPage
+      ? '<a class="text-link manufacturer-photo-link" href="' + html(photoPage) + '">View manufacturer photo</a>'
+      : "Product photo unavailable";
     return '<div class="catalog-media ' + className + '" data-product-media="' + html(product.id)
       + '" data-media-mode="' + (lazy ? 'card' : 'detail') + '" data-media-title="' + html(product.name) + '">' + image
-      + '<span class="image-note"' + (image ? ' hidden' : '') + '>Product photo unavailable</span></div>';
+      + '<span class="image-note"' + (image ? ' hidden' : '') + '>' + fallback + '</span></div>';
   }
 
   function watchImages(container) {
@@ -674,6 +639,20 @@
 
   const detail = document.querySelector("#machine-detail");
   if (detail) {
+    const manufacturerPhotoPages = {
+      "docan-h-3220m": "https://www.docan.net/en-us/printers/flatbed/H3220",
+      "docan-h3000m": "https://www.docan.net/en-us/printers/flatbed/H3000",
+      "mimaki-cjv330-160": "https://www.mimakiusa.com/products/CJV330-160",
+      "mimaki-jfx200-2531": "https://mimaki.com/product/inkjet/i-flat/jfx200-2531/",
+      "mimaki-sij-320uv": "https://mimaki.com/product/inkjet/i-roll/sij-320uv/",
+      "mimaki-uj330h-160": "https://mimaki.com/product/inkjet/hybrid/uj330h-160/",
+      "mimaki-ujf-3042mkii-e": "https://mimaki.com/product/inkjet/i-flat/ujf-3042mkII-e/",
+      "mimaki-ujf-6042mkii-e": "https://mimaki.com/product/inkjet/i-flat/ujf-6042mkII-e/",
+      "mimaki-ujf-7151-plus-ii": "https://mimaki.com/product/inkjet/i-flat/ujf-7151plusII/",
+      "mimaki-ujv100-160plus": "https://mimaki.com/product/inkjet/i-roll/ujv100-160plus/",
+      "mimaki-ujv200-160": "https://www.mimakiusa.com/products/UJV200-160",
+      "mimaki-ujv55-320": "https://mimaki.com/product/inkjet/i-roll/ujv55-320/",
+    };
     const selection = new URLSearchParams(location.search).get("m");
     const product = lookup(selection);
     if (product && reviewedUrl(product)) {
@@ -685,7 +664,7 @@
       const listUrl = "/products#" + product.category;
       detail.innerHTML =
         '<a class="text-link" href="' + listUrl + '">Back to products</a>'
-        + '<div class="detail-layout">' + media(product, "detail-image", false)
+        + '<div class="detail-layout">' + media(product, "detail-image", false, manufacturerPhotoPages[product.id])
         + '<div class="detail-copy"><p class="type-note">' + html(CATALOGUE_CATEGORIES[product.category]) + '</p>'
         + '<h1>' + html(product.name) + '</h1><p>' + html(product.blurb) + '</p>'
         + '<p class="product-price">' + html(priceText(product.id)) + '</p>'

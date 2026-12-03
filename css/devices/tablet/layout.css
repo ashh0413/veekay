@@ -1,7 +1,4 @@
-@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
-  .applications { --application-top: 88px; }
-  .is-live .application-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: clamp(12px, 3svh, 34px); align-content: stretch; align-items: center; padding-block-start: calc(var(--application-top) + 72px); }
-  .is-live .application-image { grid-row: 1; width: 100%; height: 100%; max-height: min(47svh, 515px); min-height: 0; }
-  .is-live .application-copy h3 { font-size: clamp(2.2rem, 9.6vw, 5.2rem); }
-  .is-live .application-copy p { margin-block: 10px 16px; }
+@media (min-width: 741px) and (max-width: 900px) and (orientation: portrait) {
+  .is-live .application-layout { gap: 22px; }
+  .is-live .application-copy h3 { font-size: 2.25rem; }
 }
