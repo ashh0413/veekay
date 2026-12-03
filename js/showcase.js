@@ -712,8 +712,7 @@
         + '<a class="button" href="' + quoteUrl(product) + '">Request a quote</a>'
         + '<p class="source-note"><a class="text-link" href="quote/?item=' + encodeURIComponent(product.id) + '">Add to an itemised brief</a></p></div></div>'
         + '<section class="specs"><h2>Check the exact configuration</h2>'
-        + '<p>Ask for the exact model, current technical sheet and configuration before comparing or ordering.</p>'
-        + '<p class="source-note"><a class="text-link" href="' + html(product.source) + '">View source listing</a></p></section>';
+        + '<p>Ask for the exact model, current technical sheet and configuration before comparing or ordering.</p></section>';
       mountProductMedia(detail);
       watchImages(detail);
     } else {
