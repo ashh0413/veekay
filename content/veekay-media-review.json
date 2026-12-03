@@ -27,7 +27,12 @@
     },
     "sha256:445078c41d618616494fc7828415a62cc086d543aaa18817d50488b9147ef2c6": {
       "status": "approved",
-      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images.",
+      "additional_listing_evidence": {
+        "listing": "8-head-sublimation-printer-i3200-print-heads",
+        "source_page": "https://www.veekaydigital.in/sublimation-printer.html#8-head-sublimation-printer-i3200-print-heads",
+        "evidence": "Seller specifies model V1808E and eight i3200 heads. Its brochure labels the eight-head printer V1808E, so this listing shares the existing approved V1808E model photo."
+      }
     },
     "sha256:69a4114b9205b53e5d6bde716fa06c24555eaffa85cd13efd079659b95330300": {
       "status": "approved",
@@ -220,6 +225,24 @@
     "sha256:f79d0a49aa80ddd3bc223fa967aa644e946f3f122cfa91739449065f5c9f8c55": {
       "status": "approved",
       "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+    },
+    "sha256:199be8c267d33fb462364386d3ed71ae40809ab356481760f8ab2bb6c7e904bf": {
+      "status": "approved",
+      "evidence": "Confirmed exact model in the original Veekay listing and detail page. User identified the source as their own website and requested reuse.",
+      "source_page": "https://veekayent.com/printers/mimaki/eco-solvent/mimaki-jv200-160",
+      "source_image": "https://veekayent.com/assets/products/mimaki/mimaki-jv200-160.webp"
+    },
+    "sha256:86bc693341a77698f63101d23ef0bc17e301efc626e85e23a5805a0b56fe96ba": {
+      "status": "approved",
+      "evidence": "Confirmed exact model in the original Veekay listing and detail page. User identified the source as their own website and requested reuse.",
+      "source_page": "https://veekayent.com/printers/mimaki/print-cut/mimaki-ucjv330-160",
+      "source_image": "https://veekayent.com/assets/products/mimaki/mimaki-ucjv330-160.webp"
+    },
+    "sha256:92f031cfb3da96aced3212e6ab48d8d624c4e62b78054661379e27643bb0b9f2": {
+      "status": "approved",
+      "evidence": "Confirmed exact model in the original Veekay listing and detail page. User identified the source as their own website and requested reuse.",
+      "source_page": "https://veekayent.com/printers/mimaki/uv-roll-to-roll-mimaki/mimaki-ujv300dtf-75",
+      "source_image": "https://veekayent.com/assets/products/mimaki/mimaki-ujv300dtf-75.webp"
     }
   },
   "illustration_scope": "The existing project studio illustrations are retained in the local editorial preview with illustration captions or alternative text.",

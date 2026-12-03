@@ -15,7 +15,9 @@ const PRODUCT_ALIASES = Object.freeze({
   "DOCAN H1600M UV Flatbed": "docan-h1600m",
   "DOCAN H3000M Heavy Hybrid": "docan-h3000m",
   "6090 UV Desktop Flatbed": "6090-uv-printer",
-  "8-Head i3200 Subli-Master": "8-head-sublimation-printer-i3200-print-heads",
+  "8-Head i3200 Subli-Master": "v1808e",
+  "8-head-sublimation-printer-i3200-print-heads": "v1808e",
+  "8 HEAD SUBLIMATION PRINTER (i3200) PRINT HEADS": "v1808e",
   "CNC Router 1325 Heavy Bed": "high-speed-cnc-wood-router",
   "JFX200-2513EX": "mimaki-jfx200-2513-ex",
   "Mimaki JFX200-2513 EX": "mimaki-jfx200-2513-ex",
@@ -61,7 +63,7 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "category": "textile",
     "img": null,
     "blurb": "Reactive belt printer for direct-to-fabric production.",
-    "source": "https://veekayent.com/",
+    "source": "https://veekayent.com/printers/textile/reactive/ysr-3224-reactive",
     "featured": true,
     "brand": "YSR"
   },
@@ -91,7 +93,7 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "category": "textile",
     "img": null,
     "blurb": "Direct reactive textile printing for double-sided fabric applications.",
-    "source": "https://veekayent.com/",
+    "source": "https://veekayent.com/printers/textile/double-side/double-side-1816",
     "featured": false,
     "brand": "YSR"
   },
@@ -130,8 +132,8 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "name": "V1808E",
     "category": "textile",
     "img": null,
-    "blurb": "Digital textile machine for fabric production workflows.",
-    "source": "https://veekayent.com/",
+    "blurb": "Dye-sublimation printer for industrial textile transfer workflows.",
+    "source": "https://veekayent.com/printers/textile/sublimation/v1808e-sublimation",
     "featured": false,
     "brand": null
   },
@@ -141,7 +143,7 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "category": "textile",
     "img": null,
     "blurb": "Digital carpet printing equipment for floor and interior textiles.",
-    "source": "https://veekayent.com/",
+    "source": "https://veekayent.com/printers/textile/digital-carpet/carpet-sd3200",
     "featured": false,
     "brand": "YSR"
   },
@@ -151,7 +153,7 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "category": "textile",
     "img": null,
     "blurb": "Rotary digital printing equipment for seamless applications.",
-    "source": "https://veekayent.com/",
+    "source": "https://veekayent.com/printers/textile/seamless-360/seamless-360-textile",
     "featured": false,
     "brand": null
   },
@@ -277,11 +279,11 @@ const VEEKAY_PRODUCTS = Object.freeze([
   },
   {
     "id": "sublimation-ink",
-    "name": "Vee Kay 16 L Sublimation Ink",
+    "name": "Vee Kay Ultra-HD Sublimation Inks",
     "category": "consumables",
     "img": null,
     "blurb": "Digital sublimation ink for textile transfer workflows.",
-    "source": "https://veekayent.com/",
+    "source": "https://veekayent.com/printers/inks/sublimation-inks/sublimation-inks-vke",
     "featured": false,
     "brand": "Vee Kay"
   },
@@ -291,9 +293,219 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "category": "consumables",
     "img": null,
     "blurb": "Reactive ink for digital textile printing.",
-    "source": "https://veekayent.com/",
+    "source": "https://veekayent.com/printers/inks/reactive-inks/reactive-textile-dyes",
     "featured": false,
     "brand": "Vee Kay"
+  },
+  {
+    "id": "mimaki-ujv200-160",
+    "name": "Mimaki UJV200-160",
+    "category": "uv",
+    "img": null,
+    "blurb": "Roll-fed UV-LED printer for signage and display graphics.",
+    "source": "https://veekayent.com/printers/digital-sign/uv-roll-to-roll/sign-mimaki-ujv200-160",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-ujv100-160plus",
+    "name": "Mimaki UJV100-160Plus",
+    "category": "uv",
+    "img": null,
+    "blurb": "Roll-fed UV-LED printer for graphics and layered printing.",
+    "source": "https://veekayent.com/printers/digital-sign/uv-roll-to-roll/sign-mimaki-ujv100-160plus",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-ujv55-320",
+    "name": "Mimaki UJV55-320",
+    "category": "uv",
+    "img": null,
+    "blurb": "Wide-format UV-LED roll printer for large graphics.",
+    "source": "https://veekayent.com/printers/digital-sign/uv-roll-to-roll/sign-mimaki-ujv55-320",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-sij-320uv",
+    "name": "Mimaki SIJ-320UV",
+    "category": "uv",
+    "img": null,
+    "blurb": "Wide-format UV-LED printer for roll media.",
+    "source": "https://veekayent.com/printers/digital-sign/uv-roll-to-roll/sign-mimaki-sij-320uv",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-jfx200-2531",
+    "name": "Mimaki JFX200-2531",
+    "category": "uv",
+    "img": null,
+    "blurb": "UV flatbed printer for rigid panels and signage.",
+    "source": "https://veekayent.com/printers/digital-sign/uv-flatbed/sign-mimaki-jfx200-2531",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-uj330h-160",
+    "name": "Mimaki UJ330H-160",
+    "category": "uv",
+    "img": null,
+    "blurb": "Hybrid UV printer for both rigid and roll media.",
+    "source": "https://veekayent.com/printers/digital-sign/uv-hybrid/sign-mimaki-uj330h-160",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "ysr-1824-reactive",
+    "name": "YSR 1824 High Speed Reactive Printer",
+    "category": "textile",
+    "img": null,
+    "blurb": "Direct textile printer for reactive ink workflows.",
+    "source": "https://veekayent.com/printers/textile/reactive/ysr-1824-reactive",
+    "featured": false,
+    "brand": "YSR"
+  },
+  {
+    "id": "ysr-2232-reactive",
+    "name": "YSR 2232 Wide Bed Reactive System",
+    "category": "textile",
+    "img": null,
+    "blurb": "Wide-bed direct textile printer for reactive ink workflows.",
+    "source": "https://veekayent.com/printers/textile/reactive/ysr-2232-reactive",
+    "featured": false,
+    "brand": "YSR"
+  },
+  {
+    "id": "ysr-2208",
+    "name": "YSR 2208",
+    "category": "textile",
+    "img": null,
+    "blurb": "Direct textile printer for reactive fabric printing.",
+    "source": "https://veekayent.com/printers/textile/reactive/ysr-2208-reactive",
+    "featured": false,
+    "brand": "YSR"
+  },
+  {
+    "id": "ysr-1824-pigment",
+    "name": "YSR 1824 Direct Textile Pigment Printer",
+    "category": "textile",
+    "img": null,
+    "blurb": "Direct textile printer for pigment ink workflows.",
+    "source": "https://veekayent.com/printers/textile/pigment/pigment-ysr-1824",
+    "featured": false,
+    "brand": "YSR"
+  },
+  {
+    "id": "ysr-2232-pigment",
+    "name": "YSR 2232 Wide Direct Pigment Printer",
+    "category": "textile",
+    "img": null,
+    "blurb": "Wide-format direct textile printer for pigment ink workflows.",
+    "source": "https://veekayent.com/printers/textile/pigment/pigment-ysr-2232",
+    "featured": false,
+    "brand": "YSR"
+  },
+  {
+    "id": "ysr-3224-pigment",
+    "name": "YSR 3224 3.2m Pigment Textile Printer",
+    "category": "textile",
+    "img": null,
+    "blurb": "Pigment version of the YSR 3224 direct textile printer.",
+    "source": "https://veekayent.com/printers/textile/pigment/pigment-ysr-3224",
+    "featured": false,
+    "brand": "YSR"
+  },
+  {
+    "id": "wool-sweater-shawl-printer",
+    "name": "Wool Sweater & Shawl Direct Printing Machine",
+    "category": "textile",
+    "img": null,
+    "blurb": "Direct digital printing equipment for wool sweaters and shawls.",
+    "source": "https://veekayent.com/printers/textile/wool-sweater-shawl/wool-sweater-shawl-printer",
+    "featured": false,
+    "brand": null
+  },
+  {
+    "id": "flatbed-gen6-textile",
+    "name": "Flatbed Digital Printing Machine with Gen 6 Heads",
+    "category": "textile",
+    "img": null,
+    "blurb": "Flatbed textile printing machine in the Gen 6 range.",
+    "source": "https://veekayent.com/printers/textile/flatbed-gen6/flatbed-gen6-textile",
+    "featured": false,
+    "brand": null
+  },
+  {
+    "id": "mimaki-ujf-3042mkii-e",
+    "name": "Mimaki UJF-3042MkII e",
+    "category": "uv",
+    "img": null,
+    "blurb": "Small-format UV flatbed for printing on rigid objects.",
+    "source": "https://veekayent.com/printers/mimaki/small-format-uv-flatbed/mimaki-ujf-3042mkii-e",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-ujf-6042mkii-e",
+    "name": "Mimaki UJF-6042MkII e",
+    "category": "uv",
+    "img": null,
+    "blurb": "Small-format UV flatbed for product decoration.",
+    "source": "https://veekayent.com/printers/mimaki/small-format-uv-flatbed/mimaki-ujf-6042mkii-e",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "mimaki-ujf-7151-plus-ii",
+    "name": "Mimaki UJF-7151 Plus II",
+    "category": "uv",
+    "img": null,
+    "blurb": "UV flatbed for product and industrial component marking.",
+    "source": "https://veekayent.com/printers/mimaki/small-format-uv-flatbed/mimaki-ujf-7151-plus-ii",
+    "featured": false,
+    "brand": "Mimaki"
+  },
+  {
+    "id": "industrial-uv-dtf-printer",
+    "name": "Industrial UV DTF Printing Machine",
+    "category": "labels",
+    "img": null,
+    "blurb": "Roll-fed UV direct-to-film printing and lamination equipment.",
+    "source": "https://veekayent.com/printers/label-packaging/uv-dtf-pack/uv-dtf-packaging",
+    "featured": false,
+    "brand": null
+  },
+  {
+    "id": "inkjet-label-printer",
+    "name": "Digital Inkjet Roll Label Printer",
+    "category": "labels",
+    "img": null,
+    "blurb": "Digital roll label printer for variable data and label production.",
+    "source": "https://veekayent.com/printers/label-packaging/inkjet-label/inkjet-label-printer",
+    "featured": false,
+    "brand": null
+  },
+  {
+    "id": "vee-kay-led-uv-curable-inks",
+    "name": "Vee Kay Industrial LED UV Curable Inks",
+    "category": "consumables",
+    "img": null,
+    "blurb": "UV-curable inks for LED UV printing workflows.",
+    "source": "https://veekayent.com/printers/inks/uv-curable-inks/uv-curable-inks-industrial",
+    "featured": false,
+    "brand": "Vee Kay"
+  },
+  {
+    "id": "printhead-flush-maintenance-fluids",
+    "name": "Industrial Printhead Flush & Maintenance Fluids",
+    "category": "consumables",
+    "img": null,
+    "blurb": "Flushing and maintenance fluids for compatible industrial printheads.",
+    "source": "https://veekayent.com/printers/inks/maintenance-fluids/cleaning-flushing-solutions",
+    "featured": false,
+    "brand": null
   }
 ]);
 const MARKET_PRODUCTS = Object.freeze([
@@ -554,16 +766,6 @@ const MARKET_PRODUCTS = Object.freeze([
     "img": null,
     "blurb": "Equipment for digital textile and fabric printing.",
     "source": "https://www.veekaydigital.in/digital-textile-printer.html#cotton-fabric-printers",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "8-head-sublimation-printer-i3200-print-heads",
-    "name": "8 HEAD SUBLIMATION PRINTER (i3200) PRINT HEADS",
-    "category": "sublimation",
-    "img": null,
-    "blurb": "Transfer printing equipment for textile and graphics applications.",
-    "source": "https://www.veekaydigital.in/sublimation-printer.html#8-head-sublimation-printer-i3200-print-heads",
     "featured": false,
     "brand": null
   },
@@ -1144,6 +1346,16 @@ const MARKET_PRODUCTS = Object.freeze([
     "img": null,
     "blurb": "Equipment for digital textile and fabric printing.",
     "source": "https://www.veekaydigital.in/new-items.html#uv-3d-embroidery-printer-i3200-print-head",
+    "featured": false,
+    "brand": null
+  },
+  {
+    "id": "knife-cutters",
+    "name": "Knife Cutters",
+    "category": "cnc",
+    "img": null,
+    "blurb": "Ask about the available knife cutting setup for your material and job.",
+    "source": "https://www.veekaydigital.in/new-items.html#knife-cutters",
     "featured": false,
     "brand": null
   }

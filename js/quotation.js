@@ -14,16 +14,9 @@
   const copy = field("quote-copy");
   const download = field("quote-download");
   const print = field("quote-print");
-  const scenario = field("quote-scenario");
-  const testButton = field("quote-submit-test");
-  const testStatus = field("quote-test-status");
   const lineStatus = field("quote-line-status");
   const briefStatus = field("quote-brief-status");
-  const endpoint = new URL("../api/preview-intake", location.href);
   const roles = { alternative: "Alternative", required: "Required together" };
-  let testAttempt;
-  let demoSignature;
-  let saving = false;
 
   const products = new Map([...VEEKAY_PRODUCTS, ...MARKET_PRODUCTS]
     .filter(product => product.id !== "mimaki-ts100-160" && !veekayCatalogueProductIsHeld(product.id))
@@ -54,11 +47,12 @@
       && (key(product.name).includes(searchTerm) || key(product.id).includes(searchTerm)));
     const emptyLabel = results.length ? "Choose a product" : "No matching products";
     picker.replaceChildren(new Option(emptyLabel, ""));
-    for (const product of results) picker.add(new Option(`${product.name} — ${product.id}`, product.id));
+    for (const product of results) picker.add(new Option(product.name, product.id));
     if (results.some(product => product.id === previous)) picker.value = previous;
+    else if (searchTerm && results.length === 1) picker.value = results[0].id;
     field("quote-matches").textContent = selected.size >= maxLines
       ? `This brief can include up to ${maxLines} products.`
-      : results.length ? `${results.length} catalogue ${results.length === 1 ? "reference" : "references"} to choose from.`
+      : results.length ? (searchTerm ? `${results.length} matching ${results.length === 1 ? "product" : "products"}.` : "")
         : "Try another model name or ID.";
     picker.disabled = results.length === 0 || selected.size >= maxLines;
     field("quote-add-button").disabled = picker.disabled;
@@ -71,7 +65,6 @@
     link.textContent = product.name;
     link.href = reviewedRoute ? `../${reviewedRoute}` : `/machine?m=${encodeURIComponent(product.id)}`;
     row.dataset.productId = product.id;
-    row.querySelector("[data-model-id]").textContent = product.id;
     row.querySelector("[data-quantity]").setAttribute("aria-label", `Quantity for ${product.name}`);
     row.querySelector("[data-role]").setAttribute("aria-label", `Quote role for ${product.name}`);
     row.querySelector("[data-remove]").setAttribute("aria-label", `Remove ${product.name}`);
@@ -93,18 +86,12 @@
   function refreshDraft() {
     const lines = readLines();
     const ready = Boolean(lines?.length);
-    const signature = ready && scenario.value ? JSON.stringify([scenario.value, lines]) : "";
     field("quote-empty").hidden = rows().length !== 0;
     field("quote-review-link").hidden = !ready;
     copy.disabled = !ready;
     download.disabled = !ready;
     print.disabled = !ready;
-    testButton.disabled = !signature || saving;
-    if (demoSignature !== signature) {
-      demoSignature = signature;
-      testAttempt = undefined;
-      testStatus.textContent = "";
-    }
+    field("quote-brief-heading").closest("section").hidden = !rows().length;
     if (!ready) {
       draft.value = "";
       field("quote-print-content").textContent = "";
@@ -150,7 +137,6 @@
     lineStatus.textContent = `Removed ${product.name}.`;
   });
   notes.addEventListener("input", refreshDraft);
-  scenario.addEventListener("change", refreshDraft);
 
   copy.addEventListener("click", async () => {
     const text = draft.value;
@@ -160,6 +146,7 @@
       if (draft.value === text) briefStatus.textContent = "Brief copied. Paste it into your message to Vee Kay when ready.";
     } catch {
       if (draft.value === text) {
+        field("quote-preview").open = true;
         draft.focus();
         draft.select();
         briefStatus.textContent = "Brief selected. Use your device’s Copy command.";
@@ -180,54 +167,6 @@
     if (draft.value) window.print();
   });
 
-  async function enableDemo() {
-    if (!["127.0.0.1", "localhost", "[::1]"].includes(location.hostname) || !globalThis.crypto?.randomUUID) return;
-    try {
-      const response = await fetch(endpoint, {
-        cache: "no-store", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(4000)
-      });
-      if (response.ok && (await response.json()).enabled === true) field("quote-demo").hidden = false;
-    } catch {
-      // The quotation brief works independently of optional local intake.
-    }
-  }
-
-  field("quote-demo-form").addEventListener("submit", async event => {
-    event.preventDefault();
-    const lines = readLines();
-    if (field("quote-demo").hidden || !lines?.length || !scenario.value || saving) return;
-    testAttempt ??= { mode: "demo", key: crypto.randomUUID(), scenario: scenario.value, lines };
-    const submitted = testAttempt;
-    saving = true;
-    testButton.disabled = true;
-    testStatus.textContent = "Saving test request on this device…";
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        referrerPolicy: "no-referrer", body: JSON.stringify(submitted), signal: AbortSignal.timeout(8000)
-      });
-      if (testAttempt !== submitted) return;
-      if (response.status === 409) {
-        testAttempt = undefined;
-        testStatus.textContent = "This test key is already in use. Save the local test request again to start a fresh test.";
-        return;
-      }
-      if (!response.ok) throw new Error("Local intake returned an error");
-      const result = await response.json();
-      if (testAttempt !== submitted) return;
-      if (result.status !== "stored_locally" || typeof result.receipt !== "string" || !result.receipt
-        || typeof result.reused !== "boolean") throw new Error("Invalid local intake response");
-      testStatus.textContent = result.reused
-        ? `Existing test receipt ${result.receipt}. No duplicate saved.`
-        : `Local test receipt ${result.receipt}. Saved on this device only.`;
-    } catch {
-      if (testAttempt === submitted) testStatus.textContent = "The test could not confirm a save. Retry to check the same request.";
-    } finally {
-      saving = false;
-      testButton.disabled = !demoSignature;
-    }
-  });
-
   const params = new URLSearchParams(location.search);
   const references = [...params.getAll("item"), params.get("machine")].filter(Boolean);
   const selected = new Map();
@@ -246,5 +185,4 @@
   refreshDraft();
   field("quote-fallback").hidden = true;
   tool.hidden = false;
-  void enableDemo();
 })();

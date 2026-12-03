@@ -146,7 +146,7 @@ async function catalogueRecords(page) {
       id: item.id, name: item.name, category: item.category, approvedPhoto: Boolean(item.img),
       detail: VEEKAY_REVIEWED_ROUTES[item.id]
         ? "/" + VEEKAY_REVIEWED_ROUTES[item.id]
-        : "/machine.html?m=" + encodeURIComponent(item.id)
+        : "/machine?m=" + encodeURIComponent(item.id)
     }));
   });
 }
@@ -172,7 +172,11 @@ async function trackLayoutShifts(page) {
 }
 
 try {
-  const { products, digest } = await loadManifest();
+  const { products: review, digest } = await loadManifest();
+  const approved = await fetch(new URL("/js/veekay-approved-media.js", base));
+  assert.equal(approved.status, 200);
+  const published = JSON.parse((await approved.text()).trim().replace(/^window\.VEEKAY_APPROVED_MEDIA = /, "").replace(/;$/, ""));
+  const products = { ...review, ...published.products };
   const expectedPhotos = new Map(Object.values(products).flat().map(photo => [photo.id, photo]));
   if (browserName === "chrome" && process.env.VEEKAY_IMAGE_VARIANTS === "1") {
     const urls = new Set([...expectedPhotos.values()].flatMap(imageAllowance));
@@ -254,7 +258,7 @@ try {
     }
 
     async function verifyHosts(route) {
-      if (route.startsWith("/machine.html?")) await page.locator("#machine-detail [data-product-media]").waitFor({state: "attached"});
+      if (/^\/machine(?:\.html)?\?/.test(route)) await page.locator("#machine-detail [data-product-media]").waitFor({state: "attached"});
       for (const host of await page.locator("main [data-product-media]").all()) {
         const id = await host.getAttribute("data-product-media");
         const expected = products[id]?.[0];
@@ -281,8 +285,7 @@ try {
       await go(path);
       await page.locator("#catalog-grid").locator(".catalog-card, .catalog-empty").first().waitFor();
       await populateCatalogue(page);
-      const textView = path.includes("view=catalogue");
-      const records = (await catalogueRecords(page)).filter(record => hasPhoto(record) !== textView);
+      const records = await catalogueRecords(page);
       const cards = page.locator(".catalog-card");
       assert.equal(await cards.count(), records.length);
       const byDetail = new Map(records.map(record => [record.detail, record]));
@@ -301,8 +304,8 @@ try {
           await markup.first().waitFor({ state: "attached", timeout: 7000 }).catch(() => {});
           const current = await markup.first().getAttribute("data-asset-id", { timeout: 750 }).catch(() => "");
           if (current !== photos[0].id) issues.push({ route: path, product: record.id, message: "Products did not display the manifest's exact primary asset." });
-        } else if (textView && await markup.count()) {
-          issues.push({ route: path, product: record.id, message: "A text catalogue reference unexpectedly has imagery." });
+        } else if (!hasPhoto(record) && await markup.count()) {
+          issues.push({ route: path, product: record.id, message: "A product without verified photos unexpectedly has imagery." });
         }
         const before = images.length;
         await collect(markup, path, images, cache);
@@ -315,7 +318,7 @@ try {
       passes.push({ path, cache, checked, images, shift, transfers });
 
       if (capture) {
-        const sheet = textView ? "text-catalogue" : "catalogue";
+        const sheet = "products";
         await page.locator("#catalog-grid").screenshot({ path: join(output, `${sheet}-contact-sheet-desktop.jpg`), type: "jpeg", quality: 84 });
         if (browserName === "chrome") {
           const cdp = await context.newCDPSession(page);
@@ -341,9 +344,7 @@ try {
     }
 
     async function catalogueCheck(cache, capture) {
-      const photoRecords = await listingCheck("/products.html", cache, capture && Object.keys(products).length > 0);
-      const textRecords = await listingCheck("/products.html?view=catalogue", cache, capture);
-      return [...photoRecords, ...textRecords];
+      return listingCheck("/products.html", cache, capture);
     }
 
     async function checkGallery(route, rows, capture = false) {
@@ -404,41 +405,21 @@ try {
       }
 
       const sample = records.find(record => record.id === "mimaki-jv330-160") ?? records[0];
-      const catalogueParam = hasPhoto(sample) ? "" : "view=catalogue&";
-      await go(`/products.html?${catalogueParam}q=${encodeURIComponent(sample.name)}`);
+      await go(`/products?q=${encodeURIComponent(sample.name)}`);
       const searchMatches = await page.locator(".catalog-card").count();
       assert.ok(searchMatches > 0 && searchMatches < records.length, "Searching should narrow the catalogue.");
       searches.push({ expected: sample.id, searchMatches });
-      await go(`/products.html${catalogueParam ? "?view=catalogue" : ""}#${sample.category}`);
+      await go(`/products#${sample.category}`);
       assert.ok(await page.locator(".catalog-card").count() > 0);
       assert.equal(await page.locator(`[data-category="${sample.category}"]`).getAttribute("aria-pressed"), "true");
 
-      // Cross-view contract (both directions): a text-only model searched in the
-      // products view stays excluded and links across with the active query.
-      const textSample = records.find(record => record.id === "ysr-3224");
-      if (textSample && !hasPhoto(textSample)) {
-        await go(`/products.html?q=${encodeURIComponent(textSample.name)}`);
-        const empty = page.locator(".catalog-empty");
-        await empty.waitFor();
-        const cross = empty.locator(".text-link").first();
-        assert.match(await cross.getAttribute("href"), /view=catalogue/, "The empty products view must link into the catalogue.");
-        await cross.click();
-        assert.equal(await page.locator(".catalog-card").first().getAttribute("data-product-id"), textSample.id);
-        searches.push({ expected: textSample.id, crossView: "products-to-catalogue", searchMatches: 0 });
-      }
-      // And the reverse: a photoed model with no text-only matches searched in
-      // the catalogue view stays excluded and links back into the products view.
-      const photoSample = records.find(record => record.id === "mimaki-jfx200-2513-ex");
-      if (photoSample && hasPhoto(photoSample)) {
-        await go(`/products.html?view=catalogue&q=${encodeURIComponent(photoSample.name)}`);
-        const reverseEmpty = page.locator(".catalog-empty");
-        await reverseEmpty.waitFor();
-        const back = reverseEmpty.locator(".text-link").first();
-        assert.match(await back.getAttribute("href"), /q=/i, "The empty catalogue view must carry the query back.");
-        assert.doesNotMatch(await back.getAttribute("href"), /view=catalogue/, "The reverse link must drop the catalogue view param.");
-        await back.click();
-        assert.equal(await page.locator(".catalog-card").first().getAttribute("data-product-id"), photoSample.id);
-        searches.push({ expected: photoSample.id, crossView: "catalogue-to-products", searchMatches: 0 });
+      const textSample = records.find(record => record.id === "ysr-3224" && !hasPhoto(record));
+      if (textSample) {
+        await go(`/products?view=catalogue&q=${encodeURIComponent(textSample.name)}`);
+        const card = page.locator(`.catalog-card[data-product-id="${textSample.id}"]`);
+        await card.waitFor();
+        assert.equal(await card.locator("img").count(), 0);
+        assert.equal(new URL(page.url()).searchParams.has("view"), false);
       }
 
       if (!catalogueOnly && browserName === "chrome" && name === "desktop" && process.env.VEEKAY_IMAGE_DETAILS === "1") {

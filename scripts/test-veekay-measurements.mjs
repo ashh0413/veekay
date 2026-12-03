@@ -28,7 +28,7 @@ try {
   await page.send("Network.setBlockedURLs", {urls: ["https://fonts.googleapis.com/*", "https://fonts.gstatic.com/*"]});
   const requests = [];
   browser.on(page.sessionId, "Network.requestWillBeSent", ({type, request}) => {
-    if (type === "Document" && request.url.includes("/enquiry.html")) requests.push(request.url);
+    if (type === "Document" && new URL(request.url).pathname === "/enquiry") requests.push(request.url);
   });
   const pathname = () => page.eval(() => location.pathname);
   const contents = id => page.eval(id => document.getElementById(id).textContent, id);
@@ -54,7 +54,7 @@ try {
   const base = {"sheet-material": "acrylic", width: "1200.1234", depth: "2400.123",
     thickness: "6", "image-width": "1000", "image-depth": "2100.1234"};
   async function confirmBrief(thickness) {
-    assert.equal(await pathname(), "/enquiry.html");
+    assert.equal(await pathname(), "/enquiry");
     assert.equal(await input("machine"), "mimaki-jfx200-2513-ex");
     assert.equal(await input("intent"), "sample");
     assert.equal(await input("format"), "sheet");
@@ -99,7 +99,7 @@ try {
   assert.equal(await pathname(), "/applications/rigid-signage/");
   assert.match(await contents("sheet-result"), /positive measurement/);
 
-  await page.goto(home + "/enquiry.html?intent=sample&format=sheet#thickness=invalid", {settleMs: 120});
+  await page.goto(home + "/enquiry?intent=sample&format=sheet#thickness=invalid", {settleMs: 120});
   assert.equal(await page.eval(() => document.getElementById("enquiry-measurement-note").hidden), false);
   assert.ok(requests.slice(0, 5).every(url => !new URL(url).searchParams.has("thickness") && !new URL(url).searchParams.has("width")));
   assert.equal(requests.length, 6);

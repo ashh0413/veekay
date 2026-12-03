@@ -82,20 +82,8 @@ try {
       checked++;
     }
 
-    // Strict separation: a photoed model shows its card directly; on the
-    // no-photo build the products view stays empty and the cross-link carries
-    // the query and hash into the catalogue view.
-    await page.goto(origin + "/products.html?q=jfx2002513ex#uv", { settleMs: 180 });
-    const emptyState = await page.eval(() => ({
-      empty: Boolean(document.querySelector(".catalog-empty")),
-      link: document.querySelector(".catalog-empty a")?.getAttribute("href")
-    }));
-    if (emptyState.empty) {
-      assert.match(emptyState.link, /q=jfx2002513ex&view=catalogue#uv$/, "the cross-link must carry the query and hash");
-      await page.goto(origin + emptyState.link, { settleMs: 180 });
-      assert.equal(await page.eval(() => document.querySelector("#catalog-heading").textContent), "Catalogue");
-    }
-    assert.equal(await page.eval(() => document.querySelector("#catalog-status").textContent), "Showing 1 of 1 reference");
+    await page.goto(origin + "/products?q=jfx2002513ex#uv", { settleMs: 180 });
+    assert.equal(await page.eval(() => document.querySelector("#catalog-status").textContent), "Showing 1 of 1 product");
     assert.equal(await page.eval(() => document.querySelector(".catalog-card").pathname), "/printers/mimaki-jfx200-2513-ex/");
     await page.eval(() => document.querySelector(".catalog-card").focus());
     await pressEnter(page);
@@ -120,22 +108,11 @@ try {
       await page.screenshot({ path: join(screenshots, `model-${size.name}.png`), format: "png" });
     }
 
-    // docan h1000 is a held record, so it matches no view; the no-photo build
-    // offers an enquiry instead of a cross-link.
-    await page.goto(origin + "/products.html?q=docan+h1000", { settleMs: 120 });
-    assert.match(await page.eval(() => document.querySelector("#catalog-grid").textContent), /No products found/);
-    assert.equal(await page.eval(() => document.querySelector(".catalog-empty a").pathname), "/enquiry.html");
+    await page.goto(origin + "/products?q=docan+h1000", { settleMs: 120 });
+    assert.match(await page.eval(() => document.querySelector("#catalog-grid").textContent), /No matching products/);
+    assert.equal(await page.eval(() => document.querySelector(".catalog-empty a").pathname), "/enquiry");
     await page.eval(() => document.querySelector("#catalog-reset").click());
-    const afterReset = await page.eval(() => ({
-      status: document.querySelector("#catalog-status").textContent,
-      link: document.querySelector(".catalog-empty a")?.textContent
-    }));
-    assert.match(afterReset.status, /0 references|Showing 12 of/, "reset returns the products view to its base state");
-    if (/0 references/.test(afterReset.status)) {
-      // No published photos: the products view stays empty and points at the catalogue.
-      await page.goto(origin + "/products.html?view=catalogue", { settleMs: 120 });
-      assert.match(await page.eval(() => document.querySelector("#catalog-status").textContent), /Showing 12 of 111/);
-    }
+    assert.match(await page.eval(() => document.querySelector("#catalog-status").textContent), /Showing 12 of/);
 
     await page.goto(origin + "/machine.html?m=Mimaki%20TS100-160", { settleMs: 350 });
     assert.equal(await page.eval(() => location.pathname), "/printers/mimaki-ts100-1600/");
@@ -175,7 +152,7 @@ try {
     assert.deepEqual(await page.eval(() => [
       location.pathname, ...["intent", "machine", "material", "width", "depth", "thickness", "image-width", "image-depth"]
         .map(id => document.getElementById(id)?.value)
-    ]), ["/enquiry.html", "sample", "mimaki-jfx200-2513-ex", "acrylic", "1200", "2400", "51", "1000", "2100"]);
+    ]), ["/enquiry", "sample", "mimaki-jfx200-2513-ex", "acrylic", "1200", "2400", "51", "1000", "2100"]);
     assert.equal(await page.eval(() => location.hash), "");
     assert.equal(await page.eval(() => new URL(location.href).searchParams.has("width")), false);
     await page.eval(() => document.querySelector("#enquiry-form button[type=submit]").focus());

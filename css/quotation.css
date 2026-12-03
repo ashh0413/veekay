@@ -52,7 +52,6 @@
 .quote-line-product { align-self: center; min-width: 0; overflow-wrap: anywhere; }
 .quote-line-product a { text-underline-offset: .19em; }
 .quote-line-product h3 { font-size: 1.15rem; line-height: 1.24; letter-spacing: -.018em; }
-.quote-line-product p { color: var(--muted); font-size: .81rem; margin-top: .34rem; }
 .quote-line label { margin: 0; }
 .quote-line label :is(input, select) { display: block; margin-top: .4rem; }
 .quote-line input:invalid { border-color: #a3312f; }
@@ -61,15 +60,8 @@
 .quote-brief [readonly] { line-height: 1.55; background: #f9fbfd; }
 .quote-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
 .quote-review-link { display: none; }
-#quote-send-help { margin-bottom: .25rem; }
 .quote-contact-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .55rem; }
-.quote-demo { grid-column: 1 / -1; border-block: 1px solid var(--line); }
-.quote-demo summary { cursor: pointer; padding: .9rem 0; min-height: 46px; font-weight: 550; }
-.quote-demo-content { padding: .25rem 0 1.25rem; }
-.quote-demo-content > p { max-width: 63ch; }
-.quote-demo form { display: flex; gap: .7rem 1rem; flex-wrap: wrap; align-items: end; margin-top: .95rem; }
-.quote-demo form > div { min-width: min(100%, 15rem); }
-.quote-hint:is(#quote-brief-status, #quote-test-status):not(:empty) { color: var(--ink); font-weight: 550; }
+.quote-hint#quote-brief-status:not(:empty) { color: var(--ink); font-weight: 550; }
 .quote-fallback { margin-bottom: 3rem; padding-block: .9rem; }
 .quote-print-document { display: none; }
 
@@ -99,4 +91,25 @@
   .quote-print-document { display: block; }
   .quote-print-document h2 { margin-bottom: 1rem; }
   .quote-print-document pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+.quote-intro { padding-block: 8px 20px; }
+.quote-intro h1 { font-size: clamp(1.85rem, 4vw, 3.2rem); }
+.quote-layout { gap: clamp(14px, 3vw, 42px); }
+.quote-layout h2 { font-size: clamp(1.3rem, 2.3vw, 2rem); margin-bottom: .65rem; }
+.quote-picker { gap: .45rem .65rem; margin-bottom: .65rem; }
+.quote-picker:has(#quote-matches:empty) #quote-matches { display: none; }
+.quote-picker .button { min-height: 44px; grid-column: 2; }
+.quote-brief { display: grid; gap: .45rem; padding: clamp(12px, 2vw, 24px); }
+.quote-brief .help-disclosure label { margin-top: .6rem; }
+.quote-brief .quote-hint:empty { display: none; }
+.quote-actions { margin-top: .2rem; }
+.quote-actions .button { min-height: 44px; }
+.quote-line { padding-block: .65rem; }
+@media (max-width: 740px) {
+  .quote-picker .button { grid-column: auto; justify-self: start; }
+  .quote-line .quote-remove { grid-column: 1 / -1; justify-self: end; }
+  .quote-line-product h3 { font-size: 1rem; }
+  .quote-review-link { margin: 0; padding-block: .2rem; }
+  .quote-empty { padding: .6rem; font-size: .92rem; }
 }

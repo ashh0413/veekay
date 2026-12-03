@@ -15,10 +15,12 @@
   <link rel="stylesheet" href="css/devices/laptop/layout.css" media="(min-width: 961px)">
   <link rel="stylesheet" href="css/devices/tablet/layout.css" media="(max-width: 980px)">
   <link rel="stylesheet" href="css/devices/mobile/layout.css" media="(max-width: 740px), (max-height: 519px)">
+  <link rel="stylesheet" href="css/product-pages.css">
   <script src="js/platform-catalogue.js" defer></script>
   <script src="js/platform-policy.js" defer></script>
   <script src="js/veekay-approved-media.js" defer></script>
   <script src="js/veekay-product-media.js" defer></script>
+  <script src="js/veekay-pricing.js" defer></script>
   <script src="js/showcase.js" defer></script>
 </head>
 <body>
@@ -38,49 +40,56 @@
   </div>
 </header>
 <main id="main">
-  <section class="page-intro wrap">
-    <div class="catalog-intro">
-      <h1 id="catalog-heading">Products</h1>
-      <nav class="catalog-views" aria-label="Product listings">
-        <a href="products" data-catalog-view="products" aria-current="page">Products with photos</a>
-        <a href="products?view=catalogue" data-catalog-view="catalogue">Catalogue</a>
-      </nav>
-    </div>
-    <p id="catalog-intro">Browse equipment by photo, then open a model for details.</p>
-    <details class="catalog-shortcuts">
-      <summary>Product tools <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10"/><path class="plus-stroke" d="M8 3v10"/></svg></summary>
-      <nav aria-label="Product tools">
-        <a class="text-link" href="applications/">Find equipment by job</a>
-        <a class="text-link" href="compare/">Compare reviewed models</a>
-        <a class="text-link" href="quote/">Build an itemised quotation</a>
-        <a class="text-link" href="resources/documents/">Technical documents</a>
-        <a class="text-link" href="resources/brands/">Brand and model references</a>
-      </nav>
-    </details>
-  </section>
-  <section class="wrap catalogue" aria-label="Browse equipment">
-    <div class="catalog-tools" hidden>
-      <p class="type-note" data-image-review-note hidden>Local photo review. Publication permission is pending for the recovered photos.</p>
-      <div class="catalog-fields">
-        <label class="catalog-search" for="catalog-search"><span>Search products</span><span class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="catalog-search" type="search" placeholder="Try Mimaki, vinyl or flatbed" autocomplete="off"></span></label>
-        <label for="catalog-brand"><span>Brand</span><select id="catalog-brand"><option value="">All brands</option></select></label>
-        <label for="catalog-sort"><span>Sort by</span><select id="catalog-sort"><option value="featured">Featured first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select></label>
+  <div class="wrap product-listing">
+    <section class="catalog-banner" aria-labelledby="catalog-heading">
+      <div class="catalog-banner-copy">
+        <h1 id="catalog-heading">Industrial printing machinery</h1>
+        <p id="catalog-intro">Explore equipment by model, brand or application.</p>
       </div>
-      <div class="category-row" id="catalog-categories" aria-label="Filter by category"></div>
-      <label class="catalog-reviewed" for="catalog-reviewed"><input id="catalog-reviewed" type="checkbox"> Manufacturer specifications reviewed</label>
-      <div class="results-row"><p id="catalog-status" aria-live="polite"></p><button class="text-link" id="catalog-reset" type="button" hidden>Clear filters</button></div>
+      <a class="button catalog-banner-quote" href="/enquiry">Request a quote</a>
+      <label class="catalog-search" hidden for="catalog-search"><span>Search products</span><span class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="catalog-search" type="search" placeholder="Try JV330, sublimation or flatbed" autocomplete="off"></span></label>
+    </section>
+    <div class="catalog-navigation">
+      <details class="catalog-shortcuts">
+        <summary>Product tools <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10"/><path class="plus-stroke" d="M8 3v10"/></svg></summary>
+        <nav aria-label="Product tools">
+          <a class="text-link" href="applications/">Find equipment by job</a>
+          <a class="text-link" href="compare/">Compare reviewed models</a>
+          <a class="text-link" href="quote/">Build an itemised quotation</a>
+        </nav>
+      </details>
     </div>
-    <div class="catalog-grid" id="catalog-grid"></div>
-    <div class="catalog-more"><button class="button button-outline" id="catalog-more" type="button" hidden>Show more products</button></div>
-    <p class="catalog-other-view"><a class="text-link" href="products?view=catalogue" id="catalog-other-view">Search the catalogue</a></p>
-    <noscript><p><a href="applications/">Browse by job</a> or open a <a href="printers/uv-flatbed/">reviewed UV flatbed model</a> without catalogue filters.</p></noscript>
-  </section>
+    <section class="catalogue catalog-layout" aria-label="Browse equipment">
+      <div class="catalog-tools" hidden>
+        <div class="catalog-fields">
+          <label class="catalog-category-select" for="catalog-category"><span>Category</span><select id="catalog-category"></select></label>
+          <label for="catalog-brand"><span>Brand</span><select id="catalog-brand"><option value="">All brands</option></select></label>
+          <label for="catalog-sort"><span>Sort by</span><select id="catalog-sort"><option value="featured">Featured first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select></label>
+        </div>
+        <div class="catalog-category-filter">
+          <p>Categories</p>
+          <div class="category-row" id="catalog-categories" aria-label="Filter by category"></div>
+        </div>
+        <label class="catalog-reviewed" for="catalog-reviewed"><input id="catalog-reviewed" type="checkbox"> Manufacturer specifications reviewed</label>
+      </div>
+      <div class="catalog-results">
+        <div class="results-row"><p id="catalog-status" aria-live="polite"></p><button class="text-link" id="catalog-reset" type="button" hidden>Clear filters</button></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <div class="catalog-more"><button class="button button-outline" id="catalog-more" type="button" hidden>Show more products</button></div>
+        <noscript><p><a href="applications/">Browse by job</a> or open a <a href="printers/uv-flatbed/">reviewed UV flatbed model</a>.</p></noscript>
+      </div>
+    </section>
+  </div>
   <section class="close-section"><div class="wrap close-grid"><div><h2>Need help choosing?</h2><p>Share your material, production volume and the measurements that matter to your job.</p><a class="text-link" href="resources/">View the quotation checklist</a></div><a class="button" href="/enquiry">Prepare an enquiry</a></div></section>
+  <nav class="wrap product-bottom-links" aria-label="Technical resources">
+    <a class="text-link" href="/resources/documents/">Technical documents</a>
+    <a class="text-link" href="/resources/brands/">Brand and model references</a>
+  </nav>
 </main>
 <footer class="footer">
   <div class="wrap footer-main">
     <div><a class="brand" href="/home"><span class="brand-mark" aria-hidden="true">VK</span><span class="brand-name">Vee Kay <small>Enterprises</small></span></a><p>Industrial print machinery.<br>New Delhi, India.</p></div>
-    <div><h2>Explore</h2><ul><li><a href="products">Product catalogue</a></li><li><a href="/about">About Vee Kay</a></li><li><a href="/enquiry">Request a quote</a></li></ul></div>
+    <div><h2>Explore</h2><ul><li><a href="products">Products</a></li><li><a href="/about">About Vee Kay</a></li><li><a href="/enquiry">Request a quote</a></li></ul></div>
     <div><h2>New Delhi showroom</h2><address>5/7, Block 5, Kirti Nagar Industrial Area<br>New Delhi 110015, India</address><a href="tel:+919999936706">+91 99999 36706</a></div>
   </div>
   <div class="wrap footer-source"><span>© Vee Kay Enterprises</span></div>

@@ -55,7 +55,7 @@ async function go(path) {
   assert.equal(response.headers()["x-robots-tag"], "noindex, follow");
 }
 async function checkEnquiry(application, format, material, jobLabel) {
-  await page.waitForURL("**/enquiry.html?*");
+  await page.waitForURL("**/enquiry?*");
   await field("enquiry-form").waitFor();
   for (const [id, value] of Object.entries({ application, format, material })) assert.equal(await field(id).inputValue(), value);
   await page.getByRole("button", { name: "Prepare enquiry brief" }).click();
@@ -117,6 +117,7 @@ try {
   assert.equal(new URL(page.url()).hash, "");
 
   await go("/enquiry.html");
+  await field("enquiry-machine-details").locator("summary").click();
   await field("machine-search").waitFor();
   assert.equal(await field("enquiry-job-details").getAttribute("open"), null);
   await field("enquiry-job-details").locator("summary").first().click();
@@ -133,28 +134,17 @@ try {
   assert.match(await field("machine-search-status").textContent(), /0 matching machines/);
   assert.equal(await field("machine").inputValue(), "mimaki-jv330-160");
 
-  // YSR 3224 has no published photo in any build, so the strict products view
-  // stays empty and the cross-link must carry the query into the catalogue.
-  await go("/products.html?q=YSR%203224");
-  const ysrCard = page.locator(".catalog-card").first();
-  const ysrEmpty = page.locator(".catalog-empty");
-  await ysrEmpty.waitFor();
-  const ysrCross = ysrEmpty.locator(".text-link").first();
-  assert.match(await ysrCross.getAttribute("href"), /q=YSR(%20|\+)3224&view=catalogue/);
-  await ysrCross.click();
+  await go("/products?view=catalogue&q=YSR%203224");
+  const ysrCard = page.locator('.catalog-card[data-product-id="ysr-3224"]');
   await ysrCard.waitFor();
-  assert.equal(await field("catalog-heading").textContent(), "Catalogue");
+  assert.equal(new URL(page.url()).searchParams.has("view"), false);
   assert.equal(await field("catalog-search").inputValue(), "YSR 3224");
-  assert.equal(await ysrCard.getAttribute("data-product-id"), "ysr-3224");
-  assert.equal(await page.locator(".catalog-card img").count(), 0);
+  assert.equal(await ysrCard.locator("img").count(), 0);
 
   await go("/products.html?reviewed=1&q=jv330160#solvent");
-  const result = page.locator(".catalog-card").first();
-  const empty = page.locator(".catalog-empty");
-  await result.or(empty).waitFor();
-  if (await empty.isVisible()) await empty.locator(".text-link").first().click();
   await page.locator(".catalog-card").first().click();
   await page.getByRole("link", { name: "Ask a technical question" }).click();
+  await field("enquiry-form").waitFor();
   assert.equal(await field("machine").inputValue(), "mimaki-jv330-160");
   assert.equal(await field("intent").inputValue(), "technical");
   assert.equal(await field("format").inputValue(), "roll");
@@ -166,11 +156,14 @@ try {
   await go("/support/");
   await page.getByRole("link", { name: "Look after a Mimaki TS100-1600" }).click();
   await page.getByRole("link", { name: "Discuss parts or inks" }).click();
+  await field("enquiry-form").waitFor();
   assert.equal(await field("intent").inputValue(), "compatibility");
   assert.equal(await field("machine").inputValue(), "mimaki-ts100-160");
+  await field("enquiry-part-details").locator("summary").click();
   assert.ok(await field("part").isVisible());
   await go("/contact.html");
   await page.locator('main a[href*="intent=showroom"]').first().click();
+  await field("enquiry-form").waitFor();
   assert.equal(await field("intent").inputValue(), "showroom");
 
   await go("/compare/?family=uv-flatbed&model=mimaki-jfx200-1213-ex&model=mimaki-jfx600-2531");
@@ -179,6 +172,7 @@ try {
   await field("compare-quote").click();
   await page.locator("#quote-lines [data-quantity]").first().fill("2");
   await page.locator("#quote-lines [data-role]").first().selectOption("required");
+  await field("quote-preview").locator("summary").click();
   await field("quote-notes").fill("Synthetic capacity test");
   const prepared = await field("quote-draft").inputValue();
   assert.match(prepared, /Quantity 2 · Required together/);
@@ -192,12 +186,12 @@ try {
   assert.equal(file.suggestedFilename(), "vee-kay-quotation-brief.txt");
   assert.equal(readFileSync(await file.path(), "utf8"), prepared);
   assert.match(await field("quote-brief-status").textContent(), /Attach the file/);
-  const contactLink = page.getByRole("link", { name: "Find where to send my brief" });
-  assert.equal(await contactLink.getAttribute("href"), "../contact.html");
+  const contactLink = page.getByRole("link", { name: "Contact Veekay" });
+  assert.equal(await contactLink.getAttribute("href"), "/contact");
   const contactTab = page.waitForEvent("popup");
   await contactLink.click();
   const details = await contactTab;
-  await details.waitForURL("**/contact.html");
+  await details.waitForURL("**/contact");
   assert.equal(await field("quote-draft").inputValue(), prepared);
   await details.close();
   assert.deepEqual(submissions, [], "Copy, download and context handoffs do not post enquiry data");

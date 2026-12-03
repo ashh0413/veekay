@@ -36,16 +36,15 @@
     <a class="button nav-quote" href="/enquiry" aria-current="page">Request a quote</a>
   </div>
 </header>
-<main id="main">
+<main id="main" class="enquiry-page-body">
   <section class="page-intro wrap">
     <h1>Prepare your enquiry</h1>
-    <p>Choose what you need and enter the details you already have. Include the material and size for a quote, or the machine and part code for a replacement.</p>
   </section>
   <section class="wrap enquiry-layout" aria-label="Equipment and showroom enquiries">
     <form id="enquiry-form" hidden>
       <div class="form-grid enquiry-start">
-        <label for="intent">What can we help with?
-          <select id="intent" aria-describedby="enquiry-guidance">
+        <label for="intent">Enquiry type
+          <select id="intent">
             <option value="quote">Request an itemised quote</option>
             <option value="sample">Discuss a sample print</option>
             <option value="technical">Ask about a model or configuration</option>
@@ -54,25 +53,24 @@
             <option value="compatibility">Check ink or part compatibility</option>
           </select>
         </label>
-        <div class="enquiry-machine">
-          <label for="machine-search"><span>Find a machine <small>Optional</small></span>
+        <details class="enquiry-machine help-disclosure" id="enquiry-machine-details">
+          <summary id="enquiry-machine-summary">Add a machine <small>Optional</small></summary>
+          <label for="machine-search"><span>Search models</span>
             <input type="search" id="machine-search" placeholder="Search model or brand" autocomplete="off" aria-controls="machine" aria-describedby="machine-search-status">
           </label>
           <select id="machine" aria-label="Choose a machine" aria-describedby="enquiry-machine-note"><option value="">Choose later</option></select>
           <p id="machine-search-status" class="machine-search-status" role="status"></p>
-        </div>
+        </details>
       </div>
       <p id="enquiry-machine-note" class="enquiry-hint" hidden></p>
-      <p id="enquiry-guidance" class="enquiry-hint"></p>
       <div class="form-grid enquiry-notes">
-        <label class="field-full" for="message"><span>What would you like to discuss? <small>Optional</small></span>
-          <textarea id="message" rows="3" maxlength="700" aria-describedby="enquiry-note-guide"></textarea>
+        <label class="field-full" for="message"><span>What do you need?</span>
+          <textarea id="message" rows="3" maxlength="700" placeholder="Tell us about your job or the part you need"></textarea>
         </label>
         <label class="field-full" for="city" id="enquiry-location"><span>Installation location or PIN code <small>Optional</small></span>
           <input id="city" maxlength="70">
         </label>
       </div>
-      <p id="enquiry-note-guide" class="enquiry-hint"></p>
       <details class="enquiry-job-details" id="enquiry-job-details">
         <summary>Add job details <small>Optional</small></summary>
         <fieldset id="enquiry-job" class="enquiry-fields" aria-label="Job details">
@@ -135,14 +133,14 @@
           </details>
         </fieldset>
       </details>
-      <fieldset id="enquiry-compatibility" class="enquiry-fields" hidden disabled>
-        <legend>Identification details <span>Optional</span></legend>
+      <details class="help-disclosure" id="enquiry-part-details" hidden><summary>Add printhead or part code <small>Optional</small></summary>
+      <fieldset id="enquiry-compatibility" class="enquiry-fields" aria-label="Identification details" hidden disabled>
         <div class="form-grid">
           <label for="head">Installed printhead <input id="head" maxlength="60"></label>
           <label for="part">Ink or part code <input id="part" maxlength="60"></label>
         </div>
-      </fieldset>
-      <button class="button" type="submit">Prepare enquiry brief</button>
+      </fieldset></details>
+      <button class="button enquiry-submit" type="submit">Prepare enquiry brief</button>
       <section id="enquiry-preview" class="enquiry-preview" aria-labelledby="enquiry-preview-title" hidden>
         <h2 id="enquiry-preview-title" tabindex="-1">Your enquiry brief</h2>
         <label for="enquiry-summary">Review or select the brief</label>
@@ -156,23 +154,16 @@
       <p id="form-status" role="status" aria-live="polite"></p>
     </form>
     <aside class="enquiry-side">
-      <h2>Speak to Vee Kay</h2>
-      <ul class="enquiry-contact">
-        <li><a href="tel:+919999936706">+91 99999 36706</a></li>
-        <li><a href="mailto:veekayenterprises1@gmail.com">veekayenterprises1@gmail.com</a></li>
-      </ul>
-      <p>Contact the Kirti Nagar team to agree a visit or confirm the details of a quotation.</p>
-      <a class="text-link" href="/contact">Showroom details</a>
-      <p>Comparing several machines or buying equipment together?</p>
-      <a class="text-link" id="enquiry-shortlist" href="quote/">Build an itemised quotation brief</a>
-      <noscript><p>Call or email Vee Kay to discuss your request.</p></noscript>
+      <h2>Prefer to call?</h2>
+      <a class="text-link" href="tel:+919999936706">+91 99999 36706</a>
+      <a class="text-link" id="enquiry-shortlist" href="/quote/">Quote for several machines</a>
     </aside>
   </section>
 </main>
 <footer class="footer">
   <div class="wrap footer-main">
     <div><a class="brand" href="/home"><span class="brand-mark" aria-hidden="true">VK</span><span class="brand-name">Vee Kay <small>Enterprises</small></span></a><p>Industrial print machinery.<br>New Delhi, India.</p></div>
-    <div><h2>Explore</h2><ul><li><a href="products">Product catalogue</a></li><li><a href="/about">About Vee Kay</a></li><li><a href="/enquiry">Request a quote</a></li></ul></div>
+    <div><h2>Explore</h2><ul><li><a href="products">Products</a></li><li><a href="/about">About Vee Kay</a></li><li><a href="/enquiry">Request a quote</a></li></ul></div>
     <div><h2>New Delhi showroom</h2><address>5/7, Block 5, Kirti Nagar Industrial Area<br>New Delhi 110015, India</address><a href="tel:+919999936706">+91 99999 36706</a></div>
   </div>
   <div class="wrap footer-source"><span>© Vee Kay Enterprises</span></div>

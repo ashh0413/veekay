@@ -148,9 +148,6 @@
   min-height: 44px;
   white-space: nowrap;
 }
-.catalog-views { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin-top: 1rem; }
-.catalog-views a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: .25rem; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
-.catalog-views a:is(:hover, [aria-current]) { color: var(--blue-deep); border-bottom-color: currentColor; }
 .catalog-fields:has(#catalog-brand) { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(8rem, .58fr)); }
 .catalog-fields :is(input, select) { border-color: #748599; }
 .catalog-reviewed { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; margin-top: .4rem; font-weight: 540; cursor: pointer; }
@@ -234,4 +231,30 @@
   .compare-scroll caption { position: static; width: auto; }
   .compare-scroll th, .compare-scroll td { padding: .4rem; }
   .compare-scroll tr > th:first-child { position: static; width: auto; min-width: 0; box-shadow: none; }
+}
+
+.finder-help {
+  max-width: min(90vw, 48rem);
+  margin-block: 16px 34px;
+  color: var(--muted);
+}
+#job-picker { margin-bottom: 0; border-radius: 12px; }
+.platform-intro:has(+ #job-picker) { padding-block: 12px 18px; }
+.platform-intro:has(+ #job-picker) h1,
+.compare-page-body h1 { font-size: clamp(1.9rem, 4vw, 3.35rem); }
+.compare-page-body .platform-intro { padding-block: clamp(18px, 3vw, 40px) 16px; }
+.compare-page-body .platform-intro p { margin-top: .55rem; font-size: 1rem; }
+.compare-page-body .compare-controls { border-radius: 12px; padding: clamp(14px, 2.2vw, 26px); margin-bottom: 22px; }
+.compare-page-body .platform-section > h2 { font-size: clamp(1.45rem, 3vw, 2.4rem); margin-bottom: .7rem; }
+.compare-page-body .compare-controls fieldset { margin-block: .5rem .4rem; }
+.compare-page-body .compare-options { gap: .35rem; }
+.compare-page-body .compare-options label { min-height: 44px; padding-block: .4rem; }
+.compare-page-body #compare-status { font-size: .92rem; }
+.identification-options .help-disclosure > p { max-width: 62ch; }
+.identification-options .disclosure-static > summary { font-size: 1.2rem; }
+
+@media (max-width: 740px) {
+  .compare-page-body .compare-scroll :is(th, td) { padding: .5rem .65rem; font-size: .86rem; }
+  .compare-page-body .compare-scroll table { min-width: 29rem; }
+  .compare-page-body .compare-scroll table:has(thead th:nth-child(4)) { min-width: 35rem; }
 }

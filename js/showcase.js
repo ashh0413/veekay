@@ -6,21 +6,29 @@
   const nav = document.querySelector("#site-nav");
   const menu = document.querySelector(".nav-toggle");
   const responsiveNav = matchMedia("(max-width: 740px)");
-  const navArrivalKey = "veekay-nav-arrival";
-  const interactive = "a[href], button, select, input, textarea, summary";
+  const touchPointer = matchMedia("(hover: none)");
+  const wheelMotion = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const interactive = "button, summary";
   const presses = new WeakMap();
-  let switching = false;
   let scrollFrame = 0;
+  let wheelTarget = null;
+  let wheelPosition = 0;
+  let wheelFrameTime = 0;
 
   function stopScroll() {
     cancelAnimationFrame(scrollFrame);
     scrollFrame = 0;
+    wheelTarget = null;
+  }
+
+  function pageScrollLimit() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   }
 
   function scrollSlowlyTo(top) {
     stopScroll();
     const from = window.scrollY;
-    const to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+    const to = Math.max(0, Math.min(top, pageScrollLimit()));
     const distance = to - from;
     if (motion.matches || Math.abs(distance) < 2) {
       window.scrollTo({ top: to, behavior: "instant" });
@@ -37,7 +45,70 @@
     scrollFrame = requestAnimationFrame(advance);
   }
 
-  for (const event of ["wheel", "touchstart", "pointerdown"]) {
+  function wheelUsesNativeScroll(event) {
+    for (const element of event.composedPath()) {
+      if (element === document.body || element === document.documentElement) break;
+      if (!(element instanceof Element)) continue;
+      if (element.matches("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return true;
+      if (element.scrollHeight > element.clientHeight + 1 && /^(auto|scroll)$/.test(getComputedStyle(element).overflowY)) return true;
+    }
+    return false;
+  }
+
+  function easeWheel(now) {
+    const remaining = wheelTarget - wheelPosition;
+    if (Math.abs(remaining) <= 1) {
+      window.scrollTo({ top: wheelTarget, behavior: "instant" });
+      stopScroll();
+      return;
+    }
+
+    const elapsed = Math.max(0, Math.min(48, now - wheelFrameTime));
+    wheelFrameTime = now;
+    wheelPosition += remaining * (1 - Math.exp(-elapsed / 56));
+    window.scrollTo({ top: wheelPosition, behavior: "instant" });
+    scrollFrame = requestAnimationFrame(easeWheel);
+  }
+
+  function scrollWheel(event) {
+    const unit = event.deltaMode;
+    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
+      || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || wheelUsesNativeScroll(event)) {
+      stopScroll();
+      return;
+    }
+
+    const current = window.scrollY;
+    const limit = pageScrollLimit();
+    const delta = event.deltaY * ([1, 16, window.innerHeight][unit] ?? 1);
+    if (wheelTarget === null && Math.abs(delta) < 1) return;
+    const pending = wheelTarget ?? current;
+    const base = (pending - current) * delta < 0 ? current : pending;
+    const destination = Math.max(0, Math.min(base + delta, limit));
+    if (destination === current) {
+      stopScroll();
+      return;
+    }
+
+    event.preventDefault();
+    if (wheelTarget === null) {
+      stopScroll();
+      wheelPosition = current;
+      wheelFrameTime = performance.now();
+      scrollFrame = requestAnimationFrame(easeWheel);
+    }
+    wheelTarget = destination;
+  }
+
+  function setWheelMotion() {
+    stopScroll();
+    if (wheelMotion.matches) window.addEventListener("wheel", scrollWheel, { passive: false });
+    else window.removeEventListener("wheel", scrollWheel);
+  }
+
+  setWheelMotion();
+  wheelMotion.addEventListener("change", setWheelMotion);
+  for (const event of ["touchstart", "pointerdown", "resize", "hashchange", "pagehide"]) {
     window.addEventListener(event, stopScroll, { passive: true });
   }
   window.addEventListener("keydown", event => {
@@ -54,18 +125,6 @@
     presses.set(control, control.animate(frames, { duration: 155, easing: "ease-out" }));
   }
 
-  function plainLink(event, link) {
-    return link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey
-      && !event.altKey && !link.target && !link.hasAttribute("download");
-  }
-
-  function navigateTo(destination, delay) {
-    window.setTimeout(() => {
-      try { sessionStorage.setItem(navArrivalKey, destination.pathname + destination.search); } catch { /* Storage is optional. */ }
-      location.assign(destination.href);
-    }, delay);
-  }
-
   document.addEventListener("click", event => {
     const control = event.target.closest(interactive);
     if (control && !control.matches(':disabled, [aria-disabled="true"]')) animatePress(control);
@@ -76,91 +135,156 @@
     <path d="M6 16h20"/>
   </svg>`;
 
+  const productLink = [...nav.querySelectorAll(":scope > a")].find(link => link.pathname === "/products");
+  const productsTab = document.createElement("div");
+  productsTab.className = "nav-products";
+  const productsToggle = document.createElement("button");
+  productsToggle.type = "button";
+  productsToggle.className = "nav-product-toggle";
+  productsToggle.textContent = "Products";
+  productsToggle.setAttribute("aria-expanded", "false");
+  productsToggle.setAttribute("aria-controls", "nav-product-links");
+
+  const productLinks = document.createElement("div");
+  productLinks.id = "nav-product-links";
+  productLinks.className = "nav-product-links";
+  productLinks.hidden = true;
+  productsTab.append(productsToggle, productLinks);
+  productLink.replaceWith(productsTab);
+  if (productLink.hasAttribute("aria-current")) {
+    productsToggle.classList.add("is-current");
+    productLink.removeAttribute("aria-current");
+  }
+  productLink.textContent = "All products";
+  productLinks.append(productLink);
+  for (const [category, label] of [
+    ["uv", "UV printers"],
+    ["textile", "Digital textile"],
+    ["sublimation", "Dye sublimation"],
+    ["solvent", "Solvent & eco-solvent"],
+    ["cnc", "CNC & laser"],
+    ["labels", "Labels & packaging"],
+    ["consumables", "Inks"]
+  ]) {
+    const link = document.createElement("a");
+    link.href = "/products#" + category;
+    link.textContent = label;
+    productLinks.append(link);
+  }
+
+  if (location.pathname === productLink.pathname) {
+    const updateProductNavSelection = () => {
+      const options = [...productLinks.querySelectorAll("a")];
+      const selected = options.find(link => link.hash === location.hash) ?? productLink;
+      for (const option of options) {
+        if (option === selected) option.setAttribute("aria-current", "page");
+        else option.removeAttribute("aria-current");
+      }
+    };
+    updateProductNavSelection();
+    window.addEventListener("hashchange", updateProductNavSelection);
+  }
+
+  let productsPinned = false;
+  function setProductsOpen(open) {
+    productsToggle.setAttribute("aria-expanded", String(open));
+    productLinks.hidden = !open;
+    if (!open) productsPinned = false;
+  }
+
   function setMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
     nav.inert = responsiveNav.matches && !open;
+    if (!open) setProductsOpen(false);
   }
 
   setMenu(false);
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-  nav.addEventListener("click", event => {
-    const link = event.target.closest("a:not(.mobile-quote)");
-    if (event.defaultPrevented || !plainLink(event, link)) return;
-    const destination = new URL(link.href);
-    if (destination.origin !== location.origin || destination.hash || destination.href === location.href || typeof link.animate !== "function") return;
-    event.preventDefault();
-    if (switching) return;
-    switching = true;
+  productsToggle.addEventListener("click", () => {
+    const shouldOpen = !productsPinned;
+    setProductsOpen(shouldOpen);
+    productsPinned = shouldOpen;
+  });
+  productsTab.addEventListener("pointerenter", event => {
+    if (!responsiveNav.matches && event.pointerType === "mouse") setProductsOpen(true);
+  });
+  productsTab.addEventListener("pointerleave", () => {
+    if (!productsPinned && !productsTab.contains(document.activeElement)) setProductsOpen(false);
+  });
+  productsTab.addEventListener("focusout", event => {
+    if (!productsTab.contains(event.relatedTarget)) setProductsOpen(false);
+  });
 
+  const navHighlight = document.createElement("span");
+  navHighlight.className = "nav-indicator";
+  navHighlight.setAttribute("aria-hidden", "true");
+  nav.prepend(navHighlight);
+  nav.addEventListener("pointerover", event => {
+    if (responsiveNav.matches || event.pointerType !== "mouse") return;
+    const hoveredTab = event.target.closest(".nav-products") ? productsToggle
+      : event.target.closest("#site-nav > a:not(.mobile-quote)");
+    if (!hoveredTab) return;
     const navBox = nav.getBoundingClientRect();
-    const target = link.getBoundingClientRect();
-    const source = nav.querySelector("a[aria-current]:not(.mobile-quote)")?.getBoundingClientRect();
-    const indicator = document.createElement("span");
-    indicator.className = "nav-indicator";
-    indicator.setAttribute("aria-hidden", "true");
-    const frame = box => ({
-      transform: `translate(${box.left - navBox.left - nav.clientLeft}px, ${box.top - navBox.top - nav.clientTop}px)`,
-      width: box.width + "px",
-      height: box.height + "px"
-    });
-    const end = frame(target);
-    const start = !motion.matches && source?.width ? frame(source) : { ...end, opacity: .55 };
-    nav.append(indicator);
-    nav.classList.add("is-switching");
-    link.classList.add("nav-target");
-    const duration = motion.matches ? 95 : 325;
-    indicator.animate(
-      [start, { ...end, opacity: 1 }], { duration, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" }
-    );
+    const tabBox = hoveredTab.getBoundingClientRect();
+    navHighlight.style.width = tabBox.width + "px";
+    navHighlight.style.height = tabBox.height + "px";
+    navHighlight.style.transform = `translate(${tabBox.left - navBox.left}px, ${tabBox.top - navBox.top}px)`;
+    nav.classList.add("has-nav-hover");
+  });
+  nav.addEventListener("pointerleave", () => nav.classList.remove("has-nav-hover"));
 
-    navigateTo(destination, duration);
+  productLinks.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || link.pathname !== location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (responsiveNav.matches) {
+      setMenu(false);
+      menu.focus();
+    } else {
+      productsToggle.focus();
+      setProductsOpen(false);
+    }
   });
   document.addEventListener("click", event => {
     if (!event.target.closest(".nav-island")) setMenu(false);
-    const link = event.target.closest("a[href]");
-    if (event.defaultPrevented || !plainLink(event, link) || link.matches(".skip-link") || typeof link.animate !== "function") return;
-    const destination = new URL(link.href);
-    if (destination.origin !== location.origin || destination.href === location.href) return;
-    if (destination.pathname === location.pathname && destination.search === location.search && destination.hash) return;
-    event.preventDefault();
-    if (switching) return;
-    switching = true;
-    const dotButton = link.matches(".button, .mobile-quote");
-    if (dotButton) link.classList.add("is-activating");
-    navigateTo(destination, motion.matches ? 80 : dotButton ? 230 : 115);
+    else if (!productsTab.contains(event.target)) setProductsOpen(false);
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    if (event.key !== "Escape") return;
+    if (!productLinks.hidden) {
+      productsToggle.focus();
+      setProductsOpen(false);
+    } else if (menu.getAttribute("aria-expanded") === "true") {
       setMenu(false);
       menu.focus();
     }
   });
 
-  responsiveNav.addEventListener("change", () => setMenu(false));
+  responsiveNav.addEventListener("change", () => {
+    setMenu(false);
+    nav.classList.remove("has-nav-hover");
+  });
   window.addEventListener("pageshow", event => {
     if (!event.persisted) return;
-    switching = false;
-    nav.classList.remove("is-switching");
-    nav.querySelector(".nav-indicator")?.remove();
-    nav.querySelector(".nav-target")?.classList.remove("nav-target");
-    document.querySelector(".is-activating")?.classList.remove("is-activating");
+    nav.classList.remove("has-nav-hover");
     setMenu(false);
   });
 
-  try {
-    const arrival = sessionStorage.getItem(navArrivalKey);
-    sessionStorage.removeItem(navArrivalKey);
-    if (arrival === location.pathname + location.search) {
-      const main = document.querySelector("main");
-      main?.animate?.(
-        [{ opacity: .72, transform: motion.matches ? "none" : "translateY(8px)" }, { opacity: 1, transform: "none" }],
-        { duration: motion.matches ? 170 : 250, easing: "cubic-bezier(.22,.72,.27,1)" }
-      );
+  const disclosureMode = matchMedia("(max-width: 740px)");
+  const fitDisclosures = () => {
+    for (const disclosure of document.querySelectorAll(".responsive-disclosure")) {
+      disclosure.open = !disclosureMode.matches;
+      disclosure.querySelector("summary").tabIndex = disclosureMode.matches ? 0 : -1;
+      disclosure.classList.toggle("disclosure-static", !disclosureMode.matches);
     }
-  } catch { /* Storage restrictions leave the page fully visible. */ }
+  };
+  fitDisclosures();
+  disclosureMode.addEventListener("change", fitDisclosures);
+  document.addEventListener("click", event => {
+    if (event.target.closest(".disclosure-static > summary")) event.preventDefault();
+  });
 
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !touchPointer.matches && !motion.matches && typeof Element.prototype.animate === "function") {
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
@@ -187,7 +311,7 @@
   }
 
   const hero = document.querySelector("[data-hero-image]");
-  if (hero) {
+  if (hero && !touchPointer.matches && typeof hero.animate === "function") {
     const settle = () => {
       if (!motion.matches) hero.animate(
         [{ transform: "scale(1.04)" }, { transform: "scale(1)" }],
@@ -211,7 +335,7 @@
     let fading = false;
 
     function canAutoplay() {
-      return visible && !document.hidden && document.activeElement !== product && !nextButton.matches(":focus-visible");
+      return !touchPointer.matches && !motion.matches && visible && !document.hidden && document.activeElement !== product && !nextButton.matches(":focus-visible");
     }
 
     function schedule(delay = interval) {
@@ -226,8 +350,11 @@
       const next = (current + 1) % slides.length;
       const incoming = slides[next];
       const outgoing = slides[current];
+      const deferred = incoming.querySelector("template");
+      if (deferred) deferred.replaceWith(deferred.content);
+      const image = incoming.querySelector("img");
       try {
-        await incoming.querySelector("img").decode();
+        await image.decode();
       } catch {
         fading = false;
         schedule();
@@ -242,7 +369,7 @@
       incoming.classList.add("is-incoming");
       const fade = incoming.animate(
         [{ opacity: 0 }, { opacity: 1 }],
-        { duration: motion.matches ? 500 : 1150, easing: "ease-in-out", fill: "both" }
+        { duration: motion.matches ? 0 : 280, easing: "ease-out", fill: "both" }
       );
       await fade.finished;
       incoming.classList.add("is-visible");
@@ -474,45 +601,27 @@
     }
   }
 
+  const indicativePrices = window.VEEKAY_INDICATIVE_PRICES ?? {};
+  const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+  function priceText(id) {
+    const price = Object.hasOwn(indicativePrices, id) && indicativePrices[id];
+    return price ? "Approx. " + rupees.format(price[0]) + " / " + price[1] : "Price on request";
+  }
+
+  for (const price of document.querySelectorAll("[data-product-price]")) {
+    price.textContent = priceText(price.dataset.productPrice);
+  }
+
   const grid = document.querySelector("#catalog-grid");
   if (grid) {
     const hasPhoto = product => Boolean(product.img || imagesFor(product.id)?.length);
-    const hasPhotoListings = products.some(hasPhoto);
-    const textCatalogue = !hasPhotoListings || new URLSearchParams(location.search).get("view") === "catalogue";
-    const currentView = textCatalogue ? "catalogue" : "products";
-    const inView = product => textCatalogue ? !hasPhoto(product) : hasPhoto(product);
-    const viewNav = document.querySelector(".catalog-views");
-    const viewLinks = [...viewNav.querySelectorAll("[data-catalog-view]")];
-    const otherView = document.querySelector("#catalog-other-view");
-    viewNav.hidden = !hasPhotoListings;
-    otherView.parentElement.hidden = !hasPhotoListings;
-    if (textCatalogue) {
-      if (hasPhotoListings) {
-        document.title = "Catalogue | Vee Kay Enterprises";
-        document.querySelector("#catalog-heading").textContent = "Catalogue";
-      }
-      document.querySelector("#catalog-intro").textContent = "Search equipment references with specifications or descriptions.";
-      otherView.textContent = "Search products with photos";
-    }
-    for (const link of viewLinks) {
-      if (link.dataset.catalogView === currentView) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    }
-    function setView(url, view) {
-      if (view === "catalogue") url.searchParams.set("view", view);
-      else url.searchParams.delete("view");
-      return url.pathname + url.search + url.hash;
-    }
-    function updateViewLinks() {
-      for (const link of viewLinks) link.href = setView(new URL(location.href), link.dataset.catalogView);
-      otherView.href = setView(new URL(location.href), textCatalogue ? "products" : "catalogue");
-    }
     const search = document.querySelector("#catalog-search");
     const sort = document.querySelector("#catalog-sort");
     const brand = document.querySelector("#catalog-brand");
     const verified = document.querySelector("#catalog-reviewed");
     const status = document.querySelector("#catalog-status");
     const categories = document.querySelector("#catalog-categories");
+    const categorySelect = document.querySelector("#catalog-category");
     const reset = document.querySelector("#catalog-reset");
     const more = document.querySelector("#catalog-more");
     const pageSize = 12;
@@ -525,6 +634,9 @@
     categories.innerHTML = Object.entries(CATALOGUE_CATEGORIES)
       .map(([key, label]) => '<button type="button" data-category="' + key + '">' + html(label) + '</button>')
       .join("");
+    for (const [key, label] of Object.entries(CATALOGUE_CATEGORIES)) {
+      categorySelect.add(new Option(label, key));
+    }
 
     const normalize = value => value.toLowerCase().normalize("NFKD")
       .replace(/[^a-z0-9]+/g, " ").trim()
@@ -552,6 +664,7 @@
 
     function writeFilters() {
       const url = new URL(location.href);
+      url.searchParams.delete("view");
       if (search.value.trim()) url.searchParams.set("q", search.value.trim());
       else url.searchParams.delete("q");
       if (sort.value === "featured") url.searchParams.delete("sort");
@@ -562,17 +675,18 @@
       else url.searchParams.delete("reviewed");
       url.hash = category === "all" ? "" : category;
       history.replaceState(null, "", url);
-      updateViewLinks();
     }
 
     function productCard(product) {
       const categoryLabel = CATALOGUE_CATEGORIES[product.category] + (product.id === "mimaki-ts100-160" ? " · Legacy reference" : "");
-      return '<a class="catalog-card" data-product-id="' + html(product.id) + '" href="' + productUrl(product) + '">'
-        + (textCatalogue ? "" : media(product, "", true))
+      return '<article class="catalog-item"><a class="catalog-card" data-product-id="' + html(product.id) + '" href="' + productUrl(product) + '">'
+        + (hasPhoto(product) ? media(product, "", true) : "")
         + '<div class="catalog-body"><span class="type-note">' + html(categoryLabel) + '</span>'
         + '<h2>' + html(product.name) + '</h2><p>' + html(product.blurb) + '</p>'
-        + '<span class="card-detail">' + (reviewedUrl(product) ? 'View manufacturer specifications' : 'View catalogue reference')
-        + '</span></div></a>';
+        + '<span class="product-price">' + html(priceText(product.id)) + '</span>'
+        + '<span class="card-detail">View details</span></div></a>'
+        + '<a class="button button-outline card-quote" href="' + quoteUrl(product) + '" aria-label="Get quote for '
+        + html(product.name) + '">Get quote</a></article>';
     }
 
     function render(appendFrom = 0) {
@@ -586,47 +700,26 @@
         (category === "all" || product.category === category)
         && (!brand.value || product.brand?.toLowerCase() === brand.value)
         && (!verified.checked || reviewedUrl(product))
-        && inView(product)
         && (!queryActive || queryHit({ words, models })))
         .sort((a, b) => sort.value === "featured"
           ? (Number(b.models.includes(modelQuery)) - Number(a.models.includes(modelQuery)))
             || (query ? Number(Boolean(reviewedUrl(b.product))) - Number(Boolean(reviewedUrl(a.product))) : 0)
+            || (Number(hasPhoto(b.product)) - Number(hasPhoto(a.product)))
             || (Number(b.product.featured) - Number(a.product.featured))
           : (sort.value === "name-asc" ? 1 : -1) * a.product.name.localeCompare(b.product.name, undefined, { numeric: true }))
         .map(({ product }) => product);
 
+      categorySelect.value = category;
       for (const button of categories.children) button.setAttribute("aria-pressed", String(button.dataset.category === category));
       status.textContent = results.length
-        ? "Showing " + Math.min(visible, results.length) + " of " + results.length + (results.length === 1 ? " reference" : " references")
-        : "0 references";
+        ? "Showing " + Math.min(visible, results.length) + " of " + results.length + (results.length === 1 ? " product" : " products")
+        : "0 products";
       reset.hidden = category === "all" && !search.value && sort.value === "featured" && !brand.value && !verified.checked;
       more.hidden = results.length <= visible;
 
       if (!results.length) {
-        const oppositeView = textCatalogue ? "products" : "catalogue";
-        const oppositeCount = searchable.filter(({ product, words, models }) =>
-          (category === "all" || product.category === category)
-          && (!brand.value || product.brand?.toLowerCase() === brand.value)
-          && (!verified.checked || reviewedUrl(product))
-          && !inView(product)
-          && (!queryActive || queryHit({ words, models }))
-        ).length;
-        // A query, brand, verified or category filter changes which records a
-        // search would find, while sort order does not; the heading and the
-        // cross-link label read like a search result only when a narrowing
-        // filter actually ran.
-        const searched = search.value.trim() || brand.value || verified.checked || category !== "all";
-        const heading = textCatalogue
-          ? (searched ? "No catalogue matches" : "No catalogue references yet")
-          : "No products found";
-        const lead = searched
-          ? (textCatalogue ? "Nothing in the catalogue matches this search. " : "No products match this search. ")
-          : "";
-        const crossLink = oppositeCount
-          ? '<a class="text-link" href="' + html(setView(new URL(location.href), oppositeView)) + '">'
-            + (searched ? "Try this search in the " : "Browse the ") + oppositeView + " view</a>."
-          : '<a class="text-link" href="/enquiry">Send us an enquiry</a> about this model.';
-        grid.innerHTML = '<div class="catalog-empty"><h2>' + heading + '</h2><p>' + lead + crossLink + '</p></div>';
+        grid.innerHTML = '<div class="catalog-empty"><h2>No matching products</h2>'
+          + '<p>Try a different model or clear your filters. <a class="text-link" href="/enquiry">Ask us about this product</a>.</p></div>';
         return;
       }
 
@@ -635,7 +728,7 @@
         mountProductMedia(grid);
         const firstAdded = grid.children[appendFrom];
         if (firstAdded) {
-          firstAdded.focus({ preventScroll: true });
+          firstAdded.querySelector(".catalog-card").focus({ preventScroll: true });
           const { top, bottom, height } = firstAdded.getBoundingClientRect();
           const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
           if (top < inset || (bottom > window.innerHeight && height > window.innerHeight - inset)) {
@@ -663,6 +756,10 @@
       category = button.dataset.category;
       changeFilters();
     });
+    categorySelect.addEventListener("change", () => {
+      category = categorySelect.value;
+      changeFilters();
+    });
     search.addEventListener("input", changeFilters);
     sort.addEventListener("change", changeFilters);
     brand.addEventListener("change", changeFilters);
@@ -687,8 +784,9 @@
       render();
     });
     readFilters();
-    updateViewLinks();
+    if (new URLSearchParams(location.search).has("view")) writeFilters();
     render();
+    document.querySelector(".catalog-search").hidden = false;
     document.querySelector(".catalog-tools").hidden = false;
   }
 
@@ -702,23 +800,23 @@
     }
     if (product) {
       document.title = product.name + " | Vee Kay Enterprises";
-      const hasPhoto = product.img || imagesFor(product.id)?.length;
-      const listUrl = (hasPhoto ? "products" : "products?view=catalogue") + "#" + product.category;
+      const listUrl = "/products#" + product.category;
       detail.innerHTML =
-        '<a class="text-link" href="' + listUrl + '">' + (hasPhoto ? "Back to products" : "Back to catalogue") + '</a>'
+        '<a class="text-link" href="' + listUrl + '">Back to products</a>'
         + '<div class="detail-layout">' + media(product, "detail-image", false)
         + '<div class="detail-copy"><p class="type-note">' + html(CATALOGUE_CATEGORIES[product.category]) + '</p>'
         + '<h1>' + html(product.name) + '</h1><p>' + html(product.blurb) + '</p>'
-        + '<a class="button" href="' + quoteUrl(product) + '">Request a quote</a>'
-        + '<p class="source-note"><a class="text-link" href="quote/?item=' + encodeURIComponent(product.id) + '">Add to an itemised brief</a></p></div></div>'
+        + '<p class="product-price">' + html(priceText(product.id)) + '</p>'
+        + '<div class="product-actions"><a class="button" href="' + quoteUrl(product) + '">Get quote</a>'
+        + '<a class="button button-outline" href="/quote/?item=' + encodeURIComponent(product.id) + '">Add to quotation brief</a></div>'
         + '<section class="specs"><h2>Check the exact configuration</h2>'
-        + '<p>Ask for the exact model, current technical sheet and configuration before comparing or ordering.</p></section>';
+        + '<p>Ask for the exact model, current technical sheet and configuration before comparing or ordering.</p></section></div></div>';
       mountProductMedia(detail);
       watchImages(detail);
     } else {
       detail.innerHTML = '<h1>' + (selection ? 'Product reference unavailable' : 'Choose a product')
         + '</h1><p>Browse reviewed models or ask about the exact nameplate and configuration.</p>'
-        + '<p class="source-note"><a class="text-link" href="products?view=catalogue">Browse the catalogue</a></p>';
+        + '<p class="source-note"><a class="text-link" href="/products">Browse products</a></p>';
     }
   }
 

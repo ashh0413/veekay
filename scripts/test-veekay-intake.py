@@ -117,7 +117,9 @@ class IntakePreviewTest(unittest.TestCase):
                 self.assertEqual((status, headers["Location"]), (302, target))
                 self.assertEqual(headers["X-Robots-Tag"], "noindex, follow")
                 self.assertEqual(self.request("HEAD", path=target)[0], 200)
-        self.assertEqual(self.request("HEAD", path="/about/")[2]["Location"], "/about.html")
+        status, _, headers = self.request("HEAD", path="/about.html")
+        self.assertEqual((status, headers["Location"]), (308, "/about"))
+        self.assertEqual(self.request("HEAD", path="/about")[0], 200)
         self.assertEqual(self.request("GET", path="/printers/unreviewed-model")[0], 404)
 
     def test_idempotency_and_restart(self):

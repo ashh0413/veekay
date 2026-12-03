@@ -1,4 +1,4 @@
-// Exercises the Phase 4 site against the opt-in local preview. Only synthetic intake is submitted.
+// Exercises the Phase 4 site against the local preview. Quotation actions never submit intake.
 import assert from "node:assert/strict";
 import { mkdirSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
@@ -90,12 +90,11 @@ let browserRoutes = 0;
 try {
   for (const screen of screens) {
     const page = await browser.newPage({ ...screen, reducedMotion: screen.name === "phone" });
-    const apiRequests = [], apiStatuses = [], localErrors = [];
+    const apiRequests = [], localErrors = [];
     const performanceSamples = [];
     await page.send("Network.enable");
     await page.send("Network.setBlockedURLs", { urls: ["https://fonts.googleapis.com/*", "https://fonts.gstatic.com/*"] });
     browser.on(page.sessionId, "Network.responseReceived", ({ response }) => {
-      if (response.url === base + "/api/preview-intake") apiStatuses.push(response.status);
       if (response.status >= 400 && response.url.startsWith(base)) localErrors.push(response.url);
     });
     browser.on(page.sessionId, "Network.requestWillBeSent", ({ request }) => {
@@ -123,15 +122,7 @@ try {
 
     await go("/products.html?brand=mimaki&reviewed=1&q=jfx2001213ex#uv");
     assert.equal(await value(page, "#catalog-brand"), "mimaki");
-    const emptyHref = await page.eval(() => document.querySelector(".catalog-empty a")?.getAttribute("href") ?? "");
-    if (emptyHref) {
-      // Strict no-photo build: the products view is empty, and the cross-link
-      // carries every filter (brand, reviewed, query, hash) into the catalogue.
-      assert.match(emptyHref, /brand=mimaki&reviewed=1&q=jfx2001213ex&view=catalogue#uv/);
-      await activate(page, ".catalog-empty a");
-      assert.equal(await text(page, "#catalog-heading"), "Catalogue");
-    }
-    assert.equal(await text(page, "#catalog-status"), "Showing 1 of 1 reference");
+    assert.equal(await text(page, "#catalog-status"), "Showing 1 of 1 product");
     await activate(page, ".catalog-card");
     assert.equal(await page.eval(() => location.pathname), "/printers/mimaki-jfx200-1213-ex/");
     assert.match(await text(page, "#specifications"), /1,270 × 1,300 mm/);
@@ -151,21 +142,11 @@ try {
     assert.equal(await page.eval(() => document.querySelectorAll("#quote-lines li").length), 2);
     await change(page, "#quote-lines [data-quantity]", "2");
     await change(page, "#quote-lines [data-role]", "required");
+    await activate(page, "#quote-preview summary");
     await change(page, "#quote-notes", "PRIVATE_TEST_SENTINEL");
     assert.match(await value(page, "#quote-draft"), /PRIVATE_TEST_SENTINEL/);
     assert.equal(apiRequests.length, 0);
-    await page.eval(() => { document.querySelector("#quote-demo").open = true; });
-    await change(page, "#quote-scenario", "sheet-signage");
-    await activate(page, "#quote-submit-test");
-    assert.match(await text(page, "#quote-test-status"), /receipt/i);
-    await activate(page, "#quote-submit-test");
-    assert.equal(apiRequests.length, 2);
-    assert.deepEqual(apiRequests[0], apiRequests[1]);
-    assert.equal(apiRequests[0].mode, "demo");
-    assert.equal(apiRequests[0].lines[0].qty, 2);
-    assert.equal(apiRequests[0].lines[0].role, "required");
-    assert.doesNotMatch(JSON.stringify(apiRequests), /PRIVATE_TEST_SENTINEL/);
-    assert.ok(apiStatuses.includes(201) && apiStatuses.includes(200));
+    assert.equal(await page.eval(() => Boolean(document.querySelector("#quote-demo"))), false);
     if (artifacts && screen.name === "phone") {
       await page.screenshot({ path: join(artifacts, "quotation-phone.png"), format: "png", fullPage: true });
     }
@@ -201,14 +182,15 @@ try {
     await go("/consumables/");
     await activate(page, 'main a[href*="intent=compatibility"]');
     assert.equal(await value(page, "#intent"), "compatibility");
+    await activate(page, "#enquiry-part-details summary");
     await change(page, "#head", "TEST-HEAD");
     await change(page, "#part", "TEST-INK");
     await activate(page, '#enquiry-form button[type="submit"]');
     assert.match(await value(page, "#enquiry-summary"), /TEST-INK/);
-    assert.equal(apiRequests.length, 2, "Support handoff makes no intake request");
+    assert.equal(apiRequests.length, 0, "Support handoff makes no intake request");
     assert.deepEqual(localErrors, []);
     assert.deepEqual(page.consoleErrors.filter(error => !/ERR_BLOCKED_BY_CLIENT/.test(String(error))), []);
-    console.log(`${screen.name}: ${routes.length} routes, catalogue → quote/receipt, label and textile discovery, comparisons and parts journeys passed.`);
+    console.log(`${screen.name}: ${routes.length} routes, catalogue → quotation, label and textile discovery, comparisons and parts journeys passed.`);
     console.log(`${screen.name} loopback samples [route, DOM ready ms, priority image bytes] ${JSON.stringify(performanceSamples)}`);
     await page.close();
   }

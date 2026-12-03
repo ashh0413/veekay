@@ -1,5 +1,5 @@
 {
-  "/catalogue": "/resources/",
+  "/catalogue": "/products",
   "/category/inks": "/consumables/",
   "/category/label-packaging": "/printers/labels-packaging/",
   "/category/mimaki": "/resources/brands/",

@@ -20,32 +20,6 @@
     ["Width", field("width")], ["Sheet depth", field("depth")], ["Thickness", field("thickness")],
     ["Artwork width", field("image-width")], ["Artwork depth", field("image-depth")]
   ];
-  const guidance = {
-    quote: {
-      intro: "Include the material and approximate measurements so the team can discuss a suitable configuration.",
-      notes: "Mention the finish, production volume or quotation items you want to compare."
-    },
-    sample: {
-      intro: "Describe the substrate, artwork and finish you want the team to assess.",
-      notes: "Share how you will judge the sample and any questions about artwork or material preparation."
-    },
-    technical: {
-      intro: "Share the proposed job and model so the team can explain the configuration or published limits.",
-      notes: "Describe the dimension, material, feed arrangement or option you want to check."
-    },
-    showroom: {
-      intro: "Ask the Kirti Nagar team to confirm a suitable date and what you can see.",
-      notes: "Mention dates that work for you and the machine or material you want to discuss."
-    },
-    service: {
-      intro: "Share the model if you know it. The team can confirm support for your equipment and location.",
-      notes: "Describe the issue or installation requirement and include the model from the nameplate if needed."
-    },
-    compatibility: {
-      intro: "Use the installed machine, printhead and part or ink code to identify an exact match.",
-      notes: "Describe the consumable you use now or the replacement you are looking for."
-    }
-  };
 
   const allProducts = new Map([...VEEKAY_PRODUCTS, ...MARKET_PRODUCTS].map(product => [product.id, product]));
   const products = [...allProducts.values()]
@@ -111,10 +85,9 @@
     const value = intent.value;
     const job = ["quote", "sample", "technical"].includes(value);
     const needsLocation = value === "quote" || value === "service";
-    field("enquiry-guidance").textContent = guidance[value].intro;
-    field("enquiry-note-guide").textContent = guidance[value].notes;
     setVisible(jobDetails, job);
     field("enquiry-job").disabled = !job;
+    setVisible(field("enquiry-part-details"), value === "compatibility");
     setVisible(field("enquiry-compatibility"), value === "compatibility");
     setVisible(field("enquiry-location"), needsLocation);
     city.disabled = !needsLocation;
@@ -126,6 +99,8 @@
   function updateShortlist() {
     const link = field("enquiry-shortlist");
     const selection = machine.value;
+    const summary = field("enquiry-machine-summary");
+    summary.textContent = selection ? "Machine: " + machine.selectedOptions[0].textContent : "Add a machine (optional)";
     link.href = selection && selection !== "mimaki-ts100-160" ? "quote/?item=" + encodeURIComponent(selection) : "quote/";
   }
 
