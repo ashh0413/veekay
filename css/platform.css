@@ -68,8 +68,9 @@
 .compare-options label:has(input:disabled) { background: var(--wash); color: var(--muted); cursor: not-allowed; }
 .compare-options input { flex: none; inline-size: 1.125rem; block-size: 1.125rem; min-height: 0; margin: 0; accent-color: var(--blue); }
 .compare-options input:focus-visible { outline-offset: 2px; }
-.compare-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--white); scrollbar-color: #748599 var(--ice); }
-.compare-scroll table { border-collapse: separate; border-spacing: 0; min-width: 100%; text-align: left; }
+.compare-scroll { max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.compare-scroll table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; text-align: left; }
+.compare-scroll :is(th, td) { overflow-wrap: anywhere; }
 .compare-scroll caption { text-align: left; color: var(--muted); padding: .75rem clamp(.75rem, 2vw, 1.5rem); }
 .compare-scroll th, .compare-scroll td { padding: .8rem clamp(.75rem, 2vw, 1.5rem); border-block-end: 1px solid var(--line); vertical-align: top; }
 .compare-scroll thead th { background: var(--ice); }
@@ -79,7 +80,39 @@
 .compare-scroll :focus-visible { outline-offset: 3px; }
 .compare-scroll .text-link { overflow-wrap: anywhere; }
 .compare-scroll small { display: block; margin-top: .35rem; color: var(--muted); }
-.compare-mobile-hint { display: none; padding-bottom: .6rem; color: var(--muted); }
+.compare-breakdown { display: none; }
+@media screen and (max-width: 740px) {
+  .compare-scroll { display: none; }
+  .compare-breakdown {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: clip;
+    background: var(--white);
+  }
+  .compare-breakdown h3 {
+    padding: .65rem .75rem;
+    background: var(--ice);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-wrap: wrap;
+  }
+  .compare-breakdown dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: .5rem;
+    padding: .6rem .75rem;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .compare-breakdown dl > div:nth-child(even) { background: var(--paper); }
+  .compare-breakdown section:last-child dl > div:last-child { border-bottom: 0; }
+  .compare-breakdown dd { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .compare-breakdown small { display: block; color: var(--muted); font-weight: 400; }
+}
 #compare-results > p { margin-top: 1rem; max-width: 65ch; }
 #compare-uv-example { margin-top: 1.25rem; border-block: 1px solid var(--line); }
 #compare-uv-example summary { min-height: 44px; padding-block: .7rem; font-weight: 550; cursor: pointer; }
@@ -181,14 +214,6 @@
   .platform-family-models:has(.platform-feature:nth-child(2)) { grid-template-columns: minmax(0, 1fr); }
   .compare-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .compare-options label { padding-inline: .55rem; font-size: .92rem; line-height: 1.35; }
-  .compare-scroll { container-type: inline-size; }
-  .compare-scroll table { min-width: 33rem; }
-  .compare-scroll table:has(thead th:nth-child(4)) { min-width: 42rem; }
-  .compare-scroll caption { position: sticky; inset-inline-start: 0; width: 100cqw; }
-  .compare-scroll tr > th:first-child { position: sticky; inset-inline-start: 0; width: 8.2rem; min-width: 8.2rem; background: var(--white); box-shadow: 1px 0 var(--line); }
-  .compare-scroll thead tr > th:first-child { background: var(--ice); }
-  .compare-scroll tbody tr:nth-child(even) > th:first-child { background: var(--paper); }
-  .compare-mobile-hint { display: block; }
   .platform-model-hero, .platform-feature, .platform-specs, .platform-faq, .platform-fit { grid-template-columns: minmax(0, 1fr); }
   .platform-model-hero { gap: 1rem; }
   .platform-model-copy { padding-block: .25rem; }
@@ -225,12 +250,7 @@
   .platform-page .platform-model-note, .platform-page .platform-rows > div, .platform-page .platform-specs dl > div { break-inside: avoid; }
   .platform-reference a[href^="https://"]::after { content: " (" attr(href) ")"; font-size: .85em; }
   .compare-controls { display: none; }
-  .compare-mobile-hint { display: none; }
-  .compare-scroll { overflow: visible; }
-  .compare-scroll table, .compare-scroll table:has(thead th:nth-child(4)) { min-width: 0; width: 100%; }
-  .compare-scroll caption { position: static; width: auto; }
   .compare-scroll th, .compare-scroll td { padding: .4rem; }
-  .compare-scroll tr > th:first-child { position: static; width: auto; min-width: 0; box-shadow: none; }
 }
 
 .finder-help {
@@ -252,9 +272,3 @@
 .compare-page-body #compare-status { font-size: .92rem; }
 .identification-options .help-disclosure > p { max-width: 62ch; }
 .identification-options .disclosure-static > summary { font-size: 1.2rem; }
-
-@media (max-width: 740px) {
-  .compare-page-body .compare-scroll :is(th, td) { padding: .5rem .65rem; font-size: .86rem; }
-  .compare-page-body .compare-scroll table { min-width: 29rem; }
-  .compare-page-body .compare-scroll table:has(thead th:nth-child(4)) { min-width: 35rem; }
-}

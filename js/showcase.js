@@ -7,114 +7,8 @@
   const menu = document.querySelector(".nav-toggle");
   const responsiveNav = matchMedia("(max-width: 740px)");
   const touchPointer = matchMedia("(hover: none)");
-  const wheelMotion = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
   const interactive = "button, summary";
   const presses = new WeakMap();
-  let scrollFrame = 0;
-  let wheelTarget = null;
-  let wheelPosition = 0;
-  let wheelFrameTime = 0;
-
-  function stopScroll() {
-    cancelAnimationFrame(scrollFrame);
-    scrollFrame = 0;
-    wheelTarget = null;
-  }
-
-  function pageScrollLimit() {
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-
-  function scrollSlowlyTo(top) {
-    stopScroll();
-    const from = window.scrollY;
-    const to = Math.max(0, Math.min(top, pageScrollLimit()));
-    const distance = to - from;
-    if (motion.matches || Math.abs(distance) < 2) {
-      window.scrollTo({ top: to, behavior: "instant" });
-      return;
-    }
-    const duration = Math.max(760, Math.min(1500, 540 + Math.abs(distance) * .65));
-    const started = performance.now();
-    function advance(now) {
-      const progress = Math.min(1, (now - started) / duration);
-      const eased = progress * progress * (3 - 2 * progress);
-      window.scrollTo({ top: from + distance * eased, behavior: "instant" });
-      scrollFrame = progress < 1 ? requestAnimationFrame(advance) : 0;
-    }
-    scrollFrame = requestAnimationFrame(advance);
-  }
-
-  function wheelUsesNativeScroll(event) {
-    for (const element of event.composedPath()) {
-      if (element === document.body || element === document.documentElement) break;
-      if (!(element instanceof Element)) continue;
-      if (element.matches("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return true;
-      if (element.scrollHeight > element.clientHeight + 1 && /^(auto|scroll)$/.test(getComputedStyle(element).overflowY)) return true;
-    }
-    return false;
-  }
-
-  function easeWheel(now) {
-    const remaining = wheelTarget - wheelPosition;
-    if (Math.abs(remaining) <= 1) {
-      window.scrollTo({ top: wheelTarget, behavior: "instant" });
-      stopScroll();
-      return;
-    }
-
-    const elapsed = Math.max(0, Math.min(48, now - wheelFrameTime));
-    wheelFrameTime = now;
-    wheelPosition += remaining * (1 - Math.exp(-elapsed / 56));
-    window.scrollTo({ top: wheelPosition, behavior: "instant" });
-    scrollFrame = requestAnimationFrame(easeWheel);
-  }
-
-  function scrollWheel(event) {
-    const unit = event.deltaMode;
-    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
-      || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || wheelUsesNativeScroll(event)) {
-      stopScroll();
-      return;
-    }
-
-    const current = window.scrollY;
-    const limit = pageScrollLimit();
-    const delta = event.deltaY * ([1, 16, window.innerHeight][unit] ?? 1);
-    if (wheelTarget === null && Math.abs(delta) < 1) return;
-    const pending = wheelTarget ?? current;
-    const base = (pending - current) * delta < 0 ? current : pending;
-    const destination = Math.max(0, Math.min(base + delta, limit));
-    if (destination === current) {
-      stopScroll();
-      return;
-    }
-
-    event.preventDefault();
-    if (wheelTarget === null) {
-      stopScroll();
-      wheelPosition = current;
-      wheelFrameTime = performance.now();
-      scrollFrame = requestAnimationFrame(easeWheel);
-    }
-    wheelTarget = destination;
-  }
-
-  function setWheelMotion() {
-    stopScroll();
-    if (wheelMotion.matches) window.addEventListener("wheel", scrollWheel, { passive: false });
-    else window.removeEventListener("wheel", scrollWheel);
-  }
-
-  setWheelMotion();
-  wheelMotion.addEventListener("change", setWheelMotion);
-  for (const event of ["touchstart", "pointerdown", "resize", "hashchange", "pagehide"]) {
-    window.addEventListener(event, stopScroll, { passive: true });
-  }
-  window.addEventListener("keydown", event => {
-    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stopScroll();
-  });
-  motion.addEventListener("change", stopScroll);
 
   function animatePress(control) {
     if (typeof control.animate !== "function") return;
@@ -127,7 +21,7 @@
 
   document.addEventListener("click", event => {
     const control = event.target.closest(interactive);
-    if (control && !control.matches(':disabled, [aria-disabled="true"]')) animatePress(control);
+    if (control && !control.matches(':disabled, [aria-disabled="true"], #enquiry-form summary, .enquiry-submit')) animatePress(control);
   }, { capture: true });
 
   menu.querySelector("span").innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -135,28 +29,17 @@
     <path d="M6 16h20"/>
   </svg>`;
 
+  const productMenuMode = matchMedia("(min-width: 741px) and (any-hover: hover)");
   const productLink = [...nav.querySelectorAll(":scope > a")].find(link => link.pathname === "/products");
   const productsTab = document.createElement("div");
   productsTab.className = "nav-products";
-  const productsToggle = document.createElement("button");
-  productsToggle.type = "button";
-  productsToggle.className = "nav-product-toggle";
-  productsToggle.textContent = "Products";
-  productsToggle.setAttribute("aria-expanded", "false");
-  productsToggle.setAttribute("aria-controls", "nav-product-links");
-
   const productLinks = document.createElement("div");
   productLinks.id = "nav-product-links";
   productLinks.className = "nav-product-links";
   productLinks.hidden = true;
-  productsTab.append(productsToggle, productLinks);
+  productLink.classList.add("nav-product-link");
   productLink.replaceWith(productsTab);
-  if (productLink.hasAttribute("aria-current")) {
-    productsToggle.classList.add("is-current");
-    productLink.removeAttribute("aria-current");
-  }
-  productLink.textContent = "All products";
-  productLinks.append(productLink);
+  productsTab.append(productLink, productLinks);
   for (const [category, label] of [
     ["uv", "UV printers"],
     ["textile", "Digital textile"],
@@ -174,10 +57,8 @@
 
   if (location.pathname === productLink.pathname) {
     const updateProductNavSelection = () => {
-      const options = [...productLinks.querySelectorAll("a")];
-      const selected = options.find(link => link.hash === location.hash) ?? productLink;
-      for (const option of options) {
-        if (option === selected) option.setAttribute("aria-current", "page");
+      for (const option of productLinks.children) {
+        if (option.hash === location.hash) option.setAttribute("aria-current", "location");
         else option.removeAttribute("aria-current");
       }
     };
@@ -185,11 +66,18 @@
     window.addEventListener("hashchange", updateProductNavSelection);
   }
 
-  let productsPinned = false;
   function setProductsOpen(open) {
-    productsToggle.setAttribute("aria-expanded", String(open));
-    productLinks.hidden = !open;
-    if (!open) productsPinned = false;
+    productLinks.hidden = !open || !productMenuMode.matches;
+    if (productMenuMode.matches) productLink.setAttribute("aria-expanded", String(!productLinks.hidden));
+  }
+
+  function updateProductMenuMode() {
+    setProductsOpen(false);
+    if (productMenuMode.matches) productLink.setAttribute("aria-controls", productLinks.id);
+    else {
+      productLink.removeAttribute("aria-expanded");
+      productLink.removeAttribute("aria-controls");
+    }
   }
 
   function setMenu(open) {
@@ -199,18 +87,22 @@
     if (!open) setProductsOpen(false);
   }
 
+  updateProductMenuMode();
+  productMenuMode.addEventListener("change", updateProductMenuMode);
   setMenu(false);
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-  productsToggle.addEventListener("click", () => {
-    const shouldOpen = !productsPinned;
-    setProductsOpen(shouldOpen);
-    productsPinned = shouldOpen;
-  });
   productsTab.addEventListener("pointerenter", event => {
-    if (!responsiveNav.matches && event.pointerType === "mouse") setProductsOpen(true);
+    if (event.pointerType === "mouse") setProductsOpen(true);
   });
   productsTab.addEventListener("pointerleave", () => {
-    if (!productsPinned && !productsTab.contains(document.activeElement)) setProductsOpen(false);
+    if (!productsTab.contains(document.activeElement)) setProductsOpen(false);
+  });
+  productLink.addEventListener("focus", () => {
+    if (productLink.matches(":focus-visible")) setProductsOpen(true);
+  });
+  productLink.addEventListener("click", () => {
+    if (responsiveNav.matches) setMenu(false);
+    else setProductsOpen(false);
   });
   productsTab.addEventListener("focusout", event => {
     if (!productsTab.contains(event.relatedTarget)) setProductsOpen(false);
@@ -222,7 +114,7 @@
   nav.prepend(navHighlight);
   nav.addEventListener("pointerover", event => {
     if (responsiveNav.matches || event.pointerType !== "mouse") return;
-    const hoveredTab = event.target.closest(".nav-products") ? productsToggle
+    const hoveredTab = event.target.closest(".nav-products") ? productLink
       : event.target.closest("#site-nav > a:not(.mobile-quote)");
     if (!hoveredTab) return;
     const navBox = nav.getBoundingClientRect();
@@ -237,13 +129,8 @@
   productLinks.addEventListener("click", event => {
     const link = event.target.closest("a");
     if (!link || link.pathname !== location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (responsiveNav.matches) {
-      setMenu(false);
-      menu.focus();
-    } else {
-      productsToggle.focus();
-      setProductsOpen(false);
-    }
+    productLink.focus();
+    setProductsOpen(false);
   });
   document.addEventListener("click", event => {
     if (!event.target.closest(".nav-island")) setMenu(false);
@@ -252,7 +139,7 @@
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
     if (!productLinks.hidden) {
-      productsToggle.focus();
+      if (productsTab.contains(document.activeElement)) productLink.focus();
       setProductsOpen(false);
     } else if (menu.getAttribute("aria-expanded") === "true") {
       setMenu(false);
@@ -462,29 +349,24 @@
       drawApplications();
     }
 
-    function showApplication(index, animate) {
+    function showApplication(index) {
       const target = Math.max(0, Math.min(last, index));
       const start = window.scrollY + applications.getBoundingClientRect().top;
-      const top = start + stride * target;
-      if (animate) scrollSlowlyTo(top);
-      else {
-        stopScroll();
-        window.scrollTo({ top, behavior: "instant" });
-      }
+      window.scrollTo({ top: start + stride * target, behavior: "instant" });
     }
 
     controls.addEventListener("click", event => {
       const button = event.target.closest("button");
       if (!stride || !button || button.getAttribute("aria-disabled") === "true") return;
       const target = button.dataset.applicationIndex ?? (active + Number(button.dataset.applicationStep));
-      showApplication(Number(target), true);
+      showApplication(Number(target));
     });
     controls.addEventListener("keydown", event => {
       if (!stride || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
       event.preventDefault();
       const target = Math.max(0, Math.min(last, active + (event.key === "ArrowRight" ? 1 : -1)));
       dots[target].focus({ preventScroll: true });
-      showApplication(target, true);
+      showApplication(target);
     });
 
     viewport.addEventListener("pointerdown", event => {
@@ -499,14 +381,14 @@
       const drift = event.clientY - swipe.y;
       swipe = undefined;
       if (Math.abs(travel) >= 48 && Math.abs(travel) > 1.25 * Math.abs(drift)) {
-        showApplication(active + (travel < 0 ? 1 : -1), true);
+        showApplication(active + (travel < 0 ? 1 : -1));
       }
     });
 
     track.addEventListener("focusin", event => {
       const index = cards.indexOf(event.target.closest(".application-card"));
       if (stride && index !== -1 && Math.abs(index - position) > .01) {
-        showApplication(index, false);
+        showApplication(index);
         drawApplications();
       }
     });
@@ -732,9 +614,9 @@
           const { top, bottom, height } = firstAdded.getBoundingClientRect();
           const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
           if (top < inset || (bottom > window.innerHeight && height > window.innerHeight - inset)) {
-            scrollSlowlyTo(window.scrollY + top - inset);
+            window.scrollBy({ top: top - inset, behavior: "instant" });
           } else if (bottom > window.innerHeight) {
-            scrollSlowlyTo(window.scrollY + bottom - window.innerHeight + 16);
+            window.scrollBy({ top: bottom - window.innerHeight + 16, behavior: "instant" });
           }
         }
       } else {

@@ -46,7 +46,6 @@
   const material = document.getElementById("job-material");
   const answer = document.getElementById("job-answer");
   const guide = document.getElementById("job-guide");
-  const enquiry = document.getElementById("job-enquiry");
   const initial = new URLSearchParams(location.search);
   const inputs = { application: job, format: feed, material };
   for (const [key, control] of Object.entries(inputs)) {
@@ -68,7 +67,6 @@
     }
     if (current.href !== location.href) history.replaceState(history.state, "", current);
     const query = context.size ? "?" + context : "";
-    enquiry.href = "/enquiry" + query;
     if (!choice) {
       answer.textContent = "Choose the work you make to find a starting point.";
       return;

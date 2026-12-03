@@ -12,11 +12,19 @@
   const notes = field("quote-notes");
   const draft = field("quote-draft");
   const copy = field("quote-copy");
-  const download = field("quote-download");
+  const send = field("quote-send");
+  const sendOptions = field("quote-send-options");
+  const email = field("quote-email");
+  const whatsapp = field("quote-whatsapp");
+  const sendGuide = field("quote-send-guide");
+  const emailAddress = email.href;
+  const whatsappAddress = whatsapp.href;
+  const emailSubject = "Equipment quotation request";
   const print = field("quote-print");
   const lineStatus = field("quote-line-status");
   const briefStatus = field("quote-brief-status");
   const roles = { alternative: "Alternative", required: "Required together" };
+  let sharedDraft = "";
 
   const products = new Map([...VEEKAY_PRODUCTS, ...MARKET_PRODUCTS]
     .filter(product => product.id !== "mimaki-ts100-160" && !veekayCatalogueProductIsHeld(product.id))
@@ -83,16 +91,45 @@
     return lines;
   }
 
+  function setSendOptions(open) {
+    if (open) prepareSendLinks();
+    sendOptions.hidden = !open;
+    send.setAttribute("aria-expanded", String(open));
+  }
+
+  function prepareSendLinks() {
+    const text = draft.value;
+    if (text === sharedDraft) return;
+    sharedDraft = text;
+    const emailQuery = new URLSearchParams({ subject: emailSubject, body: text.replaceAll("\n", "\r\n") });
+    const emailUrl = emailAddress + "?" + emailQuery.toString().replaceAll("+", "%20");
+    const whatsappUrl = whatsappAddress + "?" + new URLSearchParams({ text }).toString().replaceAll("+", "%20");
+    const emailFits = emailUrl.length <= 1900;
+    const whatsappFits = whatsappUrl.length <= 7500;
+    email.href = emailFits ? emailUrl : emailAddress + "?subject=" + encodeURIComponent(emailSubject);
+    whatsapp.href = whatsappFits ? whatsappUrl : whatsappAddress;
+    if (emailFits && whatsappFits) {
+      sendGuide.textContent = "Review your message in the app before sending.";
+    } else {
+      const channel = emailFits ? "WhatsApp" : whatsappFits ? "email" : "either app";
+      sendGuide.textContent = "For " + channel + ", use Copy brief first, then paste the full message in the app.";
+    }
+  }
+
   function refreshDraft() {
     const lines = readLines();
     const ready = Boolean(lines?.length);
     field("quote-empty").hidden = rows().length !== 0;
     field("quote-review-link").hidden = !ready;
     copy.disabled = !ready;
-    download.disabled = !ready;
+    send.disabled = !ready;
     print.disabled = !ready;
     field("quote-brief-heading").closest("section").hidden = !rows().length;
     if (!ready) {
+      setSendOptions(false);
+      sharedDraft = "";
+      email.href = emailAddress;
+      whatsapp.href = whatsappAddress;
       draft.value = "";
       field("quote-print-content").textContent = "";
       briefStatus.textContent = lines ? "" : "Enter a whole-number quantity from 1 to 99 on each line.";
@@ -103,9 +140,10 @@
       const product = products.get(line.id);
       content.push(`${product.name} (${line.id})`, `Quantity ${line.qty} · ${roles[line.role]}`, "");
     }
-    if (notes.value.trim()) content.push("Job notes", notes.value.trim(), "");
+    if (notes.value.trim()) content.push("Requirements", notes.value.trim(), "");
     content.push("Please confirm the exact configuration, lead time, installation terms and quote validity.");
     draft.value = content.join("\n");
+    if (!sendOptions.hidden) prepareSendLinks();
     field("quote-print-content").textContent = draft.value;
     briefStatus.textContent = "";
   }
@@ -153,15 +191,11 @@
       }
     }
   });
-  download.addEventListener("click", () => {
-    if (!draft.value) return;
-    const url = URL.createObjectURL(new Blob([draft.value], { type: "text/plain;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "vee-kay-quotation-brief.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-    briefStatus.textContent = "Text download requested. Attach the file to your message to Vee Kay.";
+  send.addEventListener("click", () => setSendOptions(sendOptions.hidden));
+  field("quote-share-actions").addEventListener("keydown", event => {
+    if (event.key !== "Escape" || sendOptions.hidden || (event.target !== send && !sendOptions.contains(event.target))) return;
+    setSendOptions(false);
+    send.focus();
   });
   print.addEventListener("click", () => {
     if (draft.value) window.print();

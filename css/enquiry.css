@@ -16,10 +16,63 @@
 .machine-search-status:not(:empty) { color: var(--muted); font-size: .9rem; }
 .machine-search-status:empty { margin: 0; }
 .enquiry-job-details { border-block: 1px solid var(--line); margin-block: 1.25rem; }
-.enquiry-job-details summary { min-height: 44px; padding: .75rem .2rem; font-weight: 600; cursor: pointer; }
 .enquiry-job-details .enquiry-fields { margin: 0; border: 0; padding: .4rem 0 1rem; }
 .enquiry-dimension-details { margin-top: .8rem; }
-.enquiry-dimension-details > summary { font-size: .95rem; font-weight: 500; }
+#enquiry-form details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .55rem .35rem;
+  border-radius: 6px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#enquiry-form details > summary::-webkit-details-marker { display: none; }
+#enquiry-form details > summary::after {
+  content: "";
+  flex: none;
+  width: .48rem;
+  height: .48rem;
+  margin-inline: auto .3rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+#enquiry-form details[open] > summary::after { rotate: 225deg; }
+#enquiry-form summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+#enquiry-form :is(summary, .enquiry-submit):active { scale: none; opacity: 1; }
+#enquiry-form summary:active { background: var(--ice); }
+#enquiry-form summary small { margin-inline-start: 0; }
+#enquiry-form .enquiry-dimension-details > summary { font-size: .95rem; font-weight: 550; }
+@media (hover: hover) {
+  #enquiry-form summary:hover { background: var(--ice); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #enquiry-form summary { transition: background-color .14s ease-out; }
+  #enquiry-form summary::after {
+    transition: rotate .19s cubic-bezier(.22, .8, .42, 1.22), scale .15s cubic-bezier(.22, .8, .42, 1.22);
+  }
+  #enquiry-form summary:active::after { scale: .8; }
+  #enquiry-form .enquiry-submit {
+    transition: background .16s ease-out, transform .17s cubic-bezier(.22, .8, .42, 1.22);
+  }
+  #enquiry-form .enquiry-submit:active { transform: scale(.975); }
+
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    #enquiry-form details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      transition: block-size .18s var(--easing), content-visibility .18s allow-discrete;
+    }
+    #enquiry-form details[open]::details-content { block-size: auto; }
+  }
+}
 
 .enquiry-hint {
   color: var(--muted);

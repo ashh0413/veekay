@@ -60,7 +60,17 @@
 .quote-brief [readonly] { line-height: 1.55; background: #f9fbfd; }
 .quote-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
 .quote-review-link { display: none; }
-.quote-contact-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .55rem; }
+.quote-send-options {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .25rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+}
+.quote-send-options .button { width: 100%; min-height: 44px; padding-inline: .55rem; }
+.quote-send-options p { grid-column: 1 / -1; margin: 0; }
 .quote-hint#quote-brief-status:not(:empty) { color: var(--ink); font-weight: 550; }
 .quote-fallback { margin-bottom: 3rem; padding-block: .9rem; }
 .quote-print-document { display: none; }
@@ -83,7 +93,7 @@
   .quote-line .quote-remove { grid-column: 1 / -1; }
   .quote-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quote-actions .button { width: 100%; padding-inline: .65rem; }
-  .quote-actions > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+  .quote-actions > :is(#quote-send, .quote-send-options) { grid-column: 1 / -1; }
 }
 
 @media print {

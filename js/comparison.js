@@ -27,6 +27,43 @@
     return node;
   }
 
+  function modelLink(model) {
+    return link(model.name, "../" + model.url);
+  }
+
+  function appendSource(cell, model) {
+    cell.append(link("Manufacturer specification", model.source.url), element("small", model.source.observed));
+  }
+
+  function mobileComparison(current, fields) {
+    const comparison = element("div");
+    comparison.className = "compare-breakdown";
+    comparison.setAttribute("role", "group");
+    comparison.setAttribute("aria-label", "Manufacturer specifications for the selected models");
+
+    function appendMeasurement(label, fillValues, useModelLinks = false) {
+      const measurement = element("section");
+      const values = element("dl");
+      for (const model of current) {
+        const pair = element("div");
+        const name = element("dt");
+        name.append(useModelLinks ? modelLink(model) : model.name);
+        const value = element("dd");
+        fillValues(value, model);
+        pair.append(name, value);
+        values.append(pair);
+      }
+      measurement.append(element("h3", label), values);
+      comparison.append(measurement);
+    }
+
+    for (const [key, label] of fields) {
+      appendMeasurement(label, (value, model) => { value.textContent = model.attributes[key]; });
+    }
+    appendMeasurement("Manufacturer source and review date", appendSource, true);
+    return comparison;
+  }
+
   function chooseFamily(selection) {
     const ids = families[family.value].ids;
     const checked = [...new Set(selection.filter(id => ids.includes(id)))].slice(0, max);
@@ -57,6 +94,7 @@
     if (!ready) {
       results.append(element("p", "The comparison will place each labelled measurement beside its corresponding model."));
     } else {
+      const fields = Object.entries(families[family.value].fields);
       const table = element("table");
       table.append(element("caption", "Manufacturer specifications for the selected models"));
       const header = table.createTHead().insertRow();
@@ -66,11 +104,11 @@
       for (const model of current) {
         const cell = element("th");
         cell.scope = "col";
-        cell.append(link(model.name, "../" + model.url));
+        cell.append(modelLink(model));
         header.append(cell);
       }
       const rows = table.createTBody();
-      for (const [key, label] of Object.entries(families[family.value].fields)) {
+      for (const [key, label] of fields) {
         const row = rows.insertRow();
         const heading = element("th", label);
         heading.scope = "row";
@@ -81,19 +119,14 @@
       const sourceLabel = element("th", "Manufacturer source and review date");
       sourceLabel.scope = "row";
       sources.append(sourceLabel);
-      for (const model of current) {
-        const cell = sources.insertCell();
-        cell.append(link("Manufacturer specification", model.source.url), element("small", model.source.observed));
-      }
+      for (const model of current) appendSource(sources.insertCell(), model);
       const viewport = element("div");
       viewport.className = "compare-scroll";
       viewport.setAttribute("role", "region");
       viewport.setAttribute("aria-label", "Model specification comparison");
-      viewport.tabIndex = 0;
       viewport.append(table);
-      const hint = element("p", "Scroll the table to see every column.");
-      hint.className = "compare-mobile-hint";
-      results.append(hint, viewport, element("p", "Confirm your material, clearance, the configuration and commercial terms with Vee Kay."));
+      results.append(viewport, mobileComparison(current, fields),
+        element("p", "Confirm your material, clearance, the configuration and commercial terms with Vee Kay."));
       const quoteParams = new URLSearchParams();
       for (const model of current) quoteParams.append("item", model.id);
       quote.href = "../quote/?" + quoteParams.toString();

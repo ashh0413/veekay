@@ -126,12 +126,15 @@ try {
     await activate(page, ".catalog-card");
     assert.equal(await page.eval(() => location.pathname), "/printers/mimaki-jfx200-1213-ex/");
     assert.match(await text(page, "#specifications"), /1,270 × 1,300 mm/);
+    const usesMobileComparison = screen.width <= 740;
+    if (usesMobileComparison) await activate(page, ".product-next-links summary");
     await activate(page, '.platform-links a[href*="compare/"]');
     assert.match(await text(page, "#compare-status"), /at least two/);
     await page.eval(() => document.querySelector('#compare-options input[value="mimaki-jfx600-2531"]').click());
     assert.match(await text(page, "#compare-status"), /2 models selected/);
     assert.match(await text(page, "#compare-results"), /2,500 × 3,100 mm/);
-    assert.equal(await page.eval(() => document.querySelector(".compare-scroll").tabIndex), 0);
+    assert.equal(await page.eval(() => getComputedStyle(document.querySelector(".compare-scroll")).display === "none"), usesMobileComparison);
+    assert.equal(await page.eval(() => getComputedStyle(document.querySelector(".compare-breakdown")).display !== "none"), usesMobileComparison);
     assert.equal(await page.eval(() => document.querySelectorAll("tbody th[scope=row]").length), 4);
     if (artifacts && screen.name === "desktop") {
       await page.screenshot({ path: join(artifacts, "compare-desktop.png"), format: "png" });
@@ -171,7 +174,8 @@ try {
     assert.match(await text(page, "#compare-results"), /1,620 mm/);
     const { nodes } = await page.send("Accessibility.getFullAXTree");
     assert.ok(nodes.some(node => node.role?.value === "combobox" && node.name?.value === "Equipment family"));
-    assert.ok(nodes.some(node => node.role?.value === "table" && /Manufacturer/.test(node.name?.value)));
+    assert.ok(nodes.some(node => node.role?.value === (usesMobileComparison ? "group" : "table")
+      && /Manufacturer specifications/.test(node.name?.value)));
     await go("/resources/documents/");
     await change(page, "#document-query", "jfx6002531");
     assert.match(await text(page, "#document-status"), /reference/);

@@ -88,12 +88,11 @@ address { font-style: normal; }
 #site-nav { position: relative; isolation: isolate; display: flex; align-items: center; gap: 3px; }
 #site-nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 43px; border-radius: 999px; padding: 0 15px; font-size: .92rem; text-decoration: none; transition: background .22s, color .22s; }
 #site-nav > a[aria-current]:not(.mobile-quote),
-.nav-product-toggle.is-current,
-.nav-product-toggle[aria-expanded="true"] { background: var(--nav-bubble); color: var(--blue-deep); }
+#site-nav .nav-product-link:is([aria-current], [aria-expanded="true"]) { background: var(--nav-bubble); color: var(--blue-deep); }
 #site-nav.has-nav-hover > a[aria-current]:not(.mobile-quote),
-#site-nav.has-nav-hover .nav-product-toggle:is(.is-current, [aria-expanded="true"]) { background: transparent; }
+#site-nav.has-nav-hover .nav-product-link:is([aria-current], [aria-expanded="true"]) { background: transparent; }
 #site-nav > a:not(.mobile-quote):is(:hover, :focus-visible, :active),
-.nav-product-toggle:is(:hover, :focus-visible, :active) { color: var(--blue-deep); }
+#site-nav .nav-product-link:is(:hover, :focus-visible, :active) { color: var(--blue-deep); }
 .nav-indicator {
   position: absolute;
   z-index: 0;
@@ -106,21 +105,8 @@ address { font-style: normal; }
 }
 #site-nav.has-nav-hover .nav-indicator { opacity: 1; }
 .nav-products { position: relative; --product-panel-width: 364px; }
-.nav-product-toggle {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  min-height: 43px;
-  padding: 0 15px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font-size: .92rem;
-}
-.nav-product-toggle::after {
+.nav-product-link { gap: .55rem; }
+.nav-product-link[aria-expanded]::after {
   content: "";
   width: .4rem;
   height: .4rem;
@@ -129,8 +115,8 @@ address { font-style: normal; }
   border-width: 0 1.5px 1.5px 0;
   rotate: 45deg;
 }
-.nav-product-toggle[aria-expanded="true"]::after { rotate: 225deg; margin-top: .18rem; }
-.nav-product-toggle, .nav-product-links a { -webkit-tap-highlight-color: transparent; }
+.nav-product-link[aria-expanded="true"]::after { rotate: 225deg; margin-top: .18rem; }
+.nav-product-link, .nav-product-links a { -webkit-tap-highlight-color: transparent; }
 .nav-product-links {
   position: absolute;
   z-index: 2;
@@ -146,7 +132,7 @@ address { font-style: normal; }
   box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
   animation: product-nav-open .2s var(--easing);
 }
-.nav-products:has(.nav-product-toggle[aria-expanded="true"])::after {
+.nav-products:has(.nav-product-link[aria-expanded="true"])::after {
   content: "";
   position: absolute;
   inset: 100% auto auto 0;
@@ -154,9 +140,8 @@ address { font-style: normal; }
   height: 8px;
 }
 #site-nav .nav-product-links a { min-height: 44px; padding: .4rem .65rem; border-radius: 9px; }
-#site-nav .nav-product-links a:is(:hover, :focus-visible, [aria-current="page"]) { background: var(--ice); color: var(--blue-deep); }
+#site-nav .nav-product-links a:is(:hover, :focus-visible, [aria-current="location"]) { background: var(--ice); color: var(--blue-deep); }
 #site-nav .nav-product-links a:focus-visible { outline-offset: -2px; }
-#site-nav .nav-product-links > a:first-child { grid-column: 1 / -1; color: var(--blue-deep); font-weight: 650; }
 @keyframes product-nav-open { from { opacity: 0; translate: 0 -3px; } to { opacity: 1; translate: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator { transition: none; }
@@ -526,7 +511,6 @@ select { padding-right: 1.65rem; }
 .enquiry-page-body .enquiry-notes { margin-top: .6rem; }
 .enquiry-page-body .enquiry-machine { display: block; }
 .enquiry-page-body .enquiry-machine > :is(label, select) { margin-top: .45rem; }
-.enquiry-page-body .enquiry-machine:not([open]) > :not(summary) { display: none; }
 .enquiry-page-body .enquiry-machine .machine-search-status:empty { margin: 0; }
 .enquiry-page-body .enquiry-fields { padding-top: .5rem; }
 .enquiry-page-body .enquiry-side {
