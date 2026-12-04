@@ -11,6 +11,19 @@
   const headingSelector = "h1:not(#hero-title), h2, h3, h4, h5, h6";
   const presses = new WeakMap();
 
+  if (typeof window.PageRevealEvent === "undefined") {
+    const fadePageIn = () => {
+      if (motion.matches) return;
+      document.querySelector("main")?.animate?.([{ opacity: .9 }, { opacity: 1 }], {
+        duration: 150, easing: "ease-out"
+      });
+    };
+    fadePageIn();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) fadePageIn();
+    });
+  }
+
   if ("IntersectionObserver" in window && typeof Element.prototype.animate === "function") {
     const revealed = new WeakSet();
     const headings = new IntersectionObserver(entries => {
