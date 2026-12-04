@@ -48,6 +48,10 @@ body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55
   ::view-transition-new(root) { animation: page-crossfade .2s ease-out both; }
 
   @keyframes page-crossfade { from { opacity: 0; } to { opacity: 1; } }
+
+  main { transition: opacity .15s ease-out; }
+  :root:active-view-transition main { transition: none; }
+  @starting-style { main { opacity: .88; } }
 }
 
 img { display: block; max-width: 100%; }
