@@ -124,7 +124,7 @@
       onState?.("loading");
       frame.replaceChildren(img);
       if (asset.srcset) {
-        img.sizes = sizes;
+        img.sizes = loading === "lazy" ? `auto, ${sizes}` : sizes;
         img.srcset = asset.srcset;
       }
       img.src = asset.src;

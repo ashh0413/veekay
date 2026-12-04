@@ -1,10 +1,9 @@
 @media (max-width: 740px) {
   .application-track { grid-template-columns: minmax(0, 1fr); }
   .is-live .application-heading { margin-bottom: 16px; }
-  .is-live .application-layout { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: clamp(16px, 5vw, 26px); }
-  .is-live .application-image { grid-row: 1; height: auto; aspect-ratio: 16 / 9; max-height: 275px; }
-  .is-live .application-copy h3 { font-size: clamp(1.75rem, 6vw, 2.6rem); }
-  .is-live .application-copy p { margin-block: 8px 14px; }
+  .is-live .application-browser { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .application-link { min-height: 44px; }
+  .is-live .application-copy p { flex-basis: 100%; }
 }
 
 @media (max-width: 740px) {

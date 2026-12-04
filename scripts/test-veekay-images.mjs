@@ -115,8 +115,7 @@ async function waitForHomeSlide(page, slide, index) {
     const item = document.querySelectorAll(slide)[index];
     if (!item) return false;
     if (slide === ".hero-slide") return item.classList.contains("is-visible");
-    const viewport = item.closest(".application-window");
-    return Math.abs(viewport.getBoundingClientRect().left - item.getBoundingClientRect().left) < 2;
+    return item.classList.contains("is-current") && !item.inert;
   }, { slide, index }, { timeout: 6000 });
 }
 
@@ -133,7 +132,7 @@ async function checkHome(page, collect) {
   }
   const slides = page.locator(".application-card");
   for (let i = 0; i < await slides.count(); i++) {
-    await page.locator(".application-dot").nth(i).click();
+    await page.locator(".application-link").nth(i).focus();
     await waitForHomeSlide(page, ".application-card", i);
     await collect(slides.nth(i).locator("img"));
   }

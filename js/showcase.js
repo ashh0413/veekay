@@ -8,7 +8,78 @@
   const responsiveNav = matchMedia("(max-width: 740px)");
   const touchPointer = matchMedia("(hover: none)");
   const interactive = "button, summary";
+  const headingSelector = "h1:not(#hero-title), h2, h3, h4, h5, h6";
   const presses = new WeakMap();
+
+  if ("IntersectionObserver" in window && typeof Element.prototype.animate === "function") {
+    const revealed = new WeakSet();
+    const headings = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        headings.unobserve(target);
+        if (target.closest("[inert]")) continue;
+        revealed.add(target);
+        if (!motion.matches) revealHeading(target);
+      }
+    }, { threshold: .1 });
+
+    function revealHeading(heading) {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.data.trim() && !node.parentElement.closest("svg, [aria-hidden='true']")) nodes.push(node);
+      }
+
+      let index = 0;
+      for (const node of nodes) {
+        const words = document.createDocumentFragment();
+        for (const token of node.data.split(/([^\S\u00a0\u202f]+)/u)) {
+          if (!token.trim()) {
+            if (token) words.append(token);
+            continue;
+          }
+          const word = document.createElement("span");
+          word.className = "heading-reveal-word";
+          word.textContent = token;
+          words.append(word);
+          word.animate([{ opacity: .7 }, { opacity: 1 }], {
+            duration: 430, delay: Math.min(index++, 12) * 36,
+            easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards"
+          });
+        }
+        node.replaceWith(words);
+      }
+    }
+
+    const headingsWithin = root => root.matches?.(headingSelector) ? [root] : root.querySelectorAll(headingSelector);
+    function watchHeadings(root) {
+      for (const heading of headingsWithin(root)) {
+        if (heading.isConnected && !revealed.has(heading)) headings.observe(heading);
+      }
+    }
+    watchHeadings(document);
+
+    new MutationObserver(records => {
+      for (const { addedNodes, removedNodes, type, target } of records) {
+        if (type === "attributes" && !target.inert) watchHeadings(target);
+        for (const node of addedNodes) {
+          if (!(node instanceof Element) || node.classList.contains("heading-reveal-word")) continue;
+          watchHeadings(node);
+        }
+        for (const node of removedNodes) {
+          if (!(node instanceof Element) || node.isConnected) continue;
+          for (const heading of headingsWithin(node)) headings.unobserve(heading);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributeFilter: ["inert"] });
+    motion.addEventListener("change", () => {
+      if (!motion.matches) return;
+      for (const word of document.querySelectorAll(".heading-reveal-word")) {
+        word.getAnimations().forEach(animation => animation.cancel());
+      }
+    });
+  }
 
   function animatePress(control) {
     if (typeof control.animate !== "function") return;
@@ -179,6 +250,7 @@
         if (target.dataset.reveal === "sequence") {
           if (motion.matches) continue;
           target.querySelectorAll("[data-enter]").forEach((part, index) => {
+            if (part.matches(headingSelector)) return;
             const picture = part.matches(".story-picture img");
             const start = picture
               ? { clipPath: "inset(0 22% 0 0)", transform: "translateX(22px)" }
@@ -195,18 +267,6 @@
       }
     }, { threshold: .12 });
     document.querySelectorAll("[data-reveal]").forEach(target => observer.observe(target));
-  }
-
-  const hero = document.querySelector("[data-hero-image]");
-  if (hero && !touchPointer.matches && typeof hero.animate === "function") {
-    const settle = () => {
-      if (!motion.matches) hero.animate(
-        [{ transform: "scale(1.04)" }, { transform: "scale(1)" }],
-        { duration: 1350, easing: "cubic-bezier(.22,.72,.27,1)" }
-      );
-    };
-    if (hero.complete) settle();
-    else hero.addEventListener("load", settle, { once: true });
   }
 
   const heroGallery = document.querySelector("[data-hero-gallery]");
@@ -293,98 +353,63 @@
   const applications = document.querySelector(".applications");
   if (applications) {
     const viewport = applications.querySelector(".application-window");
-    const track = applications.querySelector(".application-track");
-    const cards = Array.from(track.children);
+    const cards = [...applications.querySelectorAll(".application-card")];
     const images = cards.map(card => card.querySelector("img"));
-    const controls = applications.querySelector(".application-controls");
-    const count = controls.querySelector(".application-count");
-    const [previous, next] = controls.querySelectorAll("[data-application-step]");
-    const titles = cards.map(card => card.querySelector("h3").textContent);
-    const dots = titles.map((title, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "application-dot";
-      button.dataset.applicationIndex = index;
-      button.setAttribute("aria-label", "Show " + title);
-      button.setAttribute("aria-controls", track.id);
-      return button;
-    });
-    const last = cards.length - 1;
+    const navigation = applications.querySelector(".application-links");
     let active = -1;
-    let swipe;
+
+    const links = cards.map((card, index) => {
+      const link = document.createElement("a");
+      link.className = "application-link";
+      link.id = `application-link-${index + 1}`;
+      link.href = card.querySelector(".application-copy a").href;
+      link.textContent = card.querySelector("h3").textContent;
+      card.setAttribute("aria-labelledby", link.id);
+
+      link.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") showApplication(index);
+      });
+      link.addEventListener("focus", () => showApplication(index));
+      return link;
+    });
 
     function showApplication(index) {
-      const selected = Math.max(0, Math.min(last, index));
-      if (selected === active) return;
-
-      active = selected;
-      track.style.transform = "translate3d(" + (-100 * active) + "%, 0, 0)";
+      if (index === active) return;
+      if (active !== -1) {
+        images[index].fetchPriority = "auto";
+        images[index].loading = "eager";
+      }
+      cards[index].setAttribute("data-image-requested", "");
+      active = index;
       cards.forEach((card, cardIndex) => {
         const current = cardIndex === active;
+        card.classList.toggle("is-current", current);
         card.inert = !current;
-        if (current) {
-          card.removeAttribute("aria-hidden");
-          dots[cardIndex].setAttribute("aria-current", "true");
-        } else {
-          card.setAttribute("aria-hidden", "true");
-          dots[cardIndex].removeAttribute("aria-current");
-        }
+        if (current) card.removeAttribute("aria-hidden");
+        else card.setAttribute("aria-hidden", "true");
+        links[cardIndex].classList.toggle("is-preview", current);
       });
-      count.textContent = titles[active] + ", " + (active + 1) + " of " + cards.length;
-      previous.setAttribute("aria-disabled", String(active === 0));
-      next.setAttribute("aria-disabled", String(active === last));
-      if (active > 0) {
-        images[active].fetchPriority = "auto";
-        images[active].loading = "eager";
-      }
     }
 
-    if (last > 0) {
-      controls.querySelector(".application-dots").append(...dots);
-      applications.classList.add("is-live");
-      controls.hidden = false;
+    if (links.length) {
+      navigation.append(...links);
       showApplication(0);
+      applications.classList.add("is-live");
+      navigation.hidden = false;
 
       if ("IntersectionObserver" in window && !navigator.connection?.saveData) {
         const warmGallery = new IntersectionObserver(([entry], observer) => {
           if (!entry.isIntersecting) return;
           observer.disconnect();
           images.forEach((image, index) => {
-            if (index !== active) image.fetchPriority = "low";
+            if (index === active) return;
+            image.fetchPriority = "low";
             image.loading = "eager";
+            cards[index].setAttribute("data-image-requested", "");
           });
-        }, { rootMargin: "950px 0px" });
+        }, { rootMargin: "420px 0px" });
         warmGallery.observe(viewport);
       }
-
-      controls.addEventListener("click", event => {
-        const button = event.target.closest("button");
-        if (!button || button.getAttribute("aria-disabled") === "true") return;
-        const target = button.dataset.applicationIndex ?? (active + Number(button.dataset.applicationStep));
-        showApplication(Number(target));
-      });
-      controls.addEventListener("keydown", event => {
-        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-        event.preventDefault();
-        showApplication(active + (event.key === "ArrowRight" ? 1 : -1));
-        dots[active].focus({ preventScroll: true });
-      });
-
-      viewport.addEventListener("pointerdown", event => {
-        if (event.isPrimary && event.pointerType === "touch") {
-          swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
-        }
-      });
-      viewport.addEventListener("pointercancel", () => { swipe = undefined; });
-      viewport.addEventListener("pointerup", event => {
-        if (!swipe || event.pointerId !== swipe.id) return;
-        const travel = event.clientX - swipe.x;
-        const drift = event.clientY - swipe.y;
-        swipe = undefined;
-        if (Math.abs(travel) >= 48 && Math.abs(travel) > 1.25 * Math.abs(drift)) {
-          showApplication(active + (travel < 0 ? 1 : -1));
-        }
-      });
     }
   }
 
@@ -442,7 +467,7 @@
       : "(max-width: 740px) calc(90vw - 26px), (max-width: 1700px) calc(45vw - 52px), 740px";
     const image = product.img
       ? '<img src="' + html(product.img) + '" alt="' + html(product.name) + '" decoding="async"'
-        + (srcset ? ' srcset="' + html(srcset) + '" sizes="' + sizes + '"' : '')
+        + (srcset ? ' srcset="' + html(srcset) + '" sizes="' + (lazy ? 'auto, ' : '') + sizes + '"' : '')
         + (lazy ? ' loading="lazy"' : '') + '>'
       : '';
     const fallback = photoPage
@@ -649,8 +674,9 @@
     readFilters();
     if (new URLSearchParams(location.search).has("view")) writeFilters();
     render();
-    document.querySelector(".catalog-search").hidden = false;
-    document.querySelector(".catalog-tools").hidden = false;
+    document.querySelector(".catalog-search").inert = false;
+    document.querySelector(".catalog-tools").inert = false;
+    grid.closest(".catalog-results").removeAttribute("aria-busy");
   }
 
   const detail = document.querySelector("#machine-detail");
@@ -714,6 +740,7 @@
         + '</h1><p>Browse reviewed models or ask about the exact nameplate and configuration.</p>'
         + '<p class="source-note"><a class="text-link" href="/products">Browse products</a></p>';
     }
+    detail.removeAttribute("aria-busy");
   }
 
 })();

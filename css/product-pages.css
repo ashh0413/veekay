@@ -78,6 +78,15 @@
 .catalog-results .results-row { margin-top: 0; min-height: 42px; border-bottom: 1px solid var(--line); }
 .catalog-results .catalog-grid { gap: clamp(10px, 1.45vw, 22px); }
 
+@media (scripting: enabled) {
+  .catalog-results[aria-busy="true"] .catalog-grid { min-block-size: min(55vh, 28rem); }
+  .product-reference[aria-busy="true"] { min-block-size: calc(100svh - 6rem); }
+}
+
+@media (scripting: none) {
+  .catalog-banner .catalog-search, .catalog-layout .catalog-tools { display: none; }
+}
+
 .catalog-results .catalog-card {
   border-radius: 14px;
   overflow: hidden;

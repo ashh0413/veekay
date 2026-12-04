@@ -46,7 +46,7 @@
         <p id="catalog-intro">Explore equipment by model, brand or application.</p>
       </div>
       <a class="button catalog-banner-quote" href="/enquiry">Request a quote</a>
-      <label class="catalog-search" hidden for="catalog-search"><span>Search products</span><span class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="catalog-search" type="search" placeholder="Try JV330, sublimation or flatbed" autocomplete="off"></span></label>
+      <label class="catalog-search" inert for="catalog-search"><span>Search products</span><span class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="catalog-search" type="search" placeholder="Try JV330, sublimation or flatbed" autocomplete="off"></span></label>
     </section>
     <div class="catalog-navigation">
       <details class="catalog-shortcuts">
@@ -60,9 +60,9 @@
       <a class="text-link brand-catalogue-link" href="/catalogue">Brand catalogues</a>
     </div>
     <section class="catalogue catalog-layout" aria-label="Browse equipment">
-      <div class="catalog-tools" hidden>
+      <div class="catalog-tools" inert>
         <div class="catalog-fields">
-          <label class="catalog-category-select" for="catalog-category"><span>Category</span><select id="catalog-category"></select></label>
+          <label class="catalog-category-select" for="catalog-category"><span>Category</span><select id="catalog-category"><option value="all">All products</option></select></label>
           <label for="catalog-brand"><span>Brand</span><select id="catalog-brand"><option value="">All brands</option></select></label>
           <label for="catalog-sort"><span>Sort by</span><select id="catalog-sort"><option value="featured">Featured first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select></label>
         </div>
@@ -72,7 +72,7 @@
         </div>
         <label class="catalog-reviewed" for="catalog-reviewed"><input id="catalog-reviewed" type="checkbox"> Manufacturer specifications reviewed</label>
       </div>
-      <div class="catalog-results">
+      <div class="catalog-results" aria-busy="true">
         <div class="results-row"><p id="catalog-status" aria-live="polite"></p><button class="text-link" id="catalog-reset" type="button" hidden>Clear filters</button></div>
         <div class="catalog-grid" id="catalog-grid"></div>
         <div class="catalog-more"><button class="button button-outline" id="catalog-more" type="button" hidden>Show more products</button></div>
