@@ -83,6 +83,11 @@
 
   function updateContext() {
     const value = intent.value;
+    const isSample = value === "sample";
+    form.closest("main").classList.toggle("sample-enquiry", isSample);
+    field("enquiry-title").textContent = isSample ? "Discuss a material sample" : "Prepare your enquiry";
+    field("sample-intro").hidden = !isSample;
+    field("sample-sidebar").hidden = !isSample;
     const job = ["quote", "sample", "technical"].includes(value);
     const needsLocation = value === "quote" || value === "service";
     setVisible(jobDetails, job);
@@ -94,6 +99,7 @@
     const needsDepth = job && format.value !== "roll";
     setVisible(field("enquiry-depth"), needsDepth);
     field("depth").disabled = !needsDepth;
+    field("depth-slider").disabled = !needsDepth;
   }
 
   function updateShortlist() {
@@ -145,6 +151,8 @@
       const value = control.value.trim();
       if (!control.matches(":disabled") && value) content.push(`${label} — ${value}`);
     }
+    const topics = [...form.querySelectorAll('input[name="enquiry-topic"]:checked')].map(control => control.value);
+    if (topics.length) content.push("Interested in — " + topics.join(", "));
     const notes = field("message").value.trim();
     if (notes) content.push("", notes);
     if (content.length === 3) {
@@ -186,6 +194,22 @@
   }
   if (jobParams.has("material") || dimensions.some(([, control]) => jobParams.has(control.id))) {
     history.replaceState(history.state, "", location.pathname + location.search);
+  }
+  for (const [, control] of dimensions) {
+    const slider = field(control.id + "-slider");
+    function describeSlider() {
+      slider.setAttribute("aria-valuetext", slider.value === "0" ? "Not set" : slider.value + " mm");
+    }
+    function syncSlider() {
+      slider.value = parseVeekayMillimetres(control.value)?.value ?? 0;
+      describeSlider();
+    }
+    slider.addEventListener("input", () => {
+      control.value = slider.value === "0" ? "" : slider.value;
+      describeSlider();
+    });
+    control.addEventListener("input", syncSlider);
+    syncSlider();
   }
   field("enquiry-measurement-note").hidden = !invalidMeasurement;
   dimensionDetails.open = invalidMeasurement || dimensions.some(([, control]) => control.value);

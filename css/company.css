@@ -1,0 +1,179 @@
+.contact-intro,
+.contact-panel,
+.contact-visit {
+  max-width: 74rem;
+}
+
+.contact-intro {
+  margin-block: clamp(2.5rem, 6vw, 5.25rem) clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.contact-intro h1,
+.company-page .company-intro h1 {
+  font-size: clamp(2.55rem, 5.5vw, 5.35rem);
+  letter-spacing: -.04em;
+}
+
+.contact-intro p {
+  max-width: 50ch;
+  margin-top: .85rem;
+  color: var(--muted);
+  font-size: clamp(1.04rem, 1.55vw, 1.25rem);
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  overflow: clip;
+}
+
+.contact-details,
+.contact-write {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.contact-details {
+  background: var(--ice);
+}
+
+.contact-panel h2,
+.contact-visit h2 {
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  letter-spacing: -.037em;
+}
+
+.contact-methods,
+.contact-write .form-grid {
+  margin-top: 1.4rem;
+}
+
+.contact-methods > div {
+  padding-block: .75rem;
+  border-top: 1px solid #c7d2dd;
+}
+
+.contact-methods dt,
+.contact-write small {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.contact-write small {
+  margin-inline-start: .25rem;
+}
+
+.contact-methods dd {
+  margin-top: .15rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-methods dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue-deep);
+  text-underline-offset: .2em;
+}
+
+.contact-methods address {
+  font-style: normal;
+}
+
+.contact-details .company-actions {
+  margin-top: .75rem;
+}
+
+.contact-write .form-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.contact-message {
+  grid-column: 1 / -1;
+}
+
+.contact-write :is(input, select, textarea) {
+  border-color: #748599;
+}
+
+.contact-write form + noscript p {
+  margin-top: .85rem;
+}
+
+.contact-draft {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-draft p {
+  margin: .5rem 0 .9rem;
+  color: var(--muted);
+}
+
+.contact-draft label {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .75rem;
+}
+
+.contact-visit {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 1rem clamp(1.4rem, 5vw, 4.5rem);
+  margin-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.contact-visit > div > .company-actions {
+  margin-top: .3rem;
+}
+
+.contact-visit .company-work-list p {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.company-page .company-intro {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  margin-block: clamp(2.5rem, 5vw, 5rem) clamp(2.25rem, 5vw, 5rem);
+  padding: clamp(1.25rem, 4vw, 3.75rem);
+  background: var(--ice);
+  border-radius: 16px;
+}
+
+.company-page .company-intro h1 {
+  font-size: clamp(2.15rem, 4.8vw, 4.8rem);
+  max-width: 13ch;
+}
+
+.company-name {
+  white-space: nowrap;
+}
+
+.company-overview p {
+  color: var(--muted);
+}
+
+.company-page .company-image img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+}
+
+@media (max-width: 760px) {
+  .contact-panel,
+  .contact-visit,
+  .company-page .company-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-write .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

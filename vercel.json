@@ -6,8 +6,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/product", "destination": "/products", "permanent": true },
-    { "source": "/catalogue", "destination": "/products", "permanent": true }
+    { "source": "/product", "destination": "/products", "permanent": true }
   ],
   "rewrites": [
     { "source": "/home", "destination": "/" }

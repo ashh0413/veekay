@@ -18,11 +18,11 @@ from veekay_media_preview import PREFIX as MEDIA_PATH, ReviewMedia, is_public_fi
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY_PATHS = json.loads((ROOT / "content/veekay-legacy-paths.json").read_text(encoding="utf-8"))
-PAGES = {"index.html", "about.html", "products.html", "machine.html", "contact.html", "enquiry.html"}
+PAGES = {"index.html", "about.html", "products.html", "catalogue.html", "machine.html", "contact.html", "enquiry.html"}
 PAGE_ROUTES = {"/" + Path(page).stem: page for page in PAGES if page != "index.html"}
 PAGE_ROUTES["/home"] = "index.html"
 PAGE_ALIASES = {"/" + page: route for route, page in PAGE_ROUTES.items()}
-PAGE_ALIASES.update({"/product": "/products", "/products/": "/products"})
+PAGE_ALIASES.update({"/product": "/products", "/products/": "/products", "/catalogue/": "/catalogue"})
 ROUTES = {"printers", "applications", "resources", "support", "compare", "quote", "consumables"}
 ASSETS = {"assets", "css", "js"}
 AUTHORING_FILES = {"js/catalogue.js", "js/catalogue-market.js"}

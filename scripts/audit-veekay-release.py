@@ -9,10 +9,11 @@ import re
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
+from veekay_media_preview import load_approved_paths
 from veekay_release_metadata import build_release_index
 
 ROOT = Path(__file__).resolve().parent.parent
-TOP_PAGES = {"index.html", "about.html", "products.html", "machine.html", "contact.html", "enquiry.html"}
+TOP_PAGES = {"index.html", "about.html", "products.html", "catalogue.html", "machine.html", "contact.html", "enquiry.html"}
 ROUTE_DIRS = ("applications", "compare", "consumables", "printers", "quote", "resources", "support")
 STAGING = "http://127.0.0.1"
 ALLOWED_ILLUSTRATIONS = ("assets/img/veekay-print-", "assets/img/responsive/veekay-print-")
@@ -111,7 +112,7 @@ def local_target(path):
     target = unquote(path).lstrip("/")
     if target == "home":
         return "index.html"
-    if target in {"about", "contact", "enquiry", "machine", "products"}:
+    if target + ".html" in TOP_PAGES:
         return target + ".html"
     return target + "index.html" if not target or target.endswith("/") else target
 
@@ -129,7 +130,7 @@ def audit(paths):
     issues, targets, titles, descriptions = [], set(), [], []
     product_count, breadcrumb_count = 0, 0
     ids, fragments, entity_ids = {}, [], set()
-    approved = json.loads((ROOT / "content/veekay-media-review.json").read_text(encoding="utf-8"))["approved_product_images"]
+    approved = load_approved_paths(ROOT)
     for path in paths:
         page = Page()
         try:

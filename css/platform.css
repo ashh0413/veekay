@@ -272,3 +272,24 @@
 .compare-page-body #compare-status { font-size: .92rem; }
 .identification-options .help-disclosure > p { max-width: 62ch; }
 .identification-options .disclosure-static > summary { font-size: 1.2rem; }
+
+.brand-catalogue-page .platform-intro { padding-bottom: clamp(28px, 4vw, 56px); }
+.brand-catalogue-list { border-block-start: 1px solid var(--line); }
+.brand-catalogue-row { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); align-items: start; gap: .65rem clamp(14px, 4vw, 68px); padding-block: clamp(18px, 3vw, 42px); border-block-end: 1px solid var(--line); }
+.brand-catalogue-row h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); }
+.brand-catalogue-row p { margin-block-start: .35rem; color: var(--muted); }
+.brand-catalogue-row ul { margin: 0; padding: 0; list-style: none; }
+.brand-catalogue-row a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .brand-catalogue-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.job-recommendation { margin-top: clamp(20px, 3vw, 34px); }
+.application-picker .job-recommendation h2 { margin-bottom: .5rem; font-size: clamp(1.45rem, 2.5vw, 2.1rem); }
+.job-recommendation > p { max-width: 62ch; }
+#job-matches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+#job-matches li { padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+#job-matches a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 550; }
+#job-matches p { padding-bottom: .2rem; color: var(--muted); }
+.job-recommendation .platform-actions { margin-top: 1rem; }
+.job-recommendation .platform-actions .text-link { display: inline-flex; min-height: 44px; align-items: center; }

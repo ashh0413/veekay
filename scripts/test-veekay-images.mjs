@@ -35,10 +35,10 @@ function nestedRoutes(relative) {
   });
 }
 
-const routes = ["/", "/products.html", "/about.html", "/contact.html", "/enquiry.html", "/machine.html?m=ysr-3224",
+const routes = ["/", "/products.html", "/catalogue", "/about.html", "/contact.html", "/enquiry.html", "/machine.html?m=ysr-3224",
   ...["printers", "applications", "resources", "support", "consumables", "compare", "quote"]
     .flatMap(directory => nestedRoutes(directory + "/"))];
-assert.equal(routes.length, 46, "Review all live site routes, including the dynamic legacy entry.");
+assert.equal(routes.length, 47, "Review all live site routes, including the dynamic legacy entry.");
 const catalogueOnly = process.env.VEEKAY_IMAGE_SCOPE === "catalogue";
 
 function exactRepositoryPath(parts) {

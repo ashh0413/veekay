@@ -295,6 +295,7 @@
     const viewport = applications.querySelector(".application-window");
     const track = applications.querySelector(".application-track");
     const cards = Array.from(track.children);
+    const images = cards.map(card => card.querySelector("img"));
     const controls = applications.querySelector(".application-controls");
     const count = controls.querySelector(".application-count");
     const [previous, next] = controls.querySelectorAll("[data-application-step]");
@@ -332,7 +333,10 @@
       count.textContent = titles[active] + ", " + (active + 1) + " of " + cards.length;
       previous.setAttribute("aria-disabled", String(active === 0));
       next.setAttribute("aria-disabled", String(active === last));
-      if (active > 0) cards[active].querySelector("img").loading = "eager";
+      if (active > 0) {
+        images[active].fetchPriority = "auto";
+        images[active].loading = "eager";
+      }
     }
 
     if (last > 0) {
@@ -340,6 +344,18 @@
       applications.classList.add("is-live");
       controls.hidden = false;
       showApplication(0);
+
+      if ("IntersectionObserver" in window && !navigator.connection?.saveData) {
+        const warmGallery = new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          images.forEach((image, index) => {
+            if (index !== active) image.fetchPriority = "low";
+            image.loading = "eager";
+          });
+        }, { rootMargin: "950px 0px" });
+        warmGallery.observe(viewport);
+      }
 
       controls.addEventListener("click", event => {
         const button = event.target.closest("button");
@@ -662,16 +678,35 @@
     if (product) {
       document.title = product.name + " | Vee Kay Enterprises";
       const listUrl = "/products#" + product.category;
+      const category = CATALOGUE_CATEGORIES[product.category];
+      const machine = encodeURIComponent(product.id);
+      const consumable = product.category === "consumables";
+      const sampleUrl = "/enquiry?intent=" + (consumable ? "compatibility" : "sample") + "&amp;machine=" + machine;
+      const source = manufacturerPhotoPages[product.id];
       detail.innerHTML =
-        '<a class="text-link" href="' + listUrl + '">Back to products</a>'
-        + '<div class="detail-layout">' + media(product, "detail-image", false, manufacturerPhotoPages[product.id])
-        + '<div class="detail-copy"><p class="type-note">' + html(CATALOGUE_CATEGORIES[product.category]) + '</p>'
-        + '<h1>' + html(product.name) + '</h1><p>' + html(product.blurb) + '</p>'
+        '<a class="text-link product-back" href="' + listUrl + '">Back to products</a>'
+        + '<header class="product-hero" id="overview">'
+        + '<div class="detail-copy"><p class="type-note">' + html(category) + '</p>'
+        + '<h1>' + html(product.name) + '</h1><p class="product-intro">' + html(product.blurb) + '</p>'
         + '<p class="product-price">' + html(priceText(product.id)) + '</p>'
         + '<div class="product-actions"><a class="button" href="' + quoteUrl(product) + '">Get quote</a>'
-        + '<a class="button button-outline" href="/quote/?item=' + encodeURIComponent(product.id) + '">Add to quotation brief</a></div>'
-        + '<section class="specs"><h2>Check the exact configuration</h2>'
-        + '<p>Ask for the exact model, current technical sheet and configuration before comparing or ordering.</p></section></div></div>';
+        + '<a class="button button-outline" href="#specifications">View specifications</a></div>'
+        + '<div class="product-secondary"><a class="text-link" href="' + sampleUrl + '">'
+        + (consumable ? 'Check compatibility' : 'Discuss a material sample') + '</a>'
+        + '<a class="text-link" href="/quote/?item=' + machine + '">Add to quotation brief</a></div></div>'
+        + media(product, "detail-image", false, source) + '</header>'
+        + '<nav class="product-sections" aria-label="On this product page"><a href="#overview">Overview</a>'
+        + '<a href="#specifications">Specifications</a><a href="#planning">Job planning</a></nav>'
+        + '<section class="product-specifications product-reference-section" id="specifications"><div><h2>Product specifications</h2>'
+        + '<p>Request the technical sheet for the exact configuration before comparing or ordering.</p></div>'
+        + '<div><dl class="product-data"><div><dt>Equipment category</dt><dd>' + html(category) + '</dd></div>'
+        + (product.brand ? '<div><dt>Brand</dt><dd>' + html(product.brand) + '</dd></div>' : '')
+        + '</dl>' + (source ? '<a class="text-link product-source-link" href="' + html(source) + '">Manufacturer product information</a>' : '') + '</div></section>'
+        + '<section class="product-reference-section" id="planning"><div><h2>Plan your enquiry</h2><p>'
+        + (consumable ? 'Share your machine model, printhead and the ink or part code you use today.' : 'Share the material, dimensions and finish you need so we can discuss the right configuration.')
+        + '</p></div><div class="product-actions"><a class="button button-outline" href="' + sampleUrl + '">'
+        + (consumable ? 'Ask about this supply' : 'Discuss a material sample') + '</a>'
+        + '<a class="text-link" href="' + listUrl + '">Browse related products</a></div></section>';
       mountProductMedia(detail);
       watchImages(detail);
     } else {

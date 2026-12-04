@@ -28,7 +28,7 @@ function nestedRoutes(rootPath) {
     entry.isDirectory() ? nestedRoutes(rootPath + entry.name + "/") : entry.name === "index.html" ? [rootPath] : []);
 }
 
-const routes = ["/", "/products.html", "/about.html", "/contact.html", "/enquiry.html", "/machine.html?m=ysr-3224",
+const routes = ["/", "/products.html", "/catalogue", "/about.html", "/contact.html", "/enquiry.html", "/machine.html?m=ysr-3224",
   ...["printers", "applications", "resources", "support", "consumables", "compare", "quote"]
     .flatMap(directory => nestedRoutes("/" + directory + "/"))];
 
@@ -88,7 +88,12 @@ try {
     await field("job-type").selectOption(application);
     await field("job-feed").selectOption(format);
     await field("job-material").selectOption(material);
-    assert.equal(await field("job-enquiry").count(), 0);
+    assert.ok(await field("job-enquiry").isVisible(), label);
+    assert.ok(await page.locator("#job-matches li").count(), label);
+    const enquiryParams = new URL(await field("job-enquiry").getAttribute("href"), base).searchParams;
+    assert.equal(enquiryParams.get("application"), application, label);
+    assert.equal(enquiryParams.get("format"), format, label);
+    assert.equal(enquiryParams.get("material"), material, label);
     await field("job-guide").click();
     const guideParams = new URL(page.url()).searchParams;
     assert.equal(guideParams.get("application"), application, label);
@@ -144,7 +149,7 @@ try {
   await ysrCard.waitFor();
   assert.equal(new URL(page.url()).searchParams.has("view"), false);
   assert.equal(await field("catalog-search").inputValue(), "YSR 3224");
-  assert.equal(await ysrCard.locator("img").count(), 0);
+  assert.ok(await ysrCard.locator("img").evaluate(image => image.decode().then(() => image.naturalWidth > 0)));
 
   await go("/products.html?reviewed=1&q=jv330160#solvent");
   await page.locator(".catalog-card").first().click();
