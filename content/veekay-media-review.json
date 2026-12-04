@@ -3,7 +3,13 @@
   "approved_assets": {
     "sha256:1b6461844687b0a45c31d7cd775ffa482446dd59a77164c119776a36145f1a48": {
       "status": "approved",
-      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images."
+      "evidence": "Project publication authorized by the user on 2 December 2026 for the selected local preview images.",
+      "listing_evidence": {
+        "mimaki-sublimation-printer": {
+          "source_page": "https://www.veekaydigital.in/sublimation-printer.html#mimaki-sublimation-printer",
+          "evidence": "Seller item code is TS100-1600, so reuse the already approved image of that exact model. The seller gallery also contains a different model’s leaflet."
+        }
+      }
     },
     "sha256:25dba55b6615c6f05e35d91e902ccd4046465fcda04a2fa3e72da34594150e6d": {
       "status": "approved",
@@ -243,6 +249,238 @@
       "evidence": "Confirmed exact model in the original Veekay listing and detail page. User identified the source as their own website and requested reuse.",
       "source_page": "https://veekayent.com/printers/mimaki/uv-roll-to-roll-mimaki/mimaki-ujv300dtf-75",
       "source_image": "https://veekayent.com/assets/products/mimaki/mimaki-ujv300dtf-75.webp"
+    },
+    "sha256:947bb7af3e931adca6c3d7ad2376725f0fa351c4db17f616ad373b19393d3bd9": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.mimakiusa.com/products/CJV330-160",
+      "source_image": "https://www.mimakiusa.com/storage/ml/160/conversions/CJBXsVimAsQV8cK9yjiNKy0wYqDfjJKxolM1v1OC-full.webp",
+      "listing_evidence": {
+        "mimaki-cjv330-160": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:c6010b12099e8ab6e9bc1f2fb26b739d84c3506c9395c6951b6436788c7af28e": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.mimakiusa.com/products/UCJV300-160",
+      "source_image": "https://www.mimakiusa.com/storage/ml/173/conversions/5TMckYsWEBjDCNA1kUxlnIyrEiXbsY0AH2oAcY5u-full.webp",
+      "listing_evidence": {
+        "mimaki-ucjv300-160": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:1658febb86324e89b33653088aa0250db776d4787213490d630f5aa25186a2eb": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.mimakiusa.com/products/UJV200-160",
+      "source_image": "https://www.mimakiusa.com/storage/ml/530/conversions/l5UIlozNoZbS7zftiXzgzmzacRzIy60whMDfFMHy-full.webp",
+      "listing_evidence": {
+        "mimaki-ujv200-160": "Manufacturer product image for the matched model or manufacturer-described configuration.",
+        "mimaki-wallpaper-and-canvas-printer": {
+          "source_page": "https://www.veekaydigital.in/uv-roll-to-roll-printer.html#mimaki-wallpaper-and-canvas-printer",
+          "evidence": "The original product brochure on this listing shows a UJV200-160 and the listing describes a 1,600 mm UJV. The seller’s Brand/Make field says VK, so present the photo as an explicitly labelled reference."
+        }
+      }
+    },
+    "sha256:cb3879762dd07e2864593ca228edacedfcc2a67b432b850ee15861305217b27f": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-roll/ujv100-160plus/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/202309/155a025d4c0a3b99b2a261595da862b4ab9dafa881ce61db192fa0b60fc0c7d7.png",
+      "listing_evidence": {
+        "mimaki-ujv100-160plus": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:8958147c7dd3e482920d968c0afc9ac72c782241560d4ad644526e661c1bdd44": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-roll/ujv55-320/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/201603/9447ef7781a3be461e123230db168010.jpg",
+      "listing_evidence": {
+        "mimaki-ujv55-320": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:1e0012a2ccf0d0639be0cb50194d3af37462acac2e309b41b3293c381841a875": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-roll/sij-320uv/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/201505/9bb9a1e59330455bc19c28c31a95810a.jpg",
+      "listing_evidence": {
+        "mimaki-sij-320uv": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:ca38ccf2314b102ce39ce2a7a641a015d29430b86e3b35e4317698be7dc145e4": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-flat/jfx200-2531/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/201608/d5caba358663d057053b39a24dfec0d8.jpg",
+      "listing_evidence": {
+        "mimaki-jfx200-2531": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:27bf7aa78e8f4ea20fb26a0c614d853ba3463f05b59f125475209a87cccacca5": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/hybrid/uj330h-160/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/202602/f90ba951d393bfac8ca118850d36fbd5187989f086a0f46718bca9af8cf6f53b.png",
+      "listing_evidence": {
+        "mimaki-uj330h-160": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:4be5ab6a7311e1f25d5274c05d0ea4ff03a65704022c1099550fe3d948c20ecc": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-flat/ujf-3042mkII-e/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/202110/84797cd045e69f4a8ad9796e09ca7f2ec046b1820bedee6e9e032bb39f32df61.png",
+      "listing_evidence": {
+        "mimaki-ujf-3042mkii-e": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:59a98d72ffb041ada87dd790afb098fbf69ff0a9facaa376e68d2c009513152e": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-flat/ujf-6042mkII-e/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/202110/33c98d115607b649c7927a13b2f7ae61ef6fbffa8e0fd73b7aced035daf47d37.png",
+      "listing_evidence": {
+        "mimaki-ujf-6042mkii-e": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:ce300a665fe11842792d49aefcf77b4b6f3a92075a8f6c303eac34c6b60dd50c": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://mimaki.com/product/inkjet/i-flat/ujf-7151plusII/",
+      "source_image": "https://d2w577gk9zpoty.cloudfront.net/archives/002/202109/ac6a5ca95820071e507a94e73b7fa2c5a2b5cf721502b69d9f54b04713032f3b.jpg",
+      "listing_evidence": {
+        "mimaki-ujf-7151-plus-ii": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:d43bb0379cbf48ca7084ffa7ba4b5f1e7437c7b5e7bdb2bd20339e6cc3ab431e": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.docan.net/en-us/printers/flatbed/H3000",
+      "source_image": "https://www.docan.net/img/20260608064509729_1h4jds.jpg",
+      "listing_evidence": {
+        "docan-h3000m": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:615ba6997633962fa887a652b8e9606baf6a92b780bed907e0ccfa551ce23836": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.docan.net/en-us/printers/flatbed/H3220",
+      "source_image": "https://www.docan.net/img/20260608073636825_s02s0b.jpg",
+      "listing_evidence": {
+        "docan-h-3220m": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:fbbc2f4d3ce2a0b1aa81770051da8a976a0cecdd2e1276410a79393649b72ed7": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://yishengshuma.en.made-in-china.com/product/ECFxAfgGYjhb/China-Digital-Textile-Printer-for-Direct-Printing-Double-Face-Silk-Scarf-Lace-Embroidery-or-Jacquard-Fabric-YSR-1816-.html",
+      "source_image": "https://image.made-in-china.com/2f0j00oDcUglLhAnkJ/Digital-Textile-Printer-for-Direct-Printing-Double-Face-Silk-Scarf-Lace-Embroidery-or-Jacquard-Fabric-YSR-1816-.jpg",
+      "listing_evidence": {
+        "ysr-1816": "Manufacturer product image for the matched model or manufacturer-described configuration."
+      }
+    },
+    "sha256:b0e0f66281d86c0c92e7aaedf61cfd34472049cec26f8ebdbc3b37b4e92dd284": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.veekaydigital.in/eco-solvent-printer.html#mimaki-printer-cutter",
+      "source_image": "https://mimaki.com/archives/002/202208/DB10331-09_CJV150_EN.pdf",
+      "listing_evidence": {
+        "mimaki-printer-cutter": "Original seller identifies CJV150-160. Image extracted from the manufacturer brochure, with CJV150-160 visible on the machine."
+      }
+    },
+    "sha256:1ec775ac8942039aee05132facdc94f6dc37dae9ae7d0e871b98bbdf9696d5fe": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.veekaydigital.in/uv-flatbed-roll-to-roll-printer.html#docan-s3200-3-2-uv-rtr-high-speed-roll-to-roll-uv-hybrid",
+      "source_image": "https://5.imimg.com/data5/SELLER/Default/2021/6/RC/ZJ/LC/7854362/docan-s3200-500x500.jpeg",
+      "listing_evidence": {
+        "docan-s3200-3-2-uv-rtr-high-speed-roll-to-roll-uv-hybrid": "The original listing shows a photo explicitly labelled DOCAN S3200. Configuration is not implied by the photo."
+      }
+    },
+    "sha256:e6285124808a3b1f83f041da2fad9d5497315101d9b8374f0363f19e8434a323": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.veekaydigital.in/uv-flatbed-roll-to-roll-printer.html#docan-s3200-roll-to-roll-printer",
+      "source_image": "https://5.imimg.com/data5/SELLER/Default/2024/3/396893445/IB/IL/ZV/7854362/docan-s-3200-roll-to-roll-printer-500x500.jpeg",
+      "listing_evidence": {
+        "docan-s3200-roll-to-roll-printer": "The original listing shows a photo explicitly labelled DOCAN S3200. Configuration is not implied by the photo."
+      }
+    },
+    "sha256:34b11952475f068b12213e3ad2443d4874222645835941d02b54b8ce03311af2": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.veekaydigital.in/uv-roll-to-roll-printer.html#docan-uv-roll-to-roll-printer",
+      "source_image": "https://5.imimg.com/data5/SELLER/Default/2025/9/544016081/OL/YO/PS/7854362/docan-uv-roll-to-roll-printer-1000x1000.jpg",
+      "listing_evidence": {
+        "docan-uv-roll-to-roll-printer": "The primary artwork reads FR1800G, consistent with the original listing’s six-foot designation."
+      }
+    },
+    "sha256:0605d279ffb7921620ec9edab7a761948b0726a175ebedcdb84ccaf8e3476aca": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://www.veekaydigital.in/vnyl-printer.html#mimaki-vinyl-digital-printer",
+      "source_image": "https://5.imimg.com/data5/ANDROID/Default/2026/7/625107153/KS/UQ/HZ/7854362/product-jpeg-1000x1000.jpg",
+      "listing_evidence": {
+        "mimaki-vinyl-digital-printer": "Primary product photo on the matching listing. JV200-160 is printed on the machine."
+      }
+    },
+    "sha256:4d07f29d3e665d4d2f21e84aff72f0f0bc4de0666422e4087f665e12fc22dc26": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://veekayent.com/printers/textile/reactive/ysr-3224-reactive",
+      "source_image": "https://veekayent.com/assets/products/YSR-3224.png",
+      "listing_evidence": {
+        "ysr-3224": "Archived original Veekay product data assigns this image to this listing.",
+        "ysr-3224-pigment": "Archived original Veekay product data assigns this image to this listing."
+      }
+    },
+    "sha256:97bd8730b29d1281a5f4349c99ad04b388367f91d9de6e11b4428218398ecaea": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://veekayent.com/printers/textile/reactive/ysr-1824-reactive",
+      "source_image": "https://veekayent.com/assets/aistudio/YSR_textile_printing_Meta_ad_b58b35ce.png",
+      "listing_evidence": {
+        "ysr-1824-reactive": "Archived original Veekay product data assigns this image to this listing.",
+        "ysr-1824-pigment": "Archived original Veekay product data assigns this image to this listing."
+      }
+    },
+    "sha256:8dc261bb2ba4fd7550019003b0b239f2633df428367d5ec339f0400dc437311e": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://veekayent.com/printers/textile/reactive/ysr-2232-reactive",
+      "source_image": "https://veekayent.com/assets/aistudio/YSR_textile_printing_Meta_ad__1__2135f605.png",
+      "listing_evidence": {
+        "ysr-2232-reactive": "Archived original Veekay product data assigns this image to this listing.",
+        "ysr-2232-pigment": "Archived original Veekay product data assigns this image to this listing."
+      }
+    },
+    "sha256:5953d9bc72bfa4bfeb5ae7eb3090846dd34ee2cac957858cba0e742cd4e5c597": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://veekayent.com/printers/textile/reactive/ysr-2208-reactive",
+      "source_image": "https://veekayent.com/assets/aistudio/YSR_textile_printing_Meta_ad__2__1dea61a8.png",
+      "listing_evidence": {
+        "ysr-2208": "Archived original Veekay product data assigns this image to this listing."
+      }
+    },
+    "sha256:8874ef5380c5bb71d52d154af9bbaa30e17acfd38323fe0fde795ccdaa855a80": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://veekayent.com/printers/inks/sublimation-inks/sublimation-inks-vke",
+      "source_image": "https://veekayent.com/assets/aistudio/Sublimation_Ink_by_Veekay_Enteprises_c375aef0.png",
+      "listing_evidence": {
+        "sublimation-ink": "Archived original Veekay product data assigns this image to this listing."
+      }
+    },
+    "sha256:73760fcd1ae6ef95464392d4ab01227a11c6ade4845391255e2a03cdb2267857": {
+      "status": "approved",
+      "evidence": "Website publication permission confirmed by the user, 4 December 2026.",
+      "source_page": "https://veekayent.com/printers/inks/reactive-inks/reactive-textile-dyes",
+      "source_image": "https://veekayent.com/assets/aistudio/Reactive_ink_by_vee_kay_enterprises_c62969ab.png",
+      "listing_evidence": {
+        "reactive-ink": "Archived original Veekay product data assigns this image to this listing."
+      }
     }
   },
   "illustration_scope": "The existing project studio illustrations are retained in the local editorial preview with illustration captions or alternative text.",

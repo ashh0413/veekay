@@ -14,11 +14,9 @@ const PRODUCT_ALIASES = Object.freeze({
   "Konica 512i 8-Head Pro": "imported-konica-512i-8-head-flex-printer",
   "DOCAN H1600M UV Flatbed": "docan-h1600m",
   "DOCAN H3000M Heavy Hybrid": "docan-h3000m",
-  "6090 UV Desktop Flatbed": "6090-uv-printer",
   "8-Head i3200 Subli-Master": "v1808e",
   "8-head-sublimation-printer-i3200-print-heads": "v1808e",
   "8 HEAD SUBLIMATION PRINTER (i3200) PRINT HEADS": "v1808e",
-  "CNC Router 1325 Heavy Bed": "high-speed-cnc-wood-router",
   "JFX200-2513EX": "mimaki-jfx200-2513-ex",
   "Mimaki JFX200-2513 EX": "mimaki-jfx200-2513-ex",
   "TS100-160": "mimaki-ts100-160",
@@ -418,26 +416,6 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "brand": "YSR"
   },
   {
-    "id": "wool-sweater-shawl-printer",
-    "name": "Wool Sweater & Shawl Direct Printing Machine",
-    "category": "textile",
-    "img": null,
-    "blurb": "Direct digital printing equipment for wool sweaters and shawls.",
-    "source": "https://veekayent.com/printers/textile/wool-sweater-shawl/wool-sweater-shawl-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "flatbed-gen6-textile",
-    "name": "Flatbed Digital Printing Machine with Gen 6 Heads",
-    "category": "textile",
-    "img": null,
-    "blurb": "Flatbed textile printing machine in the Gen 6 range.",
-    "source": "https://veekayent.com/printers/textile/flatbed-gen6/flatbed-gen6-textile",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "mimaki-ujf-3042mkii-e",
     "name": "Mimaki UJF-3042MkII e",
     "category": "uv",
@@ -468,26 +446,6 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "brand": "Mimaki"
   },
   {
-    "id": "industrial-uv-dtf-printer",
-    "name": "Industrial UV DTF Printing Machine",
-    "category": "labels",
-    "img": null,
-    "blurb": "Roll-fed UV direct-to-film printing and lamination equipment.",
-    "source": "https://veekayent.com/printers/label-packaging/uv-dtf-pack/uv-dtf-packaging",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "inkjet-label-printer",
-    "name": "Digital Inkjet Roll Label Printer",
-    "category": "labels",
-    "img": null,
-    "blurb": "Digital roll label printer for variable data and label production.",
-    "source": "https://veekayent.com/printers/label-packaging/inkjet-label/inkjet-label-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "vee-kay-led-uv-curable-inks",
     "name": "Vee Kay Industrial LED UV Curable Inks",
     "category": "consumables",
@@ -496,59 +454,9 @@ const VEEKAY_PRODUCTS = Object.freeze([
     "source": "https://veekayent.com/printers/inks/uv-curable-inks/uv-curable-inks-industrial",
     "featured": false,
     "brand": "Vee Kay"
-  },
-  {
-    "id": "printhead-flush-maintenance-fluids",
-    "name": "Industrial Printhead Flush & Maintenance Fluids",
-    "category": "consumables",
-    "img": null,
-    "blurb": "Flushing and maintenance fluids for compatible industrial printheads.",
-    "source": "https://veekayent.com/printers/inks/maintenance-fluids/cleaning-flushing-solutions",
-    "featured": false,
-    "brand": null
   }
 ]);
 const MARKET_PRODUCTS = Object.freeze([
-  {
-    "id": "almirah-door-printer",
-    "name": "Almirah Door Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#almirah-door-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "6090-uv-printer",
-    "name": "6090 UV Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "Compact flatbed for acrylic, wood, ceramic tiles, glass and metal.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#6090-uv-printer",
-    "featured": true,
-    "brand": null
-  },
-  {
-    "id": "glass-printers",
-    "name": "Glass Printers",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#glass-printers",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "2x3-uv-flatbed-printer",
-    "name": "2x3 UV Flatbed Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#2x3-uv-flatbed-printer",
-    "featured": false,
-    "brand": null
-  },
   {
     "id": "docan-1216m-uv-flatbed",
     "name": "DOCAN 1216M UV FLATBED",
@@ -578,26 +486,6 @@ const MARKET_PRODUCTS = Object.freeze([
     "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#docan-fr1800g",
     "featured": false,
     "brand": "DOCAN"
-  },
-  {
-    "id": "6090-uv-flatbed-printer-with-rotary",
-    "name": "6090 UV Flatbed Printer With Rotary",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#6090-uv-flatbed-printer-with-rotary",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "ai-uv-flatbed-printer",
-    "name": "AI UV FLATBED PRINTER",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-printer.html#ai-uv-flatbed-printer",
-    "featured": false,
-    "brand": null
   },
   {
     "id": "docan-h1600m",
@@ -637,26 +525,6 @@ const MARKET_PRODUCTS = Object.freeze([
     "blurb": "A compact UV flatbed with a rotary attachment for flat media and cylindrical objects.",
     "source": "https://www.veekaydigital.in/uv-flatbed-roll-to-roll-printer.html#2x3-uv-rotary-flatbed-printer",
     "featured": true,
-    "brand": null
-  },
-  {
-    "id": "flatbed-digital-printer",
-    "name": "Flatbed Digital Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-roll-to-roll-printer.html#flatbed-digital-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "uv-flatbed-printer",
-    "name": "UV Flatbed Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/uv-flatbed-roll-to-roll-printer.html#uv-flatbed-printer",
-    "featured": false,
     "brand": null
   },
   {
@@ -700,52 +568,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": "DOCAN"
   },
   {
-    "id": "high-speed-digital-textile-printer",
-    "name": "High Speed Digital Textile Printer",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/digital-textile-printer.html#high-speed-digital-textile-printer",
-    "featured": true,
-    "brand": null
-  },
-  {
     "id": "carpet-digital-printing-printer",
     "name": "Carpet Digital Printing printer",
     "category": "textile",
     "img": null,
     "blurb": "Equipment for digital textile and fabric printing.",
     "source": "https://www.veekaydigital.in/digital-textile-printer.html#carpet-digital-printing-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "digital-carpet-and-bed-sheet-printer",
-    "name": "Digital Carpet and bed sheet printer",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/digital-textile-printer.html#digital-carpet-and-bed-sheet-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "bed-sheet-digital-printers",
-    "name": "Bed Sheet Digital Printers",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/digital-textile-printer.html#bed-sheet-digital-printers",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "saree-position-printer-for-embroidery-fabric",
-    "name": "Saree Position Printer For Embroidery Fabric",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/digital-textile-printer.html#saree-position-printer-for-embroidery-fabric",
     "featured": false,
     "brand": null
   },
@@ -810,52 +638,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": null
   },
   {
-    "id": "dtf-printer-24",
-    "name": "DTF Printer 24\"",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/sublimation-printer.html#dtf-printer-24",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "high-speed-cnc-wood-router",
-    "name": "High Speed CNC Wood Router",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Three-axis IDS 1325 router for wood cutting and engraving.",
-    "source": "https://www.veekaydigital.in/cnc-wood-router.html#high-speed-cnc-wood-router",
-    "featured": true,
-    "brand": null
-  },
-  {
     "id": "cnc-wood-cutting-machine",
     "name": "CNC Wood Cutting Machine",
     "category": "cnc",
     "img": null,
     "blurb": "Cutting or engraving equipment for production workshops.",
     "source": "https://www.veekaydigital.in/cnc-wood-router.html#cnc-wood-cutting-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "cnc-wood-carving-machine",
-    "name": "CNC Wood Carving Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/cnc-wood-router.html#cnc-wood-carving-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "cnc-routers",
-    "name": "CNC Routers",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/cnc-wood-router.html#cnc-routers",
     "featured": false,
     "brand": null
   },
@@ -950,32 +738,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": null
   },
   {
-    "id": "flex-printing-printer",
-    "name": "Flex Printing Printer",
-    "category": "solvent",
-    "img": null,
-    "blurb": "Wide-format printing equipment for graphics and signage.",
-    "source": "https://www.veekaydigital.in/flex-printer.html#flex-printing-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "high-speed-solvent-printer",
     "name": "High Speed Solvent Printer",
     "category": "solvent",
     "img": null,
     "blurb": "Wide-format printing equipment for graphics and signage.",
     "source": "https://www.veekaydigital.in/flex-printer.html#high-speed-solvent-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "single-pass-digital-printer",
-    "name": "Single Pass Digital Printer",
-    "category": "labels",
-    "img": null,
-    "blurb": "Digital printing equipment for marking, labels and packaging.",
-    "source": "https://www.veekaydigital.in/flex-printer.html#single-pass-digital-printer",
     "featured": false,
     "brand": null
   },
@@ -1010,72 +778,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": null
   },
   {
-    "id": "fiber-laser-cutting-machine",
-    "name": "Fiber Laser Cutting Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Water-cooled fibre laser for metal cutting.",
-    "source": "https://www.veekaydigital.in/fiber-laser-cutting-machine.html#fiber-laser-cutting-machine",
-    "featured": true,
-    "brand": null
-  },
-  {
-    "id": "mdf-laser-cutters",
-    "name": "MDF Laser Cutters",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/fiber-laser-cutting-machine.html#mdf-laser-cutters",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "fiber-laser-metal-cutting-machine",
-    "name": "Fiber Laser Metal Cutting Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/fiber-laser-cutting-machine.html#fiber-laser-metal-cutting-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "uv-glass-printer",
-    "name": "UV Glass Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/glass-printer.html#uv-glass-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "cnc-wood-engraving",
     "name": "CNC Wood Engraving",
     "category": "cnc",
     "img": null,
     "blurb": "Cutting or engraving equipment for production workshops.",
     "source": "https://www.veekaydigital.in/cnc-engraving-cutting-machine.html#cnc-wood-engraving",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "co2-laser-cutting-machine-1410",
-    "name": "Co2 Laser Cutting Machine 1410",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/cnc-engraving-cutting-machine.html#co2-laser-cutting-machine-1410",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "uv-roll-to-roll-printer",
-    "name": "UV Roll To Roll Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/artificial-leather-printer.html#uv-roll-to-roll-printer",
     "featured": false,
     "brand": null
   },
@@ -1090,52 +798,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": null
   },
   {
-    "id": "flatbed-cutting-plotter",
-    "name": "Flatbed Cutting Plotter",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/cutting-machine.html#flatbed-cutting-plotter",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "laser-engraving-machine",
     "name": "Laser Engraving Machine",
     "category": "cnc",
     "img": null,
     "blurb": "Cutting or engraving equipment for production workshops.",
     "source": "https://www.veekaydigital.in/cutting-machine.html#laser-engraving-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "laser-machine",
-    "name": "Laser Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/laser-engraving-machine.html#laser-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "acrylic-laser-cutting-machine",
-    "name": "Acrylic Laser Cutting Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/laser-engraving-machine.html#acrylic-laser-cutting-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "a4-size-uv-flatbed-printer",
-    "name": "A4 Size UV Flatbed Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/corprate-gift.html#a4-size-uv-flatbed-printer",
     "featured": false,
     "brand": null
   },
@@ -1160,42 +828,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": null
   },
   {
-    "id": "digital-textile-7d-bedsheet-printer-with-ricoh-printheads",
-    "name": "DIGITAL TEXTILE 7D BEDSHEET PRINTER WITH RICOH PRINTHEADS",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/textile-printing-machine.html#digital-textile-7d-bedsheet-printer-with-ricoh-printheads",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "solvent-printer-seiko-printheads",
-    "name": "SOLVENT PRINTER SEIKO PRINTHEADS",
-    "category": "solvent",
-    "img": null,
-    "blurb": "Wide-format printing equipment for graphics and signage.",
-    "source": "https://www.veekaydigital.in/echo-solvent-printer.html#solvent-printer-seiko-printheads",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "digital-solvent-printer-in-seiko-printheads",
     "name": "DIGITAL SOLVENT PRINTER IN SEIKO PRINTHEADS",
     "category": "solvent",
     "img": null,
     "blurb": "Wide-format printing equipment for graphics and signage.",
     "source": "https://www.veekaydigital.in/solvent-printer.html#digital-solvent-printer-in-seiko-printheads",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "sublimation-printers",
-    "name": "Sublimation Printers",
-    "category": "sublimation",
-    "img": null,
-    "blurb": "Transfer printing equipment for textile and graphics applications.",
-    "source": "https://www.veekaydigital.in/dye-sublimation-transfer-printer.html#sublimation-printers",
     "featured": false,
     "brand": null
   },
@@ -1210,46 +848,6 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": null
   },
   {
-    "id": "saree-printers",
-    "name": "Saree Printers",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/textile-printer.html#saree-printers",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "digital-inkjet-indoor-printer",
-    "name": "Digital Inkjet Indoor Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/door-printer.html#digital-inkjet-indoor-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "7d-bed-sheet-printer",
-    "name": "7D BED SHEET PRINTER",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/bed-sheet.html#7d-bed-sheet-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "acrylic-cutting-machine",
-    "name": "Acrylic Cutting Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/non-metal-laser-cutting-machine.html#acrylic-cutting-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "mimaki-vinyl-digital-printer",
     "name": "MIMAKI Vinyl Digital Printer",
     "category": "solvent",
@@ -1260,62 +858,12 @@ const MARKET_PRODUCTS = Object.freeze([
     "brand": "Mimaki"
   },
   {
-    "id": "pigment-inks-gen-6print-head-fabric-printer",
-    "name": "Pigment Inks GEN 6PRINT HEAD Fabric Printer",
-    "category": "textile",
-    "img": null,
-    "blurb": "Equipment for digital textile and fabric printing.",
-    "source": "https://www.veekaydigital.in/direct-fabric-printer.html#pigment-inks-gen-6print-head-fabric-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "co2-double-head-laser-cutting-machine",
-    "name": "Co2 DOUBLE HEAD Laser Cutting Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/co2-laser-cutting-machine.html#co2-double-head-laser-cutting-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
     "id": "cnc-stone-engraver",
     "name": "CNC Stone Engraver",
     "category": "cnc",
     "img": null,
     "blurb": "Cutting or engraving equipment for production workshops.",
     "source": "https://www.veekaydigital.in/cnc-stone-engraver.html#cnc-stone-engraver",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "glass-engraving-machine",
-    "name": "Glass Engraving Machine",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/laser-cutter.html#glass-engraving-machine",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "metal-printer",
-    "name": "Metal Printer",
-    "category": "uv",
-    "img": null,
-    "blurb": "UV printing equipment for signs, displays and specialty surfaces.",
-    "source": "https://www.veekaydigital.in/new-items.html#metal-printer",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "flatbed-cutting-plotter-with-conveyor-belt",
-    "name": "FLATBED CUTTING PLOTTER WITH CONVEYOR BELT",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Cutting or engraving equipment for production workshops.",
-    "source": "https://www.veekaydigital.in/new-items.html#flatbed-cutting-plotter-with-conveyor-belt",
     "featured": false,
     "brand": null
   },
@@ -1346,16 +894,6 @@ const MARKET_PRODUCTS = Object.freeze([
     "img": null,
     "blurb": "Equipment for digital textile and fabric printing.",
     "source": "https://www.veekaydigital.in/new-items.html#uv-3d-embroidery-printer-i3200-print-head",
-    "featured": false,
-    "brand": null
-  },
-  {
-    "id": "knife-cutters",
-    "name": "Knife Cutters",
-    "category": "cnc",
-    "img": null,
-    "blurb": "Ask about the available knife cutting setup for your material and job.",
-    "source": "https://www.veekaydigital.in/new-items.html#knife-cutters",
     "featured": false,
     "brand": null
   }
