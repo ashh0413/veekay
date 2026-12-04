@@ -7,13 +7,15 @@
   const menu = document.querySelector(".nav-toggle");
   const responsiveNav = matchMedia("(max-width: 740px)");
   const touchPointer = matchMedia("(hover: none)");
+  const desktopMotion = matchMedia("(min-width: 741px) and (hover: hover) and (pointer: fine)");
   const interactive = "button, summary";
   const headingSelector = "h1:not(#hero-title), h2, h3, h4, h5, h6";
   const presses = new WeakMap();
 
   function fadePageIn() {
     if (motion.matches) return;
-    document.querySelector("main")?.animate?.([{ opacity: .88 }, { opacity: 1 }], {
+    const surface = desktopMotion.matches ? "main" : ".nav-island";
+    document.querySelector(surface)?.animate?.([{ opacity: .88 }, { opacity: 1 }], {
       duration: 150, easing: "ease-out", id: "page-arrival"
     });
   }
@@ -35,7 +37,7 @@
         headings.unobserve(target);
         if (target.closest("[inert]")) continue;
         revealed.add(target);
-        if (!motion.matches) revealHeading(target);
+        if (!motion.matches && desktopMotion.matches) revealHeading(target);
       }
     }, { threshold: .1 });
 
@@ -70,6 +72,7 @@
 
     const headingsWithin = root => root.matches?.(headingSelector) ? [root] : root.querySelectorAll(headingSelector);
     function watchHeadings(root) {
+      if (!desktopMotion.matches) return;
       for (const heading of headingsWithin(root)) {
         if (heading.isConnected && !revealed.has(heading)) headings.observe(heading);
       }
@@ -77,6 +80,7 @@
     watchHeadings(document);
 
     new MutationObserver(records => {
+      if (!desktopMotion.matches) return;
       for (const { addedNodes, removedNodes, type, target } of records) {
         if (type === "attributes" && !target.inert) watchHeadings(target);
         for (const node of addedNodes) {
@@ -89,6 +93,10 @@
         }
       }
     }).observe(document.body, { childList: true, subtree: true, attributeFilter: ["inert"] });
+    desktopMotion.addEventListener("change", () => {
+      if (desktopMotion.matches) watchHeadings(document);
+      else headings.disconnect();
+    });
     motion.addEventListener("change", () => {
       if (!motion.matches) return;
       for (const word of document.querySelectorAll(".heading-reveal-word")) {
@@ -108,7 +116,7 @@
 
   document.addEventListener("click", event => {
     const control = event.target.closest(interactive);
-    if (control && !control.matches(':disabled, [aria-disabled="true"], #enquiry-form summary, .enquiry-submit')) animatePress(control);
+    if (control && !control.matches(':disabled, [aria-disabled="true"], #enquiry-form summary, .enquiry-submit, .application-preview-button')) animatePress(control);
   }, { capture: true });
 
   menu.querySelector("span").innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -258,7 +266,7 @@
     if (event.target.closest(".disclosure-static > summary")) event.preventDefault();
   });
 
-  if ("IntersectionObserver" in window && !touchPointer.matches && !motion.matches && typeof Element.prototype.animate === "function") {
+  if ("IntersectionObserver" in window && desktopMotion.matches && !motion.matches && typeof Element.prototype.animate === "function") {
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
@@ -371,30 +379,24 @@
     const viewport = applications.querySelector(".application-window");
     const cards = [...applications.querySelectorAll(".application-card")];
     const images = cards.map(card => card.querySelector("img"));
-    const navigation = applications.querySelector(".application-links");
-    let active = -1;
+    const links = applications.querySelectorAll(".application-links > a");
+    const previewButtons = applications.querySelectorAll(".application-preview-button");
+    let active = 0;
 
-    const links = cards.map((card, index) => {
-      const link = document.createElement("a");
-      link.className = "application-link";
-      link.id = `application-link-${index + 1}`;
-      link.href = card.querySelector(".application-copy a").href;
-      link.textContent = card.querySelector("h3").textContent;
-      card.setAttribute("aria-labelledby", link.id);
-
+    links.forEach((link, index) => {
       link.addEventListener("pointerenter", event => {
         if (event.pointerType === "mouse") showApplication(index);
       });
       link.addEventListener("focus", () => showApplication(index));
-      return link;
+      const button = previewButtons[index];
+      button.disabled = false;
+      button.addEventListener("click", () => showApplication(index));
     });
 
     function showApplication(index) {
       if (index === active) return;
-      if (active !== -1) {
-        images[index].fetchPriority = "auto";
-        images[index].loading = "eager";
-      }
+      images[index].fetchPriority = "auto";
+      images[index].loading = "eager";
       cards[index].setAttribute("data-image-requested", "");
       active = index;
       cards.forEach((card, cardIndex) => {
@@ -404,28 +406,24 @@
         if (current) card.removeAttribute("aria-hidden");
         else card.setAttribute("aria-hidden", "true");
         links[cardIndex].classList.toggle("is-preview", current);
+        previewButtons[cardIndex].classList.toggle("is-preview", current);
+        previewButtons[cardIndex].setAttribute("aria-pressed", String(current));
       });
     }
 
-    if (links.length) {
-      navigation.append(...links);
-      showApplication(0);
-      applications.classList.add("is-live");
-      navigation.hidden = false;
-
-      if ("IntersectionObserver" in window && !navigator.connection?.saveData) {
-        const warmGallery = new IntersectionObserver(([entry], observer) => {
-          if (!entry.isIntersecting) return;
-          observer.disconnect();
-          images.forEach((image, index) => {
-            if (index === active) return;
-            image.fetchPriority = "low";
-            image.loading = "eager";
-            cards[index].setAttribute("data-image-requested", "");
-          });
-        }, { rootMargin: "420px 0px" });
-        warmGallery.observe(viewport);
-      }
+    if (desktopMotion.matches && "IntersectionObserver" in window && !navigator.connection?.saveData) {
+      const warmGallery = new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (!desktopMotion.matches) return;
+        images.forEach((image, index) => {
+          if (index === active) return;
+          image.fetchPriority = "low";
+          image.loading = "eager";
+          cards[index].setAttribute("data-image-requested", "");
+        });
+      }, { rootMargin: "420px 0px" });
+      warmGallery.observe(viewport);
     }
   }
 
@@ -631,16 +629,7 @@
         grid.insertAdjacentHTML("beforeend", results.slice(appendFrom, visible).map(productCard).join(""));
         mountProductMedia(grid);
         const firstAdded = grid.children[appendFrom];
-        if (firstAdded) {
-          firstAdded.querySelector(".catalog-card").focus({ preventScroll: true });
-          const { top, bottom, height } = firstAdded.getBoundingClientRect();
-          const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-          if (top < inset || (bottom > window.innerHeight && height > window.innerHeight - inset)) {
-            window.scrollBy({ top: top - inset, behavior: "instant" });
-          } else if (bottom > window.innerHeight) {
-            window.scrollBy({ top: bottom - window.innerHeight + 16, behavior: "instant" });
-          }
-        }
+        firstAdded?.querySelector(".catalog-card").focus({ preventScroll: true });
       } else {
         grid.innerHTML = results.slice(0, visible).map(productCard).join("");
         mountProductMedia(grid);

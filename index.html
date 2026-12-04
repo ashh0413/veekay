@@ -121,22 +121,33 @@
       <h2 id="applications-title">Browse by application</h2>
     </div>
     <div class="wrap application-browser">
-      <nav class="application-links" aria-labelledby="applications-title" hidden></nav>
+      <div class="application-links" role="group" aria-labelledby="applications-title">
+        <a class="application-link is-preview" id="application-link-1" href="/applications/textile/">Textiles</a>
+        <button class="application-link application-preview-button is-preview" type="button" aria-controls="application-panel-1" aria-pressed="true" disabled>Textiles</button>
+        <a class="application-link" id="application-link-2" href="/printers/uv-flatbed/">Signage &amp; display</a>
+        <button class="application-link application-preview-button" type="button" aria-controls="application-panel-2" aria-pressed="false" disabled>Signage &amp; display</button>
+        <a class="application-link" id="application-link-3" href="/printers/dye-sublimation/">Dye sublimation</a>
+        <button class="application-link application-preview-button" type="button" aria-controls="application-panel-3" aria-pressed="false" disabled>Dye sublimation</button>
+        <a class="application-link" id="application-link-4" href="/applications/labels-packaging/">Labels &amp; packaging</a>
+        <button class="application-link application-preview-button" type="button" aria-controls="application-panel-4" aria-pressed="false" disabled>Labels &amp; packaging</button>
+        <a class="application-link" id="application-link-5" href="/applications/flexible-signage/">Wide-format graphics</a>
+        <button class="application-link application-preview-button" type="button" aria-controls="application-panel-5" aria-pressed="false" disabled>Wide-format graphics</button>
+      </div>
       <div class="application-window">
         <div class="application-track" id="application-panels">
-          <article class="application-card app-textile">
+          <article class="application-card app-textile is-current" id="application-panel-1" aria-labelledby="application-link-1" data-image-requested>
             <div class="wrap application-layout">
               <div class="application-copy"><h3>Textiles</h3><p>Choose a transfer or direct-printing workflow around the fibre, repeat and finishing.</p><a class="button" href="applications/textile/">Explore textile jobs</a></div>
               <figure class="application-image"><img src="assets/img/responsive/veekay-print-textile-jpg-768.webp" srcset="assets/img/responsive/veekay-print-textile-jpg-480.webp 480w, assets/img/responsive/veekay-print-textile-jpg-640.webp 640w, assets/img/responsive/veekay-print-textile-jpg-768.webp 768w, assets/img/responsive/veekay-print-textile-jpg-1152.webp 1152w" sizes="(max-width: 740px) 90vw, (max-width: 1700px) 63vw, 1080px" alt="Studio illustration of a textile printer and floral roll" width="768" height="432" loading="lazy" decoding="async"></figure>
             </div>
           </article>
-          <article class="application-card app-uv">
+          <article class="application-card app-uv" id="application-panel-2" aria-labelledby="application-link-2" inert aria-hidden="true">
             <div class="wrap application-layout">
               <div class="application-copy"><h3>Signage &amp; display</h3><p>Start with your full sheet dimensions, artwork and thickness. Compare UV flatbeds and roll-fed equipment.</p><a class="button" href="printers/uv-flatbed/">Explore UV flatbed printers</a></div>
               <figure class="application-image"><img src="assets/img/responsive/veekay-print-studio-jpg-768.webp" srcset="assets/img/responsive/veekay-print-studio-jpg-480.webp 480w, assets/img/responsive/veekay-print-studio-jpg-640.webp 640w, assets/img/responsive/veekay-print-studio-jpg-768.webp 768w, assets/img/responsive/veekay-print-studio-jpg-1152.webp 1152w" sizes="(max-width: 740px) 90vw, (max-width: 1700px) 63vw, 1080px" alt="Studio illustration of a UV flatbed printer for sheet work" width="768" height="432" loading="lazy" decoding="async"></figure>
             </div>
           </article>
-          <article class="application-card app-sublimation">
+          <article class="application-card app-sublimation" id="application-panel-3" aria-labelledby="application-link-3" inert aria-hidden="true">
             <div class="wrap application-layout">
               <div class="application-copy"><h3>Dye sublimation</h3><p>Transfer printing for sportswear, soft signage and furnishings.</p><a class="button" href="printers/dye-sublimation/">Explore dye sublimation</a></div>
               <figure class="application-image application-sample">
@@ -145,13 +156,13 @@
               </figure>
             </div>
           </article>
-          <article class="application-card app-labels">
+          <article class="application-card app-labels" id="application-panel-4" aria-labelledby="application-link-4" inert aria-hidden="true">
             <div class="wrap application-layout">
               <div class="application-copy"><h3>Labels &amp; packaging</h3><p>Choose a path for printed labels, changing codes, transferred decoration or a finished pack.</p><a class="button" href="applications/labels-packaging/">Explore labels and packaging</a></div>
               <figure class="application-image"><img src="assets/img/responsive/veekay-print-transfer-jpg-768.webp" srcset="assets/img/responsive/veekay-print-transfer-jpg-480.webp 480w, assets/img/responsive/veekay-print-transfer-jpg-640.webp 640w, assets/img/responsive/veekay-print-transfer-jpg-768.webp 768w, assets/img/responsive/veekay-print-transfer-jpg-1152.webp 1152w" sizes="(max-width: 740px) 90vw, (max-width: 1700px) 63vw, 1080px" alt="Studio illustration of a direct-to-film printer producing decorative transfers" width="768" height="432" loading="lazy" decoding="async"></figure>
             </div>
           </article>
-          <article class="application-card app-solvent">
+          <article class="application-card app-solvent" id="application-panel-5" aria-labelledby="application-link-5" inert aria-hidden="true">
             <div class="wrap application-layout">
               <div class="application-copy"><h3>Wide-format graphics</h3><p>Compare loaded roll width, image width and finishing before choosing equipment.</p><a class="button" href="applications/flexible-signage/">Explore flexible graphics</a></div>
               <figure class="application-image application-sample">

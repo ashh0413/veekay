@@ -131,8 +131,10 @@ async function checkHome(page, collect) {
     }
   }
   const slides = page.locator(".application-card");
+  const previews = page.locator(".application-preview-button:visible");
   for (let i = 0; i < await slides.count(); i++) {
-    await page.locator(".application-link").nth(i).focus();
+    if (await previews.count()) await previews.nth(i).click();
+    else await page.locator(".application-links > a").nth(i).focus();
     await waitForHomeSlide(page, ".application-card", i);
     await collect(slides.nth(i).locator("img"));
   }
